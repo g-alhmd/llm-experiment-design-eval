@@ -27,8 +27,4 @@ Optionally validate the raw generation records: `python -B -m generation.validat
 | `src/` | Analysis scripts |
 | `results/`, `figures/` | Generated tables and figures |
 
-## Important notes
-- To regenerate model outputs you need an OpenAI key in `OPENAI_API_KEY` and the original runner (not included); the raw outputs are saved, so scoring and statistics can be checked without it.
-- Scores for the 62 designs were drafted with LLM assistance following the written rubric and are provisional until verified by human raters. Second-rater agreement (Cohen's kappa) has not been computed.
-- No API keys, passwords or personal data are stored in any file.
-- Tested: re-running the two scripts from a clean checkout reproduces every number in the paper.
+
