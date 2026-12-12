@@ -1,0 +1,219 @@
+{
+  "schema_version": "1.0",
+  "study_id": "cs5063_llm_experimental_design_v2",
+  "experiment_id": "P01__openai_gpt_6_luna__structured__r01",
+  "paper_id": "P01",
+  "input_status": "draft_pending_group_input_policy",
+  "model_name": "openai_gpt_6_luna",
+  "provider": "openai",
+  "model_id_requested": "gpt-6-luna",
+  "prompt_condition": "structured",
+  "run_number": 1,
+  "generation_parameters": {
+    "temperature": null,
+    "response_format": "json_object",
+    "max_output_tokens": 1800,
+    "timeout_seconds": 120,
+    "max_retries": 2
+  },
+  "config_sha256": "16703829d70d36f2161e7e183fceb2311ac48d760837e53a0d78bfd3f6b15823",
+  "input_sha256": "fb25853e26e5030180c043a52ab91db432c9efb94fa1686b9f3cada2b51bf9e7",
+  "prompt_sha256": "88ce09ebc714e218f3784a083eda26ad2a8e6b72a31ee604ca17436b01cdb0d2",
+  "system_prompt": "You are a senior machine-learning researcher. Propose a scientifically defensible experimental design using only the supplied research context. Do not claim that an unstated published choice is known. State assumptions and avoid inventing evidence. Return only valid JSON matching the supplied schema.",
+  "user_prompt": "RESEARCH CONTEXT\npaper_id: P01\nresearch_problem: Compare deep architectures for supervised tabular classification.\nmethod_context: A feature-tokenizing Transformer represents numerical and categorical variables as tokens, applies feature-level attention and uses an aggregate token to predict class labels. A residual architecture is also investigated.\n\nINSTRUCTIONS\nPropose an experimental setup by completing this ordered checklist:\n1. Recommend suitable datasets and justify suitability.\n2. Recommend baseline models and justify the comparison.\n3. Choose evaluation metrics and justify their fit to the task.\n4. Specify data splitting and validation while preventing leakage.\n5. Specify statistical methods, uncertainty, and repeated runs.\n6. Specify reproducibility requirements.\n7. List assumptions and risks.\n\nOUTPUT JSON SCHEMA\n{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"paper_id\":{\"type\":\"string\"},\"datasets\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"recommendations\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"justification\":{\"type\":\"string\"}},\"required\":[\"recommendations\",\"justification\"]},\"baselines\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"recommendations\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"justification\":{\"type\":\"string\"}},\"required\":[\"recommendations\",\"justification\"]},\"metrics\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"recommendations\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"justification\":{\"type\":\"string\"}},\"required\":[\"recommendations\",\"justification\"]},\"data_splitting\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"recommendations\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"justification\":{\"type\":\"string\"}},\"required\":[\"recommendations\",\"justification\"]},\"statistical_methods\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"recommendations\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"justification\":{\"type\":\"string\"}},\"required\":[\"recommendations\",\"justification\"]},\"reproducibility\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"recommendations\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"justification\":{\"type\":\"string\"}},\"required\":[\"recommendations\",\"justification\"]},\"assumptions\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"risks\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}}},\"required\":[\"paper_id\",\"datasets\",\"baselines\",\"metrics\",\"data_splitting\",\"statistical_methods\",\"reproducibility\",\"assumptions\",\"risks\"]}",
+  "started_at_utc": "2026-11-30T21:58:16.599814Z",
+  "attempts": [
+    {
+      "attempt": 1,
+      "started_at_utc": "2026-11-30T21:58:16.599827Z",
+      "status": "success"
+    }
+  ],
+  "status": "success",
+  "completed_at_utc": "2026-11-30T21:58:29.093836Z",
+  "provider_request_id": "resp_0fb748c575af63cd016b0df178d44087d2b941ded0e5db67b9",
+  "model_id_returned": "gpt-6-luna",
+  "latency_seconds": 12.4929,
+  "input_tokens": 566,
+  "output_tokens": 1365,
+  "estimated_cost_usd": 0.0007391,
+  "raw_text": "{\n  \"paper_id\": \"P01\",\n  \"datasets\": {\n    \"recommendations\": [\n      \"Use a predeclared collection of public supervised classification datasets with both numerical and categorical predictors, such as Adult, Bank Marketing, and Mushroom, subject to verifying their schemas, licensing, and availability.\",\n      \"Include datasets spanning different sample sizes, feature counts, class counts, and degrees of class imbalance; optionally include a larger dataset such as Covertype if its size and computational cost are feasible.\"\n    ],\n    \"justification\": \"The method explicitly tokenizes numerical and categorical variables, so datasets containing both types can test that design directly. Variation in scale and class balance helps assess whether results generalize beyond one data regime. These are candidate recommendations, not claims about datasets used in the paper.\"\n  },\n  \"baselines\": {\n    \"recommendations\": [\n      \"A regularized logistic-regression classifier with appropriate categorical encoding.\",\n      \"Random forest and a gradient-boosted tree model, such as CatBoost or LightGBM, with categorical handling configured appropriately.\",\n      \"A standard multilayer perceptron using a clearly specified encoding and preprocessing pipeline.\",\n      \"The investigated residual architecture, evaluated under the same data partitions and tuning budget as the feature-tokenizing Transformer.\"\n    ],\n    \"justification\": \"Linear, tree-based, and conventional neural models provide complementary reference points for tabular classification. Comparing the Transformer with the residual architecture addresses the stated architectural comparison. Use comparable tuning effort and report preprocessing choices so differences are not attributable simply to unequal experimental treatment.\"\n  },\n  \"metrics\": {\n    \"recommendations\": [\n      \"Primary: macro-averaged F1 or balanced accuracy, selected in advance.\",\n      \"Secondary: accuracy, per-class precision and recall, and macro-averaged ROC-AUC where class probabilities and class structure make it applicable.\",\n      \"Report log loss when models provide probabilities, and include a confusion matrix or class-wise results.\"\n    ],\n    \"justification\": \"Accuracy is interpretable but can obscure poor performance on minority classes. Macro-F1 or balanced accuracy gives classes more equal influence; probability-sensitive metrics assess predictive confidence. ROC-AUC requires suitable probability outputs and should be defined consistently for multiclass tasks.\"\n  },\n  \"data_splitting\": {\n    \"recommendations\": [\n      \"Reserve a stratified test set before model selection, using a fixed, documented split for each dataset.\",\n      \"Use stratified training/validation splits or stratified cross-validation within the training portion for hyperparameter selection and early stopping.\",\n      \"Fit imputers, encoders, scalers, feature selection, and any resampling procedure using training data only; apply fitted transformations to validation and test data.\",\n      \"Where observations are grouped, repeated, or time-ordered, use group-aware or chronological splits instead of random stratification, as appropriate.\",\n      \"Do not use the test set for tuning, threshold selection, or early stopping.\"\n    ],\n    \"justification\": \"A held-out test set gives an evaluation independent of model selection, while training-only fitting of preprocessing prevents information leakage. Split design should reflect the data-generating structure; stratification alone is not sufficient when groups or temporal order matter.\"\n  },\n  \"statistical_methods\": {\n    \"recommendations\": [\n      \"Repeat training with multiple prespecified random seeds and report the number of runs, mean, and standard deviation for each metric.\",\n      \"Report confidence intervals for test metrics, using a resampling method appropriate to the sampling unit; for example, bootstrap test observations when observations are independent.\",\n      \"For comparisons across datasets, use paired dataset-level results and a paired nonparametric test such as Wilcoxon signed-rank, with a stated multiple-comparison correction when testing multiple model pairs.\",\n      \"Report effect sizes and the per-dataset results alongside aggregate summaries.\"\n    ],\n    \"justification\": \"Repeated runs characterize sensitivity to initialization and stochastic training. Paired comparisons account for models being evaluated on the same datasets, while uncertainty intervals and effect sizes convey magnitude and precision. Statistical tests should not replace reporting the underlying results.\"\n  },\n  \"reproducibility\": {\n    \"recommendations\": [\n      \"Release code, environment or dependency versions, dataset identifiers and versions, preprocessing definitions, and split indices where licensing permits.\",\n      \"Document model architectures, optimization settings, stopping rules, search spaces, tuning budgets, random seeds, and hardware.\",\n      \"State how categorical variables, missing values, unknown categories, and class weights or resampling are handled.\",\n      \"Log training and validation procedures and report computational cost, including training time and resource use where feasible.\"\n    ],\n    \"justification\": \"These details allow readers to reproduce preprocessing, model selection, and evaluation, and to distinguish architectural effects from implementation or compute-budget differences.\"\n  },\n  \"assumptions\": [\n    \"The intended task is supervised classification and labels are available for the selected datasets.\",\n    \"Candidate datasets can be obtained and used under their applicable licenses.\",\n    \"The Transformer and residual architecture can be implemented with consistent access to training data and comparable tuning effort.\",\n    \"The experimental goal is a comparative benchmark rather than a claim about performance on every tabular data distribution.\"\n  ],\n  \"risks\": [\n    \"Results may depend strongly on dataset selection, preprocessing, hyperparameter search, and computational budget.\",\n    \"Random splits can overstate generalization when records are related, duplicated, grouped, or temporally dependent.\",\n    \"A small number of datasets or repeated runs may yield imprecise estimates and weak evidence for broad superiority.\",\n    \"Categorical cardinality, missingness, class imbalance, and dataset-specific encoding choices may affect architectures differently.\",\n    \"Repeated use of test results for design decisions can cause test-set overfitting.\"\n  ]\n}",
+  "parsed_response": {
+    "paper_id": "P01",
+    "datasets": {
+      "recommendations": [
+        "Use a predeclared collection of public supervised classification datasets with both numerical and categorical predictors, such as Adult, Bank Marketing, and Mushroom, subject to verifying their schemas, licensing, and availability.",
+        "Include datasets spanning different sample sizes, feature counts, class counts, and degrees of class imbalance; optionally include a larger dataset such as Covertype if its size and computational cost are feasible."
+      ],
+      "justification": "The method explicitly tokenizes numerical and categorical variables, so datasets containing both types can test that design directly. Variation in scale and class balance helps assess whether results generalize beyond one data regime. These are candidate recommendations, not claims about datasets used in the paper."
+    },
+    "baselines": {
+      "recommendations": [
+        "A regularized logistic-regression classifier with appropriate categorical encoding.",
+        "Random forest and a gradient-boosted tree model, such as CatBoost or LightGBM, with categorical handling configured appropriately.",
+        "A standard multilayer perceptron using a clearly specified encoding and preprocessing pipeline.",
+        "The investigated residual architecture, evaluated under the same data partitions and tuning budget as the feature-tokenizing Transformer."
+      ],
+      "justification": "Linear, tree-based, and conventional neural models provide complementary reference points for tabular classification. Comparing the Transformer with the residual architecture addresses the stated architectural comparison. Use comparable tuning effort and report preprocessing choices so differences are not attributable simply to unequal experimental treatment."
+    },
+    "metrics": {
+      "recommendations": [
+        "Primary: macro-averaged F1 or balanced accuracy, selected in advance.",
+        "Secondary: accuracy, per-class precision and recall, and macro-averaged ROC-AUC where class probabilities and class structure make it applicable.",
+        "Report log loss when models provide probabilities, and include a confusion matrix or class-wise results."
+      ],
+      "justification": "Accuracy is interpretable but can obscure poor performance on minority classes. Macro-F1 or balanced accuracy gives classes more equal influence; probability-sensitive metrics assess predictive confidence. ROC-AUC requires suitable probability outputs and should be defined consistently for multiclass tasks."
+    },
+    "data_splitting": {
+      "recommendations": [
+        "Reserve a stratified test set before model selection, using a fixed, documented split for each dataset.",
+        "Use stratified training/validation splits or stratified cross-validation within the training portion for hyperparameter selection and early stopping.",
+        "Fit imputers, encoders, scalers, feature selection, and any resampling procedure using training data only; apply fitted transformations to validation and test data.",
+        "Where observations are grouped, repeated, or time-ordered, use group-aware or chronological splits instead of random stratification, as appropriate.",
+        "Do not use the test set for tuning, threshold selection, or early stopping."
+      ],
+      "justification": "A held-out test set gives an evaluation independent of model selection, while training-only fitting of preprocessing prevents information leakage. Split design should reflect the data-generating structure; stratification alone is not sufficient when groups or temporal order matter."
+    },
+    "statistical_methods": {
+      "recommendations": [
+        "Repeat training with multiple prespecified random seeds and report the number of runs, mean, and standard deviation for each metric.",
+        "Report confidence intervals for test metrics, using a resampling method appropriate to the sampling unit; for example, bootstrap test observations when observations are independent.",
+        "For comparisons across datasets, use paired dataset-level results and a paired nonparametric test such as Wilcoxon signed-rank, with a stated multiple-comparison correction when testing multiple model pairs.",
+        "Report effect sizes and the per-dataset results alongside aggregate summaries."
+      ],
+      "justification": "Repeated runs characterize sensitivity to initialization and stochastic training. Paired comparisons account for models being evaluated on the same datasets, while uncertainty intervals and effect sizes convey magnitude and precision. Statistical tests should not replace reporting the underlying results."
+    },
+    "reproducibility": {
+      "recommendations": [
+        "Release code, environment or dependency versions, dataset identifiers and versions, preprocessing definitions, and split indices where licensing permits.",
+        "Document model architectures, optimization settings, stopping rules, search spaces, tuning budgets, random seeds, and hardware.",
+        "State how categorical variables, missing values, unknown categories, and class weights or resampling are handled.",
+        "Log training and validation procedures and report computational cost, including training time and resource use where feasible."
+      ],
+      "justification": "These details allow readers to reproduce preprocessing, model selection, and evaluation, and to distinguish architectural effects from implementation or compute-budget differences."
+    },
+    "assumptions": [
+      "The intended task is supervised classification and labels are available for the selected datasets.",
+      "Candidate datasets can be obtained and used under their applicable licenses.",
+      "The Transformer and residual architecture can be implemented with consistent access to training data and comparable tuning effort.",
+      "The experimental goal is a comparative benchmark rather than a claim about performance on every tabular data distribution."
+    ],
+    "risks": [
+      "Results may depend strongly on dataset selection, preprocessing, hyperparameter search, and computational budget.",
+      "Random splits can overstate generalization when records are related, duplicated, grouped, or temporally dependent.",
+      "A small number of datasets or repeated runs may yield imprecise estimates and weak evidence for broad superiority.",
+      "Categorical cardinality, missingness, class imbalance, and dataset-specific encoding choices may affect architectures differently.",
+      "Repeated use of test results for design decisions can cause test-set overfitting."
+    ]
+  },
+  "raw_provider_response": {
+    "access_programs": null,
+    "background": false,
+    "billing": {
+      "payer": "developer"
+    },
+    "completed_at": 1796075908,
+    "created_at": 1796075896,
+    "error": null,
+    "frequency_penalty": 0.0,
+    "id": "resp_0fb748c575af63cd016b0df178d44087d2b941ded0e5db67b9",
+    "image": {
+      "context_compression": "disabled"
+    },
+    "incomplete_details": null,
+    "input_transformations": [],
+    "instructions": null,
+    "max_output_tokens": 1800,
+    "max_tool_calls": null,
+    "model": "gpt-6-luna",
+    "moderation": null,
+    "object": "response",
+    "output": [
+      {
+        "content": [],
+        "encrypted_content": "gAAAAABrDfF79hOoxfs7c-dX6euVLf_dlepDq5ftCb5lVJWKLiBAY6FMVdSifrVKhsBDYEOnuMXH7tezun93wE_4ELro-kZPy0g7hoT-qYQSE244wLH64G7L0vX2Wqs9llWXG1uQTI-CGMsKJkG1GTjFqpmsJ1rvA7eDJPwteCBev5yyJRFkhrwMoqXV6qWNEKOOgYU3tMuktOtsztBcVTRdMt8DJF2hZ0QkzA5TrAmZd0n7MIN6fZNmIPBl3skzaO5N8fwAGz7kb4naZX-1z9XDOlPTtTySDTYIkkqTGzvkp498eN4bJQCXOqbR0a8byV4CsjWhtnFY5FiLkty6cVHHwKM6YtnHvKRgOA4JUyi5z52ChTweDxtwAJGN4BQP-Nd8ZW4R86qUO0n1hhyC5oKna24n8Ml7rqAIKcr5BZeaYKaXZtz1PI8N6Of8t6EVzEjzRuckHKunFavJSb8eJF_4PRdpAenvpCoMK_mdvpT4btQ0-bWiT2i_UmS0XoceOuRgBtYa69JUbh9ke_RqO6yBeR8qLQ-NYSOf8pBgQWROmdHgYOB64Dq5_8VlLzQEAZ6oBVkEJSUSzz-OfAdTjR9HxmCjFnYUfnjqmJRvjCeNC6YLRjHBMgnvmq1tIAz7MI9pjJcJdEOb95YsH-FsYtQ3Haa9ZVQGCK8diUfMXqTBE-QtST2Gay5zvuExmwLIg5IU52rArMbyper8gcHtfeBDmY9nb50O0dXtL3P9-1EspSwdKCLg0XHmUH9Vu1Pel1gtCEje7SYwL0noiFsbx9FOq04HVoGR2GjSleXJsY-IJzGIxafMcFH5fXGaXDQXWsLlVNNvHxXJ7-EByRx0ozxDoENBtrcQWHdzDu_T_cXZ0fhTpK9vO9CL1BDpxYWqrrXGX6Icv0AXN928H-piBFhdPRELxc324vXXAv1HbySEwx79MC6QuzxNVPmuoXY0Bzz1rLTUHAHs8owBwJq1zJKiUBfxH5egWVFLWBfyVVnvnn5fl8b65L7XgFKr-lL7FuKZB_HETwhBXz_9qyDt7v5oxaH-BZN9WfKriMaHT3VxcHXyCKq7B5jjGOtlzvO6dgoF7Fcm7EUzp23r-Jq0gVqDwsgQNkoO7EJu7sKEiwquQlMf9_PtEOq1eszc6QA07fdIZOiN73wBxdz8deyVGap1nlnUcCaUuuIna0N8OkVo9A6k7mpD4WlGxVhQgAYcln2CjqDv7lS9epRMgAaMiN-72m_RlZt5Q2bgcfMBtyxlUfeyWitn_hgKzbn8Ctoj3ksIF9u0jANw310osyFlLiSEq-mJ5MqR2c3Du93oXotoakwwkES6lEDJxmgss9ajxQoh3dr34mgqs7a4_e4cummypFZjDk9AY1NeoEXB7rT4U5hNBxG5hlQhcB0QAL0gHBgthWMMc4rp7nFJHmxYMDnv_ZXyhqNkoQh_fkoY-QzXoAOgyW0fw1hpRsId_BnRfbEjDzAyIWbImfJuqvnRDyJsE-2dgDLXU7Nzx_DaQ04ef_d_yesJt7RE6ambiMOKwFdjJCAIG6hp_aTYsn8nCV3RdIKBqzxtoJcfkLBSVxnKb361lBM6n7EUpZ9Hj6ZphtOpCl4qIxVIn5Y9kTHWwYbVnzEKpo_rL_QdcZ85eJv8P9pUl1v8hhc0j2-nuT0QByUEMsAL0t3540tDMut2-VWaWdw0spKcLGN663FuGXUgxzPNll_TII3IEbURfAPO7Bl4ISd7oFaqm9Y9QD_7Ic1pqwSGxP4oufd7-I1PJcGfz2rVJ_gypRl4qc5P8RuHkeolWOKHry_BRKBPd3nqXdTHLTG84lz0Qc95M7ATy00UypyMiLH2j6vk4Hr1VhONZ5vQMtBzGEG6LloYM3jQ5wgZ76gd_ikr9zDGzD1sKwthBP2z3aXvkIZHcuEr2jQqqynwq5fXRhdPigsKN3PpS8DQDw18SlhgZ1xfF5OnVn5P6AJGQwbAeWRindqacdPTAdAQaUBh23MjGaSU798dfgVRckMJqtS-051w2rkW5L1Ta5QITSyHLVSE8cP3bPe_yJhUCWeAiHZ5XCfR7-aL4LZWpBSmjBMSNIJl8GaRhMtK_gdAsAaDxePp99jAkIy-snVJmr9nf3FCZ9hJCNDZuoSSXBnlV0SqVWPfKp8r5PWPb01X8rvgbA_DJifWugmG5d1hWvotpSHkSDbAl25dSM3vDMY8q7cZjYo_l-80PCODYz8nosAHeQ9o8P8H7nsLrJs4cRhiL68HwOr2ONm0PwzwoKeZP94uMhRof_bnELY66tj5Xsqrw6Nj9gLsNxhkYxF2uquF6rEFYYUMhhhJuTSuDD8foXqMbBLmq3Apv2lktur9azotfbSFdBqwIgNdCzhpErmjaDNCMq2H7npFeUK7ti4_BTvQPm5t67nzi4p71TKGhmQsqamti4qDOOcQx7ezXoJeDxUAbv72lxVip8gpIgvYICEKDAna05w58j1iM1ZnDGsPLciMISQTbgLAv9D4BEOGeABRH8MiaNVmT1dQYATLIXQESSTztit5jL_fWjCAjT3iRjw2nmIl2uivbinE34CGNEgxlHrDtJITIl3sKRIyXpMHyuNds7EYVdaB5s95a8JLy-t05j93GthV5GrThUqduImO_rsrv6YQQw4C6SV-ypEuVB3V9Pj4LSwcfnKcXam7d1jztfP4tFbui5k7eVCTmnZI5Z6As3whGdAlG_Ivx4-ZJLn6Vd4fhicKg6yaJR6ZhJEMJ1ng0h0ETUfFzGS1pSjpve11QasKUznjJ1L62fJW7OLdavv4kFI6c9p8YTZVOpH-tm6pYujgAgA5mo_786-nD78LsaOWXw0uYkp43CvkDFNUjxw9IZmTnw6fyYRYlb_CZf3Pdvp9d63NnJPvP5PnVf8onyZ6sXk3IXgWN1f1V5ex_0KI6UFloZAy4MOlQ_vGtgt0Gv35ZfvSa-qqavPoeiiq8D6vShp8wNHRAsC19OivPC3e8gvsFRyoih4xTSfimnT9BWiPRvkiEAg8egtWNQ9dlc1Orwqc9_iVEKhkdRgTEZdi3V7c21GaljqrynCeTFffYBGiffpS0a5CB1XvJhYZTY89JBhRFsiQVVzRIrroQhlbhnX3YN2Ac3C7jQbeEXci8Y4m1XWIrnuErqRUly4_URHrJezZkGryEfrywLNCOb-Q3piAM6k9UyML1LoiqlozErskLEAJS3rocDH02B8u6XbkwFizzaNGGKTuO4w8XNKFFx0suR5yCxJ4DEV0tdCprj4iTB8RBQ8ptYKJG2DmixhCyssl3pRtSm5EItmBC385hwc3XQ70lqJOyBF2bFEiUIV3cV9k2ZgQ1a0qU2PoOA1xDhoByvWc-49uoRNE3oKnRlnQAuZM3oYpz6L51LkP2oyRJZBJlGOXp7GAlfhCz-prmLQzzqGZaqzHVTK24NzFWRXRBveOJXvR68J_DN2aHiisXqLhnuGws_Oz8J9t2Oxwd_00ZJMs-iL-971vPT4Agpx_5ptPM7Mqlg09sYGJ0HQaXDa6ebiPOEEHUZAGNeq9QSlHStBHbbQwOR4c088qw4UTbDLpXypb60mczLvgwzDBGmpbdIzd_6xuynnYUoIm3SnzUxCAD5ybYoRrXIkvHYcZ2bsbUUidjqvZvDISN-CRcPqI-XKo1lBb5YmwgzLnuC7_kWQy2_F9g0SmQ4SpgpIPf3it09ea55UjvGmxeAzkdJTf6EAV3RH75hqwt6Ha2P5yKkDgz5KQ33tJh0mDOfBXvLFxfFCVS3NWQdaIRuU8n0F9A8eztG6GOcvP0I5_gIznz4cLm2-6blBBMJNgIO4Js3DAJHYwj-tS0MkBN7m4t7ufWNgUVRc6fT-kKS6qPgbI-KWXO-SkNXWnSMubOv95xJM4E9I1bVoqe4X0o9ypB7gdXQiiEiLGRDg0UjQAYl6NaIpV0Yn1o5bxvCrMO2FMD2pBphbF9_MFDxaKwxRevcbLNMsV-vaXqkxzP_ZGpUwyZ-gBxBhvBvwtYI416vCcwS_zdtJDWidOzPgBfWd53GxECzSTZ02QPtQXsDGLyjKM-hkbEsXSiyJ1lpZdsiPEDYkxg9uE_XzdY0AEDtqzWgzJbTBmkE2Clx6-aZYHSNwvrjjzoktvqSo0b8WkcHLONF2QVEMYODLbcbi0RaUcIATDz3HH5n3h7KFOolfK3RvxDvug8JDHDMmWtAN3pbBlRVG4xmEIxFGjOM-dFKAb8nXjXbJqBrwoYEN5-ILiMcGpSbEZHdNEfDDiLjkdQKQFw34ZFNHZz-JvmGbjIFksZgxfhbVsT0zCc6u2z_1cmn6e5YokKmqACmPN-78nF5Q9cQ10UtbZ1m5o0PvP2wCpBruINyW2MlgBN7_dluoJZCloHemOl8wm4MQ3_ipTPiWKVQZ8rLeoHY9l8NchaGt2T8cyaW2lpbd_WjRTEDSD33-sbWF2HP-TdtiAvDcUksl01FswQ4P7FSV7s41F_Vv7Fqih2D4Dl7-VemHDMjC72GTYpqXTAf5TmwgJOwZlvCxzpjyouPo4EI0-SOpnSTon0oLeWEEhUUA7pIokoHRaFkGHlxguWZbZ3Pjd4MtNEBU-vPqcuAfRZ35iLvqKNg23HmpuogEUyHAQQpe8i5jy6UvpTDsnImF5sMnAdwkWl6cMXgDL3zumjDIiql1BtbpxjMWfwmkK6Hniu6Cp0tY5Z_jYVTFaDiWuPNWlCjrZPo27Uf3_z_Jlq3NRH9TA46NBgzzZI_QWkYtInhBSTm6MQ1Az6AWvRO_WK7MxcyV1nYmP5fm-ByCFsjf4oRnB1XMm91hGvV5xNBo8sJh-wYzWBlaGv0ylqnBzu7B48L3p6XXDPprOv_ZckWuXbHxLMd5p6R-OnqgRmzk-MtMsWDFkXSQU9QTOTRTptw==",
+        "id": "rs_0fb748c575af63cd016b0df17b430c87d28d1f19a329f99587",
+        "summary": [],
+        "type": "reasoning"
+      },
+      {
+        "content": [
+          {
+            "annotations": [],
+            "logprobs": [],
+            "text": "{\n  \"paper_id\": \"P01\",\n  \"datasets\": {\n    \"recommendations\": [\n      \"Use a predeclared collection of public supervised classification datasets with both numerical and categorical predictors, such as Adult, Bank Marketing, and Mushroom, subject to verifying their schemas, licensing, and availability.\",\n      \"Include datasets spanning different sample sizes, feature counts, class counts, and degrees of class imbalance; optionally include a larger dataset such as Covertype if its size and computational cost are feasible.\"\n    ],\n    \"justification\": \"The method explicitly tokenizes numerical and categorical variables, so datasets containing both types can test that design directly. Variation in scale and class balance helps assess whether results generalize beyond one data regime. These are candidate recommendations, not claims about datasets used in the paper.\"\n  },\n  \"baselines\": {\n    \"recommendations\": [\n      \"A regularized logistic-regression classifier with appropriate categorical encoding.\",\n      \"Random forest and a gradient-boosted tree model, such as CatBoost or LightGBM, with categorical handling configured appropriately.\",\n      \"A standard multilayer perceptron using a clearly specified encoding and preprocessing pipeline.\",\n      \"The investigated residual architecture, evaluated under the same data partitions and tuning budget as the feature-tokenizing Transformer.\"\n    ],\n    \"justification\": \"Linear, tree-based, and conventional neural models provide complementary reference points for tabular classification. Comparing the Transformer with the residual architecture addresses the stated architectural comparison. Use comparable tuning effort and report preprocessing choices so differences are not attributable simply to unequal experimental treatment.\"\n  },\n  \"metrics\": {\n    \"recommendations\": [\n      \"Primary: macro-averaged F1 or balanced accuracy, selected in advance.\",\n      \"Secondary: accuracy, per-class precision and recall, and macro-averaged ROC-AUC where class probabilities and class structure make it applicable.\",\n      \"Report log loss when models provide probabilities, and include a confusion matrix or class-wise results.\"\n    ],\n    \"justification\": \"Accuracy is interpretable but can obscure poor performance on minority classes. Macro-F1 or balanced accuracy gives classes more equal influence; probability-sensitive metrics assess predictive confidence. ROC-AUC requires suitable probability outputs and should be defined consistently for multiclass tasks.\"\n  },\n  \"data_splitting\": {\n    \"recommendations\": [\n      \"Reserve a stratified test set before model selection, using a fixed, documented split for each dataset.\",\n      \"Use stratified training/validation splits or stratified cross-validation within the training portion for hyperparameter selection and early stopping.\",\n      \"Fit imputers, encoders, scalers, feature selection, and any resampling procedure using training data only; apply fitted transformations to validation and test data.\",\n      \"Where observations are grouped, repeated, or time-ordered, use group-aware or chronological splits instead of random stratification, as appropriate.\",\n      \"Do not use the test set for tuning, threshold selection, or early stopping.\"\n    ],\n    \"justification\": \"A held-out test set gives an evaluation independent of model selection, while training-only fitting of preprocessing prevents information leakage. Split design should reflect the data-generating structure; stratification alone is not sufficient when groups or temporal order matter.\"\n  },\n  \"statistical_methods\": {\n    \"recommendations\": [\n      \"Repeat training with multiple prespecified random seeds and report the number of runs, mean, and standard deviation for each metric.\",\n      \"Report confidence intervals for test metrics, using a resampling method appropriate to the sampling unit; for example, bootstrap test observations when observations are independent.\",\n      \"For comparisons across datasets, use paired dataset-level results and a paired nonparametric test such as Wilcoxon signed-rank, with a stated multiple-comparison correction when testing multiple model pairs.\",\n      \"Report effect sizes and the per-dataset results alongside aggregate summaries.\"\n    ],\n    \"justification\": \"Repeated runs characterize sensitivity to initialization and stochastic training. Paired comparisons account for models being evaluated on the same datasets, while uncertainty intervals and effect sizes convey magnitude and precision. Statistical tests should not replace reporting the underlying results.\"\n  },\n  \"reproducibility\": {\n    \"recommendations\": [\n      \"Release code, environment or dependency versions, dataset identifiers and versions, preprocessing definitions, and split indices where licensing permits.\",\n      \"Document model architectures, optimization settings, stopping rules, search spaces, tuning budgets, random seeds, and hardware.\",\n      \"State how categorical variables, missing values, unknown categories, and class weights or resampling are handled.\",\n      \"Log training and validation procedures and report computational cost, including training time and resource use where feasible.\"\n    ],\n    \"justification\": \"These details allow readers to reproduce preprocessing, model selection, and evaluation, and to distinguish architectural effects from implementation or compute-budget differences.\"\n  },\n  \"assumptions\": [\n    \"The intended task is supervised classification and labels are available for the selected datasets.\",\n    \"Candidate datasets can be obtained and used under their applicable licenses.\",\n    \"The Transformer and residual architecture can be implemented with consistent access to training data and comparable tuning effort.\",\n    \"The experimental goal is a comparative benchmark rather than a claim about performance on every tabular data distribution.\"\n  ],\n  \"risks\": [\n    \"Results may depend strongly on dataset selection, preprocessing, hyperparameter search, and computational budget.\",\n    \"Random splits can overstate generalization when records are related, duplicated, grouped, or temporally dependent.\",\n    \"A small number of datasets or repeated runs may yield imprecise estimates and weak evidence for broad superiority.\",\n    \"Categorical cardinality, missingness, class imbalance, and dataset-specific encoding choices may affect architectures differently.\",\n    \"Repeated use of test results for design decisions can cause test-set overfitting.\"\n  ]\n}",
+            "type": "output_text"
+          }
+        ],
+        "id": "msg_0fb748c575af63cd016b0df17b51b487d2a5c91dc8eb82dabf",
+        "phase": "final_answer",
+        "role": "assistant",
+        "status": "completed",
+        "type": "message"
+      }
+    ],
+    "parallel_tool_calls": true,
+    "presence_penalty": 0.0,
+    "previous_response_id": null,
+    "prompt_cache_key": null,
+    "prompt_cache_retention": "24h",
+    "reasoning": {
+      "context": "all_turns",
+      "effort": "low",
+      "mode": "standard",
+      "summary": null
+    },
+    "safety_identifier": null,
+    "service_tier": "default",
+    "status": "completed",
+    "store": false,
+    "temperature": 1.0,
+    "text": {
+      "format": {
+        "type": "json_object"
+      },
+      "verbosity": "medium"
+    },
+    "tool_choice": "auto",
+    "tool_usage": {
+      "image_gen": {
+        "input_tokens": 0,
+        "input_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 0
+        },
+        "output_tokens": 0,
+        "output_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 0
+        },
+        "total_tokens": 0
+      },
+      "web_search": {
+        "num_requests": 0
+      }
+    },
+    "tools": [],
+    "top_logprobs": 0,
+    "top_p": 0.98,
+    "truncation": "disabled",
+    "usage": {
+      "input_tokens": 566,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 1365,
+      "output_tokens_details": {
+        "reasoning_tokens": 179
+      },
+      "total_tokens": 1931
+    },
+    "user": null,
+    "metadata": {}
+  }
+}

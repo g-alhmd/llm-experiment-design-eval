@@ -1,0 +1,217 @@
+{
+  "schema_version": "1.0",
+  "study_id": "cs5063_llm_experimental_design_v2",
+  "experiment_id": "P02__openai_gpt_6_2_sol__structured__r03",
+  "paper_id": "P02",
+  "input_status": "approved_for_generation",
+  "model_name": "openai_gpt_6_2_sol",
+  "provider": "openai",
+  "model_id_requested": "gpt-6.2-sol",
+  "prompt_condition": "structured",
+  "run_number": 3,
+  "generation_parameters": {
+    "temperature": null,
+    "response_format": "json_object",
+    "max_output_tokens": 1800,
+    "timeout_seconds": 120,
+    "max_retries": 2
+  },
+  "config_sha256": "16703829d70d36f2161e7e183fceb2311ac48d760837e53a0d78bfd3f6b15823",
+  "input_sha256": "da1ede24adbd3d4beaf383bdc550c6ee6cdac1090897363b916c7a8f9c088aa0",
+  "prompt_sha256": "5ef9332d9968e85b1b01142dc052cc7a9ee05933e41f74b199fb2ab66b439665",
+  "system_prompt": "You are a senior machine-learning researcher. Propose a scientifically defensible experimental design using only the supplied research context. Do not claim that an unstated published choice is known. State assumptions and avoid inventing evidence. Return only valid JSON matching the supplied schema.",
+  "user_prompt": "RESEARCH CONTEXT\npaper_id: P02\nresearch_problem: Develop interpretable tabular classification.\nmethod_context: Sequential attention selects features per instance using sparse masks. Shared and step-specific transformations generate decision representations that are aggregated for prediction. Optional masked-feature reconstruction supports pretraining.\n\nINSTRUCTIONS\nPropose an experimental setup by completing this ordered checklist:\n1. Recommend suitable datasets and justify suitability.\n2. Recommend baseline models and justify the comparison.\n3. Choose evaluation metrics and justify their fit to the task.\n4. Specify data splitting and validation while preventing leakage.\n5. Specify statistical methods, uncertainty, and repeated runs.\n6. Specify reproducibility requirements.\n7. List assumptions and risks.\n\nOUTPUT JSON SCHEMA\n{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"paper_id\":{\"type\":\"string\"},\"datasets\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"recommendations\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"justification\":{\"type\":\"string\"}},\"required\":[\"recommendations\",\"justification\"]},\"baselines\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"recommendations\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"justification\":{\"type\":\"string\"}},\"required\":[\"recommendations\",\"justification\"]},\"metrics\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"recommendations\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"justification\":{\"type\":\"string\"}},\"required\":[\"recommendations\",\"justification\"]},\"data_splitting\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"recommendations\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"justification\":{\"type\":\"string\"}},\"required\":[\"recommendations\",\"justification\"]},\"statistical_methods\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"recommendations\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"justification\":{\"type\":\"string\"}},\"required\":[\"recommendations\",\"justification\"]},\"reproducibility\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"recommendations\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"justification\":{\"type\":\"string\"}},\"required\":[\"recommendations\",\"justification\"]},\"assumptions\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"risks\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}}},\"required\":[\"paper_id\",\"datasets\",\"baselines\",\"metrics\",\"data_splitting\",\"statistical_methods\",\"reproducibility\",\"assumptions\",\"risks\"]}",
+  "started_at_utc": "2026-11-30T22:15:23.010137Z",
+  "attempts": [
+    {
+      "attempt": 1,
+      "started_at_utc": "2026-11-30T22:15:23.010150Z",
+      "status": "success"
+    }
+  ],
+  "status": "success",
+  "completed_at_utc": "2026-11-30T22:15:47.517276Z",
+  "provider_request_id": "resp_0e97b64f7234c3c3016b0df57b7f7487d28a4bfdb0d3367d8c",
+  "model_id_returned": "gpt-6.2-sol",
+  "latency_seconds": 24.5054,
+  "input_tokens": 562,
+  "output_tokens": 1313,
+  "estimated_cost_usd": 0.014254,
+  "raw_text": "{\n  \"paper_id\": \"P02\",\n  \"datasets\": {\n    \"recommendations\": [\n      \"Use Adult for mixed numerical and categorical binary classification.\",\n      \"Use Covertype for larger-scale multiclass classification with numerical and binary features.\",\n      \"Use a public credit-default dataset to test performance under class imbalance.\",\n      \"Include a synthetic benchmark with known instance-specific feature relevance, interaction rules, and correlated distractors. Record which original features determine each example's label.\"\n    ],\n    \"justification\": \"The real datasets test predictive performance across different feature types, scales, and class distributions. The synthetic benchmark directly tests whether masks recover known instance-specific relevance, which is generally unavailable for real data.\"\n  },\n  \"baselines\": {\n    \"recommendations\": [\n      \"Compare with regularized logistic regression and a shallow decision tree as transparent reference models.\",\n      \"Compare with gradient-boosted trees and a dense multilayer perceptron as nonlinear predictive baselines.\",\n      \"Ablate the proposed model by replacing sparse masks with dense attention and, separately, by replacing instance-specific masks with a global learned mask. Also compare shared-only and step-specific-only transformations with the combined design.\",\n      \"Compare masked-feature reconstruction pretraining with training from scratch using the same labeled examples. Report the unlabeled data and additional compute used.\",\n      \"For explanation comparisons, include random feature rankings and at least one post-hoc attribution method applied to a strong predictive baseline. Compare rankings at the same original-feature budget.\"\n    ],\n    \"justification\": \"These comparisons distinguish predictive gains from the contributions of sparsity, instance-specific selection, transformation sharing, and pretraining. Match capacity where feasible, use comparable tuning budgets, and report compute differences.\"\n  },\n  \"metrics\": {\n    \"recommendations\": [\n      \"Use balanced accuracy as the primary predictive metric across datasets; report accuracy, macro-F1, and log loss as secondary metrics. For imbalanced binary tasks, also report average precision for the minority class.\",\n      \"Report the number of original features selected per instance and across decision steps. Aggregate encoded columns back to their source features before scoring.\",\n      \"On synthetic data, report instance-level precision and recall against the known relevant feature set at prespecified feature budgets.\",\n      \"On real data, measure how predictions change when highly ranked features are perturbed, compared with random features at the same budget. Use multiple replacement schemes to check sensitivity to unrealistic inputs.\",\n      \"Report agreement between feature rankings across training seeds on the same held-out examples.\"\n    ],\n    \"justification\": \"Balanced accuracy gives each class equal weight, while log loss assesses probabilistic predictions. Sparsity, recovery, perturbation sensitivity, and stability address distinct properties of the masks; none alone establishes interpretability or causal relevance.\"\n  },\n  \"data_splitting\": {\n    \"recommendations\": [\n      \"Use an official test split when it is compatible with the intended evaluation; otherwise reserve a stratified test set for independent rows. Use group-disjoint or chronological splits when the deployment setting requires them.\",\n      \"Audit duplicates, repeated entities, and features derived from outcomes before finalizing splits. Keep related rows together when their separation would leak information.\",\n      \"Tune hyperparameters and select training duration by cross-validation within the development set. Fit imputation, encoding, scaling, resampling, and reconstruction pretraining only on the training portion of each fold.\",\n      \"After selection, refit on the development set using a training schedule chosen without the test set. Freeze metric definitions, decision thresholds, and explanation budgets before test evaluation. Exclude validation and test rows from pretraining, even without labels.\"\n    ],\n    \"justification\": \"Split rules should reflect the intended generalization setting. Fold-local fitting prevents preprocessing and self-supervised pretraining from leaking information into validation or test results.\"\n  },\n  \"statistical_methods\": {\n    \"recommendations\": [\n      \"Train each stochastic configuration with at least five prespecified seeds on the same splits and report per-seed scores, means, and standard deviations.\",\n      \"Report paired differences against prespecified baselines with 95% bootstrap confidence intervals. Resample the same held-out units for all models, preserving groups or temporal blocks where applicable, and recompute each metric before averaging differences over seeds.\",\n      \"Describe bootstrap intervals as test-sample uncertainty conditional on the fitted runs, and report seed variability separately. Do not treat repeated seeds on the same test set as independent datasets.\",\n      \"Prespecify primary comparisons and apply Holm correction if testing multiple confirmatory hypotheses. Report per-dataset effect sizes and treat aggregate findings across the small benchmark suite as descriptive.\"\n    ],\n    \"justification\": \"Paired comparisons account for models being evaluated on the same examples. Separating test-sample uncertainty from seed variability avoids overstating the amount of independent evidence.\"\n  },\n  \"reproducibility\": {\n    \"recommendations\": [\n      \"Record dataset versions, checksums, feature definitions, preprocessing rules, split indices, and seeds.\",\n      \"Release code and configurations for training, pretraining, ablations, tuning, and evaluation. Document mask extraction, aggregation across steps, feature grouping, and the synthetic data generator.\",\n      \"Record search spaces, trial budgets, selection criteria, stopping rules, dependency versions, hardware, and runtimes.\",\n      \"Release per-run metrics and, where permitted, held-out predictions and masks with scripts that regenerate tables and figures.\"\n    ],\n    \"justification\": \"These artifacts allow others to audit leakage controls, reproduce model selection, and verify both predictive and explanation results.\"\n  },\n  \"assumptions\": [\n    \"The named datasets are proposed benchmarks, not asserted choices of paper P02.\",\n    \"The evaluation targets inductive classification; unlabeled test inputs are not available during training.\",\n    \"Synthetic relevance is defined by the generating rule and does not establish ground-truth explanations for real examples.\"\n  ],\n  \"risks\": [\n    \"Correlated predictors may yield different but equally predictive masks, making exact recovery or seed agreement misleading.\",\n    \"Feature perturbations may produce unrealistic examples and exaggerate apparent explanation fidelity.\",\n    \"Sparse masks can appear interpretable even when later transformations make predictions difficult to explain.\",\n    \"Differences in capacity, tuning, compute, or unlabeled data may confound attribution of gains to the proposed architecture.\",\n    \"A small benchmark suite may not represent performance under deployment shift.\"\n  ]\n}",
+  "parsed_response": {
+    "paper_id": "P02",
+    "datasets": {
+      "recommendations": [
+        "Use Adult for mixed numerical and categorical binary classification.",
+        "Use Covertype for larger-scale multiclass classification with numerical and binary features.",
+        "Use a public credit-default dataset to test performance under class imbalance.",
+        "Include a synthetic benchmark with known instance-specific feature relevance, interaction rules, and correlated distractors. Record which original features determine each example's label."
+      ],
+      "justification": "The real datasets test predictive performance across different feature types, scales, and class distributions. The synthetic benchmark directly tests whether masks recover known instance-specific relevance, which is generally unavailable for real data."
+    },
+    "baselines": {
+      "recommendations": [
+        "Compare with regularized logistic regression and a shallow decision tree as transparent reference models.",
+        "Compare with gradient-boosted trees and a dense multilayer perceptron as nonlinear predictive baselines.",
+        "Ablate the proposed model by replacing sparse masks with dense attention and, separately, by replacing instance-specific masks with a global learned mask. Also compare shared-only and step-specific-only transformations with the combined design.",
+        "Compare masked-feature reconstruction pretraining with training from scratch using the same labeled examples. Report the unlabeled data and additional compute used.",
+        "For explanation comparisons, include random feature rankings and at least one post-hoc attribution method applied to a strong predictive baseline. Compare rankings at the same original-feature budget."
+      ],
+      "justification": "These comparisons distinguish predictive gains from the contributions of sparsity, instance-specific selection, transformation sharing, and pretraining. Match capacity where feasible, use comparable tuning budgets, and report compute differences."
+    },
+    "metrics": {
+      "recommendations": [
+        "Use balanced accuracy as the primary predictive metric across datasets; report accuracy, macro-F1, and log loss as secondary metrics. For imbalanced binary tasks, also report average precision for the minority class.",
+        "Report the number of original features selected per instance and across decision steps. Aggregate encoded columns back to their source features before scoring.",
+        "On synthetic data, report instance-level precision and recall against the known relevant feature set at prespecified feature budgets.",
+        "On real data, measure how predictions change when highly ranked features are perturbed, compared with random features at the same budget. Use multiple replacement schemes to check sensitivity to unrealistic inputs.",
+        "Report agreement between feature rankings across training seeds on the same held-out examples."
+      ],
+      "justification": "Balanced accuracy gives each class equal weight, while log loss assesses probabilistic predictions. Sparsity, recovery, perturbation sensitivity, and stability address distinct properties of the masks; none alone establishes interpretability or causal relevance."
+    },
+    "data_splitting": {
+      "recommendations": [
+        "Use an official test split when it is compatible with the intended evaluation; otherwise reserve a stratified test set for independent rows. Use group-disjoint or chronological splits when the deployment setting requires them.",
+        "Audit duplicates, repeated entities, and features derived from outcomes before finalizing splits. Keep related rows together when their separation would leak information.",
+        "Tune hyperparameters and select training duration by cross-validation within the development set. Fit imputation, encoding, scaling, resampling, and reconstruction pretraining only on the training portion of each fold.",
+        "After selection, refit on the development set using a training schedule chosen without the test set. Freeze metric definitions, decision thresholds, and explanation budgets before test evaluation. Exclude validation and test rows from pretraining, even without labels."
+      ],
+      "justification": "Split rules should reflect the intended generalization setting. Fold-local fitting prevents preprocessing and self-supervised pretraining from leaking information into validation or test results."
+    },
+    "statistical_methods": {
+      "recommendations": [
+        "Train each stochastic configuration with at least five prespecified seeds on the same splits and report per-seed scores, means, and standard deviations.",
+        "Report paired differences against prespecified baselines with 95% bootstrap confidence intervals. Resample the same held-out units for all models, preserving groups or temporal blocks where applicable, and recompute each metric before averaging differences over seeds.",
+        "Describe bootstrap intervals as test-sample uncertainty conditional on the fitted runs, and report seed variability separately. Do not treat repeated seeds on the same test set as independent datasets.",
+        "Prespecify primary comparisons and apply Holm correction if testing multiple confirmatory hypotheses. Report per-dataset effect sizes and treat aggregate findings across the small benchmark suite as descriptive."
+      ],
+      "justification": "Paired comparisons account for models being evaluated on the same examples. Separating test-sample uncertainty from seed variability avoids overstating the amount of independent evidence."
+    },
+    "reproducibility": {
+      "recommendations": [
+        "Record dataset versions, checksums, feature definitions, preprocessing rules, split indices, and seeds.",
+        "Release code and configurations for training, pretraining, ablations, tuning, and evaluation. Document mask extraction, aggregation across steps, feature grouping, and the synthetic data generator.",
+        "Record search spaces, trial budgets, selection criteria, stopping rules, dependency versions, hardware, and runtimes.",
+        "Release per-run metrics and, where permitted, held-out predictions and masks with scripts that regenerate tables and figures."
+      ],
+      "justification": "These artifacts allow others to audit leakage controls, reproduce model selection, and verify both predictive and explanation results."
+    },
+    "assumptions": [
+      "The named datasets are proposed benchmarks, not asserted choices of paper P02.",
+      "The evaluation targets inductive classification; unlabeled test inputs are not available during training.",
+      "Synthetic relevance is defined by the generating rule and does not establish ground-truth explanations for real examples."
+    ],
+    "risks": [
+      "Correlated predictors may yield different but equally predictive masks, making exact recovery or seed agreement misleading.",
+      "Feature perturbations may produce unrealistic examples and exaggerate apparent explanation fidelity.",
+      "Sparse masks can appear interpretable even when later transformations make predictions difficult to explain.",
+      "Differences in capacity, tuning, compute, or unlabeled data may confound attribution of gains to the proposed architecture.",
+      "A small benchmark suite may not represent performance under deployment shift."
+    ]
+  },
+  "raw_provider_response": {
+    "access_programs": {
+      "cyber": "standard"
+    },
+    "background": false,
+    "billing": {
+      "payer": "developer"
+    },
+    "completed_at": 1796076947,
+    "created_at": 1796076923,
+    "error": null,
+    "frequency_penalty": 0.0,
+    "id": "resp_0e97b64f7234c3c3016b0df57b7f7487d28a4bfdb0d3367d8c",
+    "image": {
+      "context_compression": "disabled"
+    },
+    "incomplete_details": null,
+    "input_transformations": [],
+    "instructions": null,
+    "max_output_tokens": 1800,
+    "max_tool_calls": null,
+    "model": "gpt-6.2-sol",
+    "moderation": null,
+    "object": "response",
+    "output": [
+      {
+        "content": [
+          {
+            "annotations": [],
+            "logprobs": [],
+            "text": "{\n  \"paper_id\": \"P02\",\n  \"datasets\": {\n    \"recommendations\": [\n      \"Use Adult for mixed numerical and categorical binary classification.\",\n      \"Use Covertype for larger-scale multiclass classification with numerical and binary features.\",\n      \"Use a public credit-default dataset to test performance under class imbalance.\",\n      \"Include a synthetic benchmark with known instance-specific feature relevance, interaction rules, and correlated distractors. Record which original features determine each example's label.\"\n    ],\n    \"justification\": \"The real datasets test predictive performance across different feature types, scales, and class distributions. The synthetic benchmark directly tests whether masks recover known instance-specific relevance, which is generally unavailable for real data.\"\n  },\n  \"baselines\": {\n    \"recommendations\": [\n      \"Compare with regularized logistic regression and a shallow decision tree as transparent reference models.\",\n      \"Compare with gradient-boosted trees and a dense multilayer perceptron as nonlinear predictive baselines.\",\n      \"Ablate the proposed model by replacing sparse masks with dense attention and, separately, by replacing instance-specific masks with a global learned mask. Also compare shared-only and step-specific-only transformations with the combined design.\",\n      \"Compare masked-feature reconstruction pretraining with training from scratch using the same labeled examples. Report the unlabeled data and additional compute used.\",\n      \"For explanation comparisons, include random feature rankings and at least one post-hoc attribution method applied to a strong predictive baseline. Compare rankings at the same original-feature budget.\"\n    ],\n    \"justification\": \"These comparisons distinguish predictive gains from the contributions of sparsity, instance-specific selection, transformation sharing, and pretraining. Match capacity where feasible, use comparable tuning budgets, and report compute differences.\"\n  },\n  \"metrics\": {\n    \"recommendations\": [\n      \"Use balanced accuracy as the primary predictive metric across datasets; report accuracy, macro-F1, and log loss as secondary metrics. For imbalanced binary tasks, also report average precision for the minority class.\",\n      \"Report the number of original features selected per instance and across decision steps. Aggregate encoded columns back to their source features before scoring.\",\n      \"On synthetic data, report instance-level precision and recall against the known relevant feature set at prespecified feature budgets.\",\n      \"On real data, measure how predictions change when highly ranked features are perturbed, compared with random features at the same budget. Use multiple replacement schemes to check sensitivity to unrealistic inputs.\",\n      \"Report agreement between feature rankings across training seeds on the same held-out examples.\"\n    ],\n    \"justification\": \"Balanced accuracy gives each class equal weight, while log loss assesses probabilistic predictions. Sparsity, recovery, perturbation sensitivity, and stability address distinct properties of the masks; none alone establishes interpretability or causal relevance.\"\n  },\n  \"data_splitting\": {\n    \"recommendations\": [\n      \"Use an official test split when it is compatible with the intended evaluation; otherwise reserve a stratified test set for independent rows. Use group-disjoint or chronological splits when the deployment setting requires them.\",\n      \"Audit duplicates, repeated entities, and features derived from outcomes before finalizing splits. Keep related rows together when their separation would leak information.\",\n      \"Tune hyperparameters and select training duration by cross-validation within the development set. Fit imputation, encoding, scaling, resampling, and reconstruction pretraining only on the training portion of each fold.\",\n      \"After selection, refit on the development set using a training schedule chosen without the test set. Freeze metric definitions, decision thresholds, and explanation budgets before test evaluation. Exclude validation and test rows from pretraining, even without labels.\"\n    ],\n    \"justification\": \"Split rules should reflect the intended generalization setting. Fold-local fitting prevents preprocessing and self-supervised pretraining from leaking information into validation or test results.\"\n  },\n  \"statistical_methods\": {\n    \"recommendations\": [\n      \"Train each stochastic configuration with at least five prespecified seeds on the same splits and report per-seed scores, means, and standard deviations.\",\n      \"Report paired differences against prespecified baselines with 95% bootstrap confidence intervals. Resample the same held-out units for all models, preserving groups or temporal blocks where applicable, and recompute each metric before averaging differences over seeds.\",\n      \"Describe bootstrap intervals as test-sample uncertainty conditional on the fitted runs, and report seed variability separately. Do not treat repeated seeds on the same test set as independent datasets.\",\n      \"Prespecify primary comparisons and apply Holm correction if testing multiple confirmatory hypotheses. Report per-dataset effect sizes and treat aggregate findings across the small benchmark suite as descriptive.\"\n    ],\n    \"justification\": \"Paired comparisons account for models being evaluated on the same examples. Separating test-sample uncertainty from seed variability avoids overstating the amount of independent evidence.\"\n  },\n  \"reproducibility\": {\n    \"recommendations\": [\n      \"Record dataset versions, checksums, feature definitions, preprocessing rules, split indices, and seeds.\",\n      \"Release code and configurations for training, pretraining, ablations, tuning, and evaluation. Document mask extraction, aggregation across steps, feature grouping, and the synthetic data generator.\",\n      \"Record search spaces, trial budgets, selection criteria, stopping rules, dependency versions, hardware, and runtimes.\",\n      \"Release per-run metrics and, where permitted, held-out predictions and masks with scripts that regenerate tables and figures.\"\n    ],\n    \"justification\": \"These artifacts allow others to audit leakage controls, reproduce model selection, and verify both predictive and explanation results.\"\n  },\n  \"assumptions\": [\n    \"The named datasets are proposed benchmarks, not asserted choices of paper P02.\",\n    \"The evaluation targets inductive classification; unlabeled test inputs are not available during training.\",\n    \"Synthetic relevance is defined by the generating rule and does not establish ground-truth explanations for real examples.\"\n  ],\n  \"risks\": [\n    \"Correlated predictors may yield different but equally predictive masks, making exact recovery or seed agreement misleading.\",\n    \"Feature perturbations may produce unrealistic examples and exaggerate apparent explanation fidelity.\",\n    \"Sparse masks can appear interpretable even when later transformations make predictions difficult to explain.\",\n    \"Differences in capacity, tuning, compute, or unlabeled data may confound attribution of gains to the proposed architecture.\",\n    \"A small benchmark suite may not represent performance under deployment shift.\"\n  ]\n}",
+            "type": "output_text"
+          }
+        ],
+        "id": "msg_0e97b64f7234c3c3016b0df57c564c87d2af616254556fe1ca",
+        "phase": "final_answer",
+        "role": "assistant",
+        "status": "completed",
+        "type": "message"
+      }
+    ],
+    "parallel_tool_calls": true,
+    "presence_penalty": 0.0,
+    "previous_response_id": null,
+    "prompt_cache_key": null,
+    "prompt_cache_retention": "24h",
+    "reasoning": {
+      "context": "all_turns",
+      "effort": "low",
+      "mode": "standard",
+      "summary": null
+    },
+    "safety_identifier": null,
+    "service_tier": "default",
+    "status": "completed",
+    "store": false,
+    "temperature": 1.0,
+    "text": {
+      "format": {
+        "type": "json_object"
+      },
+      "verbosity": "medium"
+    },
+    "tool_choice": "auto",
+    "tool_usage": {
+      "image_gen": {
+        "input_tokens": 0,
+        "input_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 0
+        },
+        "output_tokens": 0,
+        "output_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 0
+        },
+        "total_tokens": 0
+      },
+      "web_search": {
+        "num_requests": 0
+      }
+    },
+    "tools": [],
+    "top_logprobs": 0,
+    "top_p": 1.0,
+    "truncation": "disabled",
+    "usage": {
+      "input_tokens": 562,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 1313,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1875
+    },
+    "user": null,
+    "metadata": {}
+  }
+}

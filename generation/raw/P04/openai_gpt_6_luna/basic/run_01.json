@@ -1,0 +1,221 @@
+{
+  "schema_version": "1.0",
+  "study_id": "cs5063_llm_experimental_design_v2",
+  "experiment_id": "P04__openai_gpt_6_luna__basic__r01",
+  "paper_id": "P04",
+  "input_status": "approved_for_generation",
+  "model_name": "openai_gpt_6_luna",
+  "provider": "openai",
+  "model_id_requested": "gpt-6-luna",
+  "prompt_condition": "basic",
+  "run_number": 1,
+  "generation_parameters": {
+    "temperature": null,
+    "response_format": "json_object",
+    "max_output_tokens": 1800,
+    "timeout_seconds": 120,
+    "max_retries": 2
+  },
+  "config_sha256": "16703829d70d36f2161e7e183fceb2311ac48d760837e53a0d78bfd3f6b15823",
+  "input_sha256": "948c9fabe36d81ed4cb6aefd1cd2059050fd00bc63b9e2a4d1fabc4d34f8c38e",
+  "prompt_sha256": "43ff3a6aa4a42193ad2878fd32fef89147af2eef820bd7548f637207b9c3d610",
+  "system_prompt": "You are a senior machine-learning researcher. Propose a scientifically defensible experimental design using only the supplied research context. Do not claim that an unstated published choice is known. State assumptions and avoid inventing evidence. Return only valid JSON matching the supplied schema.",
+  "user_prompt": "RESEARCH CONTEXT\npaper_id: P04\nresearch_problem: Efficient classification of small tabular datasets.\nmethod_context: A prior-data fitted Transformer learns from synthetic tasks sampled from structural causal models and Bayesian neural networks. Labeled context and unlabeled query features are processed in a forward pass without task-specific gradient updates.\n\nINSTRUCTIONS\nPropose an experimental setup for this research problem. Address datasets, baseline models, evaluation metrics, data splitting and validation, statistical methods, and reproducibility. Give a brief scientific justification for every part, then list assumptions and risks.\n\nOUTPUT JSON SCHEMA\n{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"paper_id\":{\"type\":\"string\"},\"datasets\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"recommendations\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"justification\":{\"type\":\"string\"}},\"required\":[\"recommendations\",\"justification\"]},\"baselines\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"recommendations\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"justification\":{\"type\":\"string\"}},\"required\":[\"recommendations\",\"justification\"]},\"metrics\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"recommendations\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"justification\":{\"type\":\"string\"}},\"required\":[\"recommendations\",\"justification\"]},\"data_splitting\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"recommendations\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"justification\":{\"type\":\"string\"}},\"required\":[\"recommendations\",\"justification\"]},\"statistical_methods\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"recommendations\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"justification\":{\"type\":\"string\"}},\"required\":[\"recommendations\",\"justification\"]},\"reproducibility\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"recommendations\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"justification\":{\"type\":\"string\"}},\"required\":[\"recommendations\",\"justification\"]},\"assumptions\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"risks\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}}},\"required\":[\"paper_id\",\"datasets\",\"baselines\",\"metrics\",\"data_splitting\",\"statistical_methods\",\"reproducibility\",\"assumptions\",\"risks\"]}",
+  "started_at_utc": "2026-11-30T22:25:35.182291Z",
+  "attempts": [
+    {
+      "attempt": 1,
+      "started_at_utc": "2026-11-30T22:25:35.182315Z",
+      "status": "success"
+    }
+  ],
+  "status": "success",
+  "completed_at_utc": "2026-11-30T22:25:47.770018Z",
+  "provider_request_id": "resp_09962acc66e6f4c9016b0df7dfbaf087d2b11e641fedfc394a",
+  "model_id_returned": "gpt-6-luna",
+  "latency_seconds": 12.5842,
+  "input_tokens": 536,
+  "output_tokens": 1375,
+  "estimated_cost_usd": 0.0007411,
+  "raw_text": "{\n  \"paper_id\": \"P04\",\n  \"datasets\": {\n    \"recommendations\": [\n      \"Assemble a preregistered collection of publicly available small classification datasets from sources such as UCI or OpenML, using explicit limits on sample count and feature count.\",\n      \"Include datasets with varied class counts, class imbalance, feature types, and sample sizes; report inclusion criteria and dataset-level characteristics.\",\n      \"Keep synthetic SCM and Bayesian-neural-network tasks used to fit the prior-data model separate from real benchmark datasets used for evaluation.\"\n    ],\n    \"justification\": \"A diverse real-data benchmark tests whether performance transfers beyond the synthetic task-generating process. Explicit inclusion criteria and separation of training and evaluation sources make the evaluation interpretable and help prevent leakage.\"\n  },\n  \"baselines\": {\n    \"recommendations\": [\n      \"Include simple reference models such as majority-class prediction, logistic regression, and a decision tree.\",\n      \"Include established small-tabular classifiers such as random forests, gradient-boosted trees, and an RBF-kernel support vector machine.\",\n      \"Include a conventional neural-network classifier and, where feasible, a version of the proposed model trained or adapted with task-specific gradient updates, clearly distinguishing this from the forward-pass-only method.\",\n      \"Tune baseline hyperparameters using only training and validation data, with comparable tuning budgets where practical.\"\n    ],\n    \"justification\": \"Simple models establish useful lower-complexity references, while tree ensembles, kernel methods, and neural networks cover common approaches to tabular classification. A gradient-updated comparator can help isolate the value of the proposed no-task-specific-update inference procedure, provided its role and tuning budget are reported.\"\n  },\n  \"metrics\": {\n    \"recommendations\": [\n      \"Report accuracy and balanced accuracy.\",\n      \"Report macro-averaged F1 and log loss; report AUROC when the class structure and evaluation design make it applicable.\",\n      \"Report results separately by dataset and aggregate across datasets, rather than relying only on a pooled score.\",\n      \"Evaluate multiple labeled-context sizes and report performance as a function of context size.\"\n    ],\n    \"justification\": \"Accuracy is readily interpretable, while balanced accuracy and macro-F1 reduce the influence of class imbalance. Log loss assesses probabilistic predictions, and AUROC can complement threshold-dependent metrics when applicable. Context-size curves directly test the method's use of labeled context.\"\n  },\n  \"data_splitting\": {\n    \"recommendations\": [\n      \"Use stratified outer train/test splits or stratified outer cross-validation where dataset size permits, keeping each test partition untouched until final evaluation.\",\n      \"Within each outer training partition, use training-only procedures for preprocessing and validation-based hyperparameter selection; refit selected conventional baselines on the full outer training partition before testing.\",\n      \"For the proposed method, define labeled context and unlabeled query examples within each evaluation partition, and repeat the context/query sampling with recorded random seeds.\",\n      \"Fit imputation, encoding, scaling, and feature-selection steps using only the relevant training data; apply the fitted transformations to context, query, and test data without using their labels.\",\n      \"If datasets contain groups, repeated measurements, or temporal structure, split by group or time as appropriate instead of relying on random stratification.\"\n    ],\n    \"justification\": \"Nested separation of selection and testing limits optimistic bias. Repeated context/query sampling measures sensitivity to which examples are labeled, and training-only preprocessing prevents information leakage. Group- or time-aware splits are needed when observations are not independent.\"\n  },\n  \"statistical_methods\": {\n    \"recommendations\": [\n      \"Report per-dataset scores and paired differences between methods under matched splits and context/query draws.\",\n      \"Provide uncertainty intervals, using a resampling procedure that respects the dataset and split structure.\",\n      \"For aggregate comparisons across datasets, use a paired nonparametric test or a justified hierarchical model; account for multiple comparisons when testing several baselines or metrics.\",\n      \"Report effect sizes and the number of datasets supporting each direction of comparison, not only p-values.\"\n    ],\n    \"justification\": \"Datasets and repeated splits are not interchangeable independent observations. Paired comparisons control some split-level variation, while dataset-aware uncertainty and multiplicity handling reduce the risk of overstating evidence.\"\n  },\n  \"reproducibility\": {\n    \"recommendations\": [\n      \"Release dataset identifiers and versions, inclusion and exclusion rules, preprocessing code, split indices, and context/query sampling seeds.\",\n      \"Document the synthetic task-generation procedure, model architecture, optimization settings, stopping criteria, and all hyperparameter choices.\",\n      \"Record software and hardware versions, runtime, and memory use; report inference cost separately from any model-fitting cost.\",\n      \"Release evaluation scripts and prediction outputs where licensing permits, and state any deviations from the planned protocol.\"\n    ],\n    \"justification\": \"The method depends on both synthetic-task fitting and a specific context/query evaluation procedure. Recording these details enables independent reproduction and clarifies the computational trade-off.\"\n  },\n  \"assumptions\": [\n    \"The evaluation can use publicly available real classification datasets that meet declared small-data criteria.\",\n    \"The synthetic tasks used to fit the model can be generated without using labels or other information from the evaluation datasets.\",\n    \"The intended use is prediction for query examples given a labeled context from the same task, without task-specific gradient updates.\",\n    \"Dataset-specific preprocessing and baseline tuning are allowed if they use training and validation data only.\"\n  ],\n  \"risks\": [\n    \"Real datasets may differ substantially from the SCM and Bayesian-neural-network synthetic task distribution, so weak transfer would not by itself identify which modeling assumption failed.\",\n    \"Small test sets and repeated reuse of public benchmarks can produce noisy estimates or benchmark overfitting.\",\n    \"Preprocessing, context selection, or hyperparameter tuning that uses test labels can cause leakage and inflated performance.\",\n    \"Averaging across datasets can conceal failures on particular class-imbalance levels, feature types, or context sizes.\",\n    \"Baseline comparisons may be misleading if tuning budgets, preprocessing, or computational costs are not made reasonably comparable.\"\n  ]\n}",
+  "parsed_response": {
+    "paper_id": "P04",
+    "datasets": {
+      "recommendations": [
+        "Assemble a preregistered collection of publicly available small classification datasets from sources such as UCI or OpenML, using explicit limits on sample count and feature count.",
+        "Include datasets with varied class counts, class imbalance, feature types, and sample sizes; report inclusion criteria and dataset-level characteristics.",
+        "Keep synthetic SCM and Bayesian-neural-network tasks used to fit the prior-data model separate from real benchmark datasets used for evaluation."
+      ],
+      "justification": "A diverse real-data benchmark tests whether performance transfers beyond the synthetic task-generating process. Explicit inclusion criteria and separation of training and evaluation sources make the evaluation interpretable and help prevent leakage."
+    },
+    "baselines": {
+      "recommendations": [
+        "Include simple reference models such as majority-class prediction, logistic regression, and a decision tree.",
+        "Include established small-tabular classifiers such as random forests, gradient-boosted trees, and an RBF-kernel support vector machine.",
+        "Include a conventional neural-network classifier and, where feasible, a version of the proposed model trained or adapted with task-specific gradient updates, clearly distinguishing this from the forward-pass-only method.",
+        "Tune baseline hyperparameters using only training and validation data, with comparable tuning budgets where practical."
+      ],
+      "justification": "Simple models establish useful lower-complexity references, while tree ensembles, kernel methods, and neural networks cover common approaches to tabular classification. A gradient-updated comparator can help isolate the value of the proposed no-task-specific-update inference procedure, provided its role and tuning budget are reported."
+    },
+    "metrics": {
+      "recommendations": [
+        "Report accuracy and balanced accuracy.",
+        "Report macro-averaged F1 and log loss; report AUROC when the class structure and evaluation design make it applicable.",
+        "Report results separately by dataset and aggregate across datasets, rather than relying only on a pooled score.",
+        "Evaluate multiple labeled-context sizes and report performance as a function of context size."
+      ],
+      "justification": "Accuracy is readily interpretable, while balanced accuracy and macro-F1 reduce the influence of class imbalance. Log loss assesses probabilistic predictions, and AUROC can complement threshold-dependent metrics when applicable. Context-size curves directly test the method's use of labeled context."
+    },
+    "data_splitting": {
+      "recommendations": [
+        "Use stratified outer train/test splits or stratified outer cross-validation where dataset size permits, keeping each test partition untouched until final evaluation.",
+        "Within each outer training partition, use training-only procedures for preprocessing and validation-based hyperparameter selection; refit selected conventional baselines on the full outer training partition before testing.",
+        "For the proposed method, define labeled context and unlabeled query examples within each evaluation partition, and repeat the context/query sampling with recorded random seeds.",
+        "Fit imputation, encoding, scaling, and feature-selection steps using only the relevant training data; apply the fitted transformations to context, query, and test data without using their labels.",
+        "If datasets contain groups, repeated measurements, or temporal structure, split by group or time as appropriate instead of relying on random stratification."
+      ],
+      "justification": "Nested separation of selection and testing limits optimistic bias. Repeated context/query sampling measures sensitivity to which examples are labeled, and training-only preprocessing prevents information leakage. Group- or time-aware splits are needed when observations are not independent."
+    },
+    "statistical_methods": {
+      "recommendations": [
+        "Report per-dataset scores and paired differences between methods under matched splits and context/query draws.",
+        "Provide uncertainty intervals, using a resampling procedure that respects the dataset and split structure.",
+        "For aggregate comparisons across datasets, use a paired nonparametric test or a justified hierarchical model; account for multiple comparisons when testing several baselines or metrics.",
+        "Report effect sizes and the number of datasets supporting each direction of comparison, not only p-values."
+      ],
+      "justification": "Datasets and repeated splits are not interchangeable independent observations. Paired comparisons control some split-level variation, while dataset-aware uncertainty and multiplicity handling reduce the risk of overstating evidence."
+    },
+    "reproducibility": {
+      "recommendations": [
+        "Release dataset identifiers and versions, inclusion and exclusion rules, preprocessing code, split indices, and context/query sampling seeds.",
+        "Document the synthetic task-generation procedure, model architecture, optimization settings, stopping criteria, and all hyperparameter choices.",
+        "Record software and hardware versions, runtime, and memory use; report inference cost separately from any model-fitting cost.",
+        "Release evaluation scripts and prediction outputs where licensing permits, and state any deviations from the planned protocol."
+      ],
+      "justification": "The method depends on both synthetic-task fitting and a specific context/query evaluation procedure. Recording these details enables independent reproduction and clarifies the computational trade-off."
+    },
+    "assumptions": [
+      "The evaluation can use publicly available real classification datasets that meet declared small-data criteria.",
+      "The synthetic tasks used to fit the model can be generated without using labels or other information from the evaluation datasets.",
+      "The intended use is prediction for query examples given a labeled context from the same task, without task-specific gradient updates.",
+      "Dataset-specific preprocessing and baseline tuning are allowed if they use training and validation data only."
+    ],
+    "risks": [
+      "Real datasets may differ substantially from the SCM and Bayesian-neural-network synthetic task distribution, so weak transfer would not by itself identify which modeling assumption failed.",
+      "Small test sets and repeated reuse of public benchmarks can produce noisy estimates or benchmark overfitting.",
+      "Preprocessing, context selection, or hyperparameter tuning that uses test labels can cause leakage and inflated performance.",
+      "Averaging across datasets can conceal failures on particular class-imbalance levels, feature types, or context sizes.",
+      "Baseline comparisons may be misleading if tuning budgets, preprocessing, or computational costs are not made reasonably comparable."
+    ]
+  },
+  "raw_provider_response": {
+    "access_programs": null,
+    "background": false,
+    "billing": {
+      "payer": "developer"
+    },
+    "completed_at": 1796077547,
+    "created_at": 1796077535,
+    "error": null,
+    "frequency_penalty": 0.0,
+    "id": "resp_09962acc66e6f4c9016b0df7dfbaf087d2b11e641fedfc394a",
+    "image": {
+      "context_compression": "disabled"
+    },
+    "incomplete_details": null,
+    "input_transformations": [],
+    "instructions": null,
+    "max_output_tokens": 1800,
+    "max_tool_calls": null,
+    "model": "gpt-6-luna",
+    "moderation": null,
+    "object": "response",
+    "output": [
+      {
+        "content": [],
+        "encrypted_content": "gAAAAABrDffheB802lzp485DHvpMnJ4caMHuPhmoDmUIH1p0FBBgPvU3SLE9kcIwUvNSNzMpQJfs8qg1QgFe459zqQT_HcKp6ORI2-P5rLA5kvOUyFon6l2N_J9YCZqqLTYKeOPV_lxGayeIf0pKjrcACEW5LDalPP-q_R_5gWYybQp8IrhLOJ5nOcUGJEfElMRlQMisZenUcQbESslRdpkGNQNNRDtNAXt70p9WzAs6K7gQYRSJipfkTSWxCjmoSbxS_ZySLT1F9nrKCwPlLGHyy7b0GUdyROMfiP2FV2s81bGlk8SqIOflwjHjF4rMITG4n9lXk9Y3HhS0nGUb1jP2ids1LY0yydWJBRvAmbx3yJjBPUYvmEEJFsX3NkTYcZChFKTUJ0dauG2IMtjCc_88TUyozRFKS3GytX9_WmL2Ns92YN-G2RT7R_k_e_jWYlUs0KSB7MxIKo9b8_TOffHrLxWbQf6UltdhLH9PXZaytgdV1UHYL7VgrKvCl3_4DUPH6w-3n5zCyDDKqyCuqGJeqbIlqBLJlNeepb3NrTrc1G9LUjogWD3ZvZykQd8IXh8UylHMT5zkTAHoYuu5gWl8_Sl75uo8kox5FuC0WPtrSPlBO1npSocn4A04g5L4Plb0ilFULDfhc5b3SzyzS-qkzwqxhKIwAO9MLp4cU94MY1BqomYam-nTk_gRn7O6Nr9dQYlFwB1LnQokvKJae9Jv3nPezjEpt652UWtNb_UBzoKhsKy2gVVqQI5iLAwZdD8CqrmfsJ-YHJRO8wds1i9TIwBeyqIWbphonQQxrDzRG3p2mD9GG78VPzsAN3pHO0qcC5jdwazf15ZKvz-F27NmDac-MYBDzhyZUHg1EDZRiWIYI9bUvfn5l_Vv-LbYYvJ8LVZ9r2-fFiqi16-ljFN3_tAZnXNZ9FHUUzxQyUJpDh1ah_IkYPz8v9vTJerX5LSk3x45m4ORBOyRz53u8fau8rCuMyjJ_Di8ZeK62dqGX3Ru7T8WFOytUdTfao5Vbfw3K4k79FQU5BHJ10hrG5_ybuLdxNAvJmkK7fe03ommD9fzQ6VHlqmyy1M4NoAUsGfrUQQ7aitjf69Bv7h7dFxjabM7r7NhkBOfMo5Ckf23nnex_TsP7SJBivemPo3jyNGrRqgEn_JM2KrSDvAoyW90PnZLNlCyWfADTZm_c1W4FGMF3_Ylh-_Ul8LaTsGsHDuTQp0FJRTRAg49OEdA0TS6utJG6uo1RWxLQoeETAb84QSev7MPFbSjx6OAcVDp3Sla1MxtpeSrM36BA2KqUF4DqtuDNTQ9Hj2dj-PMW9GeGeKuZEFQKXz4b5fhuQEJ8bjg8diP9yziaNGMuKA3eifdBltyjnhHkFiIWk10PTmdgtXZVCxR21nZijXLVw5Tfq4Y_jmtJmS_mTIRRiN3-tW9twNiVScyp2pTkYhzLCFtGHDAVVgqqysjGuPAX45TfMcj12RZ9NR03JCeP3aJLUY4stcrVNKcMEmlGvhgtmraVI7Ed-Icma2MHPbn2yZ7Vr3w8lzq4_1VD89yEvqxuK6dwH8z_7PjBjXWFhoU9hyDQfaPMp7BRd2cJ2YgmZz6utTTHoRuMFdwNewidW8eOlDtKlydwTwN-Aa6LGyGBTQBVp5FFjC7W5nDP4Dsbkjnn_FGfukazkuTgsRhiAE_ZmhUXvNZ68uNMCreouJS6o4rPwNVPFiMOly0GiXpTrdvBW2rXIdeS2B4W8Yc-7xEEUMDhKaoxtxc0TRHFu8S2ORSV8TcOYx6MNEH9zL83XLP_q99kzuBOfwIUzuZ5_OvOGIuWFKGiEKnPlt3X39NsA1xAYmomRbj5Y1mZU_EUPaCzim8r_aXrFJ4EArzkBR4NeJxR-Iv6MrHMckRhFVCqm6x6S3qnliDHQwFf-IqTVremTuZlorYYOpOYJ6evaKqhVtYjl66VV_a2vtbZ4ySoMfxvZDK0RTgqYbzilLuoc75-7-eyVKdhzN6w217C-ywuHIk5yXAMFkrIKdwW868G8g1oGa1ZM-Fn-I9xNYhxT2tZQ1BxYibRGfXZUUFIBhyjGgdyP0XDg0pzLES1U9MIl-oEAfq1C6SIToLRAYNCcCZM026kbLgT5zs5HrE8c1I3UWQjIElQIb2xr7Y49-jvef6lG2hc7P0h-bJoSGK-QUBNBFZApEi-bxYIGy_s7nQ6hLH0CJX0HdYlm_ktx4ySDltdmaWN2vuhW3Xa-LpC6D10xYb4Ht1A83SxLnxqOVpRZQo_WVYPD1llgf7od47R2oIJTquLDyZ1Ejptnjb6EYTwX_6Ywu_D2C6qu31l_20KFs7RuccgDFZYp6NCoa4YVhdeoJXgz2F-fGEnHPw5zlrGIM1xzXozmf29ZxmT6_yC1p1nkfSywaTpS4k1wBNU0mXFf5nD4LbQQxkKAY_k6HmNtI23y_OZfR15Ked1tL6ZqkqkSWhmu0VZcWYsV0lzi9HuevBi2E3IOylxnr8oT1iAJVhysnX-vE8EWtM1fsWNAVHK5MW8aEsFzXjHiYqNRH9Y9LFj1gaIe34Ql0Oxd74iCkDFBLpLHI1i3TzpT2tbb2hbYo_6DjMqY--8UZ0d8Gi2sJ4tZL4e_7zlJVbg-kB3tGJCV-kCnivRDelpiLSXaIJNl5kGtTdMn5gmJ99_B_A59vfeZZuPm6adSp0GVW5yT-5JXckzvuFB_68XZxFEPdqqmBfL_QTpab2-FTa8GKIUsg4H620EE2Vn2DYvTne4URt52NpnJok1YTSowIBmsWluLtAdc4FLVlTwYk9q9aKyHS4rYq3EJHK1Z8aGRBgYA5GypecOG2x-z-SELymHW3O6CjvdL9b3lUG9iIQk6t96bo-9kaV_OhoGAcjkrGCeeXUBmyrbD4FBGFAOUollLcH3hEBwlU-6wSY4NM70t_O5ENieT1E4_3C9v5-Kbs5Qhht-7RyyhFkkU2Eowl56h6_NFNvHg06jZh08p9zWCe-IHZ6qLtgqYMhGmn7HEyXJ_LOTvpI_qBPvkoDBr3P6hlMBx_EKFXMCxJJR5uKLjPG5-TA7DrY3SEQnKus3KBD8kn49Rvr9PB0iXbb7LX52Auh7dwRWLVg7IMKw-i96i0d4tlOBZq6PtIc-OFA82BERZv-WLNNTE9DDBTNyQMIbF_wshJGMDZzmBuk-nQVcCpO0gh5p1Lin_IlHLdNFU3gvp5va88PT5naHjpWYOPuymISeKPXktnePyVCs5BhoUOSqAC3rVNWpCHb1XIpbSBnpKjoyf_uNvnsgs8Hfks1e8GnBA154HLko68pTDIa6K1ppn8RnsqEbhhNYVf8SYi9A-qvWieBDjx5iWlT66fS7Gl_09EMl_iabcIyiMjpvuNm3-Str5agsJzBYqnQeAv3vYsmdNx-MJ3K0G1txX5dcpG9GQfKMvg0miq3RAJOytjNVx5lZ_o_M4it5J9A-yZAQ9PXUQqR9Z8qkuhdrlyZLMDVpJ4DG28rLAW_QmYdY9Q6zIj71--ruaAgouJ-NGBsHax5LWaoWgvyyoCAGzKCzJy5YuYwmudhvnkcUqjOr-X8A5CPolOBnd62FsnbKgwGFi6vSz_qJs5WKnh3R4bVMjtN9tzio0f3W8L11RnEK0edv4sHcqbuK7VWczEyzJgUhOJUJPQebt8mh7Q2do8qVeXoyfi9qM4m14G8UyFF5ZAM4oyxP7xRDnIEsTUqx2rLoF2E1vhyDKjwPWsXI1HOj_xp3x9Tz0SYy6KHuxN7qUKX0FSBNIbdxDWDfzjFTPKGBtTCiiYqb6uxus2rizcDOW48nnZdP4WeeFvdZjOv4_VkgQKRfaHXcvnxXG9hcRWvBv9b6loZheQ_ohA1_txmu64V6PgfqnPDM3x-H6RJIJW7u3uqwXS3FrDGx6FJm2tFE1jSDjMxx2ld-uQUrFne-B5DkUtf11GnitXaZJ4j5pt7DbhKBDtdOcMtuwKZgjhX7LL7ey6gd_gPlab7hy9LGPyAY8V-BKMvlZ1774C2SxzHpvnpTsiXkGyH5y252sloGcM6dXqzM6EJhZ5I1sgzYM6XL80LPjJ3nW1g5hwSBy1-ZPQS1FmclNBvFRv6ZRW-SDmELEK6p59u",
+        "id": "rs_09962acc66e6f4c9016b0df7e130cc87d28edcad652e69c9d1",
+        "summary": [],
+        "type": "reasoning"
+      },
+      {
+        "content": [
+          {
+            "annotations": [],
+            "logprobs": [],
+            "text": "{\n  \"paper_id\": \"P04\",\n  \"datasets\": {\n    \"recommendations\": [\n      \"Assemble a preregistered collection of publicly available small classification datasets from sources such as UCI or OpenML, using explicit limits on sample count and feature count.\",\n      \"Include datasets with varied class counts, class imbalance, feature types, and sample sizes; report inclusion criteria and dataset-level characteristics.\",\n      \"Keep synthetic SCM and Bayesian-neural-network tasks used to fit the prior-data model separate from real benchmark datasets used for evaluation.\"\n    ],\n    \"justification\": \"A diverse real-data benchmark tests whether performance transfers beyond the synthetic task-generating process. Explicit inclusion criteria and separation of training and evaluation sources make the evaluation interpretable and help prevent leakage.\"\n  },\n  \"baselines\": {\n    \"recommendations\": [\n      \"Include simple reference models such as majority-class prediction, logistic regression, and a decision tree.\",\n      \"Include established small-tabular classifiers such as random forests, gradient-boosted trees, and an RBF-kernel support vector machine.\",\n      \"Include a conventional neural-network classifier and, where feasible, a version of the proposed model trained or adapted with task-specific gradient updates, clearly distinguishing this from the forward-pass-only method.\",\n      \"Tune baseline hyperparameters using only training and validation data, with comparable tuning budgets where practical.\"\n    ],\n    \"justification\": \"Simple models establish useful lower-complexity references, while tree ensembles, kernel methods, and neural networks cover common approaches to tabular classification. A gradient-updated comparator can help isolate the value of the proposed no-task-specific-update inference procedure, provided its role and tuning budget are reported.\"\n  },\n  \"metrics\": {\n    \"recommendations\": [\n      \"Report accuracy and balanced accuracy.\",\n      \"Report macro-averaged F1 and log loss; report AUROC when the class structure and evaluation design make it applicable.\",\n      \"Report results separately by dataset and aggregate across datasets, rather than relying only on a pooled score.\",\n      \"Evaluate multiple labeled-context sizes and report performance as a function of context size.\"\n    ],\n    \"justification\": \"Accuracy is readily interpretable, while balanced accuracy and macro-F1 reduce the influence of class imbalance. Log loss assesses probabilistic predictions, and AUROC can complement threshold-dependent metrics when applicable. Context-size curves directly test the method's use of labeled context.\"\n  },\n  \"data_splitting\": {\n    \"recommendations\": [\n      \"Use stratified outer train/test splits or stratified outer cross-validation where dataset size permits, keeping each test partition untouched until final evaluation.\",\n      \"Within each outer training partition, use training-only procedures for preprocessing and validation-based hyperparameter selection; refit selected conventional baselines on the full outer training partition before testing.\",\n      \"For the proposed method, define labeled context and unlabeled query examples within each evaluation partition, and repeat the context/query sampling with recorded random seeds.\",\n      \"Fit imputation, encoding, scaling, and feature-selection steps using only the relevant training data; apply the fitted transformations to context, query, and test data without using their labels.\",\n      \"If datasets contain groups, repeated measurements, or temporal structure, split by group or time as appropriate instead of relying on random stratification.\"\n    ],\n    \"justification\": \"Nested separation of selection and testing limits optimistic bias. Repeated context/query sampling measures sensitivity to which examples are labeled, and training-only preprocessing prevents information leakage. Group- or time-aware splits are needed when observations are not independent.\"\n  },\n  \"statistical_methods\": {\n    \"recommendations\": [\n      \"Report per-dataset scores and paired differences between methods under matched splits and context/query draws.\",\n      \"Provide uncertainty intervals, using a resampling procedure that respects the dataset and split structure.\",\n      \"For aggregate comparisons across datasets, use a paired nonparametric test or a justified hierarchical model; account for multiple comparisons when testing several baselines or metrics.\",\n      \"Report effect sizes and the number of datasets supporting each direction of comparison, not only p-values.\"\n    ],\n    \"justification\": \"Datasets and repeated splits are not interchangeable independent observations. Paired comparisons control some split-level variation, while dataset-aware uncertainty and multiplicity handling reduce the risk of overstating evidence.\"\n  },\n  \"reproducibility\": {\n    \"recommendations\": [\n      \"Release dataset identifiers and versions, inclusion and exclusion rules, preprocessing code, split indices, and context/query sampling seeds.\",\n      \"Document the synthetic task-generation procedure, model architecture, optimization settings, stopping criteria, and all hyperparameter choices.\",\n      \"Record software and hardware versions, runtime, and memory use; report inference cost separately from any model-fitting cost.\",\n      \"Release evaluation scripts and prediction outputs where licensing permits, and state any deviations from the planned protocol.\"\n    ],\n    \"justification\": \"The method depends on both synthetic-task fitting and a specific context/query evaluation procedure. Recording these details enables independent reproduction and clarifies the computational trade-off.\"\n  },\n  \"assumptions\": [\n    \"The evaluation can use publicly available real classification datasets that meet declared small-data criteria.\",\n    \"The synthetic tasks used to fit the model can be generated without using labels or other information from the evaluation datasets.\",\n    \"The intended use is prediction for query examples given a labeled context from the same task, without task-specific gradient updates.\",\n    \"Dataset-specific preprocessing and baseline tuning are allowed if they use training and validation data only.\"\n  ],\n  \"risks\": [\n    \"Real datasets may differ substantially from the SCM and Bayesian-neural-network synthetic task distribution, so weak transfer would not by itself identify which modeling assumption failed.\",\n    \"Small test sets and repeated reuse of public benchmarks can produce noisy estimates or benchmark overfitting.\",\n    \"Preprocessing, context selection, or hyperparameter tuning that uses test labels can cause leakage and inflated performance.\",\n    \"Averaging across datasets can conceal failures on particular class-imbalance levels, feature types, or context sizes.\",\n    \"Baseline comparisons may be misleading if tuning budgets, preprocessing, or computational costs are not made reasonably comparable.\"\n  ]\n}",
+            "type": "output_text"
+          }
+        ],
+        "id": "msg_09962acc66e6f4c9016b0df7e145ac87d2bcbe86f7a8985c12",
+        "phase": "final_answer",
+        "role": "assistant",
+        "status": "completed",
+        "type": "message"
+      }
+    ],
+    "parallel_tool_calls": true,
+    "presence_penalty": 0.0,
+    "previous_response_id": null,
+    "prompt_cache_key": null,
+    "prompt_cache_retention": "24h",
+    "reasoning": {
+      "context": "all_turns",
+      "effort": "low",
+      "mode": "standard",
+      "summary": null
+    },
+    "safety_identifier": null,
+    "service_tier": "default",
+    "status": "completed",
+    "store": false,
+    "temperature": 1.0,
+    "text": {
+      "format": {
+        "type": "json_object"
+      },
+      "verbosity": "medium"
+    },
+    "tool_choice": "auto",
+    "tool_usage": {
+      "image_gen": {
+        "input_tokens": 0,
+        "input_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 0
+        },
+        "output_tokens": 0,
+        "output_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 0
+        },
+        "total_tokens": 0
+      },
+      "web_search": {
+        "num_requests": 0
+      }
+    },
+    "tools": [],
+    "top_logprobs": 0,
+    "top_p": 0.98,
+    "truncation": "disabled",
+    "usage": {
+      "input_tokens": 536,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 1375,
+      "output_tokens_details": {
+        "reasoning_tokens": 118
+      },
+      "total_tokens": 1911
+    },
+    "user": null,
+    "metadata": {}
+  }
+}

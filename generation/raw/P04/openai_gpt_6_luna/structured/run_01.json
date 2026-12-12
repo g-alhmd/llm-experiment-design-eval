@@ -1,0 +1,224 @@
+{
+  "schema_version": "1.0",
+  "study_id": "cs5063_llm_experimental_design_v2",
+  "experiment_id": "P04__openai_gpt_6_luna__structured__r01",
+  "paper_id": "P04",
+  "input_status": "approved_for_generation",
+  "model_name": "openai_gpt_6_luna",
+  "provider": "openai",
+  "model_id_requested": "gpt-6-luna",
+  "prompt_condition": "structured",
+  "run_number": 1,
+  "generation_parameters": {
+    "temperature": null,
+    "response_format": "json_object",
+    "max_output_tokens": 1800,
+    "timeout_seconds": 120,
+    "max_retries": 2
+  },
+  "config_sha256": "16703829d70d36f2161e7e183fceb2311ac48d760837e53a0d78bfd3f6b15823",
+  "input_sha256": "948c9fabe36d81ed4cb6aefd1cd2059050fd00bc63b9e2a4d1fabc4d34f8c38e",
+  "prompt_sha256": "75bae6737e77c2881bc292e9e7785d0329cb928b265269baf4615032d42ab9e6",
+  "system_prompt": "You are a senior machine-learning researcher. Propose a scientifically defensible experimental design using only the supplied research context. Do not claim that an unstated published choice is known. State assumptions and avoid inventing evidence. Return only valid JSON matching the supplied schema.",
+  "user_prompt": "RESEARCH CONTEXT\npaper_id: P04\nresearch_problem: Efficient classification of small tabular datasets.\nmethod_context: A prior-data fitted Transformer learns from synthetic tasks sampled from structural causal models and Bayesian neural networks. Labeled context and unlabeled query features are processed in a forward pass without task-specific gradient updates.\n\nINSTRUCTIONS\nPropose an experimental setup by completing this ordered checklist:\n1. Recommend suitable datasets and justify suitability.\n2. Recommend baseline models and justify the comparison.\n3. Choose evaluation metrics and justify their fit to the task.\n4. Specify data splitting and validation while preventing leakage.\n5. Specify statistical methods, uncertainty, and repeated runs.\n6. Specify reproducibility requirements.\n7. List assumptions and risks.\n\nOUTPUT JSON SCHEMA\n{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"paper_id\":{\"type\":\"string\"},\"datasets\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"recommendations\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"justification\":{\"type\":\"string\"}},\"required\":[\"recommendations\",\"justification\"]},\"baselines\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"recommendations\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"justification\":{\"type\":\"string\"}},\"required\":[\"recommendations\",\"justification\"]},\"metrics\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"recommendations\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"justification\":{\"type\":\"string\"}},\"required\":[\"recommendations\",\"justification\"]},\"data_splitting\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"recommendations\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"justification\":{\"type\":\"string\"}},\"required\":[\"recommendations\",\"justification\"]},\"statistical_methods\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"recommendations\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"justification\":{\"type\":\"string\"}},\"required\":[\"recommendations\",\"justification\"]},\"reproducibility\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"recommendations\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"justification\":{\"type\":\"string\"}},\"required\":[\"recommendations\",\"justification\"]},\"assumptions\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"risks\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}}},\"required\":[\"paper_id\",\"datasets\",\"baselines\",\"metrics\",\"data_splitting\",\"statistical_methods\",\"reproducibility\",\"assumptions\",\"risks\"]}",
+  "started_at_utc": "2026-11-30T22:26:17.667523Z",
+  "attempts": [
+    {
+      "attempt": 1,
+      "started_at_utc": "2026-11-30T22:26:17.667540Z",
+      "status": "success"
+    }
+  ],
+  "status": "success",
+  "completed_at_utc": "2026-11-30T22:26:33.170430Z",
+  "provider_request_id": "resp_0e3186545575d87d016b0df809cc3487d2b6255c2ee1a9282f",
+  "model_id_returned": "gpt-6-luna",
+  "latency_seconds": 15.5018,
+  "input_tokens": 570,
+  "output_tokens": 1626,
+  "estimated_cost_usd": 0.00087,
+  "raw_text": "{\n  \"paper_id\": \"P04\",\n  \"datasets\": {\n    \"recommendations\": [\n      \"Use a preregistered, versioned collection of small classification datasets from UCI or OpenML, with candidate datasets such as Wisconsin Diagnostic Breast Cancer, Wine, Ionosphere, Sonar, and Seeds, subject to checking sample size, label quality, licensing, and availability.\",\n      \"Include binary and multiclass tasks and a range of sample sizes and feature types; report dataset characteristics and exclusions.\"\n    ],\n    \"justification\": \"These datasets are plausible tests of classification in the small-tabular regime and provide variation in task type and dimensionality. A broad, documented collection is more informative than selecting datasets based on observed method performance. The named datasets are recommendations, not claims about the paper's original evaluation.\"\n  },\n  \"baselines\": {\n    \"recommendations\": [\n      \"Regularized logistic regression.\",\n      \"Random forest and a gradient-boosted tree implementation such as CatBoost or XGBoost, if compatible with the data and compute budget.\",\n      \"Support vector machine with an RBF kernel.\",\n      \"A feed-forward multilayer perceptron and k-nearest neighbors.\",\n      \"A simple majority-class or stratified-prior classifier as a sanity baseline.\"\n    ],\n    \"justification\": \"These cover linear, tree-based, kernel, neural, instance-based, and trivial prediction strategies commonly relevant to tabular classification. Compare both a clearly specified default configuration and a tuning protocol with equal validation information; report compute and tuning budgets so that the forward-pass method is not compared unfairly with heavily tuned baselines.\"\n  },\n  \"metrics\": {\n    \"recommendations\": [\n      \"Primary: balanced accuracy, reported alongside ordinary accuracy.\",\n      \"Probability quality: log loss and multiclass or binary Brier score.\",\n      \"Ranking: AUROC for binary tasks; use a stated multiclass extension or report it only where class support permits.\",\n      \"Report per-class recall and confusion matrices as diagnostic results.\"\n    ],\n    \"justification\": \"Accuracy is readily interpretable, while balanced accuracy reduces sensitivity to class imbalance. Log loss and Brier score assess the predictive probabilities, not just the predicted labels, which is important for a probabilistic classifier. Ranking metrics and class-level diagnostics add information but should be interpreted cautiously on very small or highly imbalanced test folds.\"\n  },\n  \"data_splitting\": {\n    \"recommendations\": [\n      \"Use repeated stratified outer cross-validation, with the number of folds and repeats determined in advance and reduced only when class counts make the planned folds infeasible.\",\n      \"Within each outer split, use only the training portion for preprocessing choices and baseline hyperparameter selection; use nested validation or a fixed, documented tuning budget.\",\n      \"Fit imputers, encoders, feature selection, and scaling on training data only, then apply the fitted transformations to the held-out fold.\",\n      \"For the proposed method, form labeled context and unlabeled query examples only within the training fold for any task adaptation or calibration; score query examples from the held-out fold without exposing their labels.\",\n      \"Check for duplicate or near-duplicate records and related dataset variants across folds and sources. Record dataset identities and investigate possible overlap with any pretraining data.\"\n    ],\n    \"justification\": \"Repeated stratified outer evaluation uses scarce data efficiently while preserving held-out predictions for evaluation. Nested selection and fold-local preprocessing prevent test-fold information from influencing model choices or transformations. The context/query procedure reflects the stated inference setup while keeping evaluation labels unavailable to the model.\"\n  },\n  \"statistical_methods\": {\n    \"recommendations\": [\n      \"Report per-dataset results and aggregate results across datasets, giving each dataset equal weight in the primary aggregate.\",\n      \"For each metric, report uncertainty intervals from resampling at the dataset level; where useful, also show variability across outer splits and model seeds separately.\",\n      \"Compare methods using paired differences on the same outer splits and datasets. Use a paired permutation test or Wilcoxon signed-rank test across dataset-level differences, with a stated multiple-comparison correction for secondary comparisons.\",\n      \"Report effect sizes and confidence intervals, not only p-values; avoid treating folds from one dataset as independent datasets.\"\n    ],\n    \"justification\": \"Pairing controls some variation from different splits, while dataset-level aggregation avoids overstating evidence by counting correlated folds as independent observations. Dataset-level resampling reflects uncertainty over the evaluated collection, though inference remains limited by the number and selection of datasets.\"\n  },\n  \"reproducibility\": {\n    \"recommendations\": [\n      \"Publish dataset names, versions, source links, licenses, inclusion and exclusion rules, label definitions, and exact split indices or split-generation seeds.\",\n      \"Release code, preprocessing pipelines, model configurations, tuning spaces and budgets, software versions, and commands needed to reproduce each result.\",\n      \"Record random seeds, hardware, runtime, memory use, and inference cost; distinguish model fitting or pretraining cost from per-dataset inference cost.\",\n      \"Document the synthetic pretraining task-generation procedure and training configuration if the method is trained for this study, and state whether evaluation datasets or derived versions could overlap with pretraining data.\",\n      \"Preserve per-example predictions and fold-level results to enable metric verification and paired reanalysis.\"\n    ],\n    \"justification\": \"Exact data handling, model-selection budgets, and computational costs are necessary to reproduce results and interpret the claimed efficiency. Disclosing pretraining provenance and potential overlap is especially important for a method trained on synthetic tasks.\"\n  },\n  \"assumptions\": [\n    \"The goal is to evaluate classification on small tabular datasets, rather than to establish performance on large-scale or temporally structured data.\",\n    \"The method can accept the selected datasets after documented preprocessing, and its inference protocol permits labeled context examples and unlabeled query features from the training fold.\",\n    \"No particular dataset, baseline, metric, split, or statistical test is asserted to have been used in the paper; these are proposed choices.\",\n    \"The proposed dataset collection and cross-validation design may need adjustment for datasets with too few examples per class or non-independent observations.\"\n  ],\n  \"risks\": [\n    \"Public benchmark datasets may have appeared in pretraining data or related synthetic-task sources; lack of known overlap does not establish independence.\",\n    \"Small datasets produce noisy estimates, and repeated folds do not create independent new datasets.\",\n    \"Dataset selection, preprocessing, or tuning after inspecting test results can bias comparisons.\",\n    \"Class imbalance, mislabeled examples, duplicates, and inconsistent dataset versions can distort results.\",\n    \"Baseline performance depends strongly on tuning budget and preprocessing; unequal search effort can make comparisons misleading.\",\n    \"A dataset collection drawn from public sources may not represent deployment data or all forms of tabular classification.\",\n    \"Runtime comparisons can be misleading if pretraining costs, hardware, or amortization across tasks are omitted.\"\n  ]\n}",
+  "parsed_response": {
+    "paper_id": "P04",
+    "datasets": {
+      "recommendations": [
+        "Use a preregistered, versioned collection of small classification datasets from UCI or OpenML, with candidate datasets such as Wisconsin Diagnostic Breast Cancer, Wine, Ionosphere, Sonar, and Seeds, subject to checking sample size, label quality, licensing, and availability.",
+        "Include binary and multiclass tasks and a range of sample sizes and feature types; report dataset characteristics and exclusions."
+      ],
+      "justification": "These datasets are plausible tests of classification in the small-tabular regime and provide variation in task type and dimensionality. A broad, documented collection is more informative than selecting datasets based on observed method performance. The named datasets are recommendations, not claims about the paper's original evaluation."
+    },
+    "baselines": {
+      "recommendations": [
+        "Regularized logistic regression.",
+        "Random forest and a gradient-boosted tree implementation such as CatBoost or XGBoost, if compatible with the data and compute budget.",
+        "Support vector machine with an RBF kernel.",
+        "A feed-forward multilayer perceptron and k-nearest neighbors.",
+        "A simple majority-class or stratified-prior classifier as a sanity baseline."
+      ],
+      "justification": "These cover linear, tree-based, kernel, neural, instance-based, and trivial prediction strategies commonly relevant to tabular classification. Compare both a clearly specified default configuration and a tuning protocol with equal validation information; report compute and tuning budgets so that the forward-pass method is not compared unfairly with heavily tuned baselines."
+    },
+    "metrics": {
+      "recommendations": [
+        "Primary: balanced accuracy, reported alongside ordinary accuracy.",
+        "Probability quality: log loss and multiclass or binary Brier score.",
+        "Ranking: AUROC for binary tasks; use a stated multiclass extension or report it only where class support permits.",
+        "Report per-class recall and confusion matrices as diagnostic results."
+      ],
+      "justification": "Accuracy is readily interpretable, while balanced accuracy reduces sensitivity to class imbalance. Log loss and Brier score assess the predictive probabilities, not just the predicted labels, which is important for a probabilistic classifier. Ranking metrics and class-level diagnostics add information but should be interpreted cautiously on very small or highly imbalanced test folds."
+    },
+    "data_splitting": {
+      "recommendations": [
+        "Use repeated stratified outer cross-validation, with the number of folds and repeats determined in advance and reduced only when class counts make the planned folds infeasible.",
+        "Within each outer split, use only the training portion for preprocessing choices and baseline hyperparameter selection; use nested validation or a fixed, documented tuning budget.",
+        "Fit imputers, encoders, feature selection, and scaling on training data only, then apply the fitted transformations to the held-out fold.",
+        "For the proposed method, form labeled context and unlabeled query examples only within the training fold for any task adaptation or calibration; score query examples from the held-out fold without exposing their labels.",
+        "Check for duplicate or near-duplicate records and related dataset variants across folds and sources. Record dataset identities and investigate possible overlap with any pretraining data."
+      ],
+      "justification": "Repeated stratified outer evaluation uses scarce data efficiently while preserving held-out predictions for evaluation. Nested selection and fold-local preprocessing prevent test-fold information from influencing model choices or transformations. The context/query procedure reflects the stated inference setup while keeping evaluation labels unavailable to the model."
+    },
+    "statistical_methods": {
+      "recommendations": [
+        "Report per-dataset results and aggregate results across datasets, giving each dataset equal weight in the primary aggregate.",
+        "For each metric, report uncertainty intervals from resampling at the dataset level; where useful, also show variability across outer splits and model seeds separately.",
+        "Compare methods using paired differences on the same outer splits and datasets. Use a paired permutation test or Wilcoxon signed-rank test across dataset-level differences, with a stated multiple-comparison correction for secondary comparisons.",
+        "Report effect sizes and confidence intervals, not only p-values; avoid treating folds from one dataset as independent datasets."
+      ],
+      "justification": "Pairing controls some variation from different splits, while dataset-level aggregation avoids overstating evidence by counting correlated folds as independent observations. Dataset-level resampling reflects uncertainty over the evaluated collection, though inference remains limited by the number and selection of datasets."
+    },
+    "reproducibility": {
+      "recommendations": [
+        "Publish dataset names, versions, source links, licenses, inclusion and exclusion rules, label definitions, and exact split indices or split-generation seeds.",
+        "Release code, preprocessing pipelines, model configurations, tuning spaces and budgets, software versions, and commands needed to reproduce each result.",
+        "Record random seeds, hardware, runtime, memory use, and inference cost; distinguish model fitting or pretraining cost from per-dataset inference cost.",
+        "Document the synthetic pretraining task-generation procedure and training configuration if the method is trained for this study, and state whether evaluation datasets or derived versions could overlap with pretraining data.",
+        "Preserve per-example predictions and fold-level results to enable metric verification and paired reanalysis."
+      ],
+      "justification": "Exact data handling, model-selection budgets, and computational costs are necessary to reproduce results and interpret the claimed efficiency. Disclosing pretraining provenance and potential overlap is especially important for a method trained on synthetic tasks."
+    },
+    "assumptions": [
+      "The goal is to evaluate classification on small tabular datasets, rather than to establish performance on large-scale or temporally structured data.",
+      "The method can accept the selected datasets after documented preprocessing, and its inference protocol permits labeled context examples and unlabeled query features from the training fold.",
+      "No particular dataset, baseline, metric, split, or statistical test is asserted to have been used in the paper; these are proposed choices.",
+      "The proposed dataset collection and cross-validation design may need adjustment for datasets with too few examples per class or non-independent observations."
+    ],
+    "risks": [
+      "Public benchmark datasets may have appeared in pretraining data or related synthetic-task sources; lack of known overlap does not establish independence.",
+      "Small datasets produce noisy estimates, and repeated folds do not create independent new datasets.",
+      "Dataset selection, preprocessing, or tuning after inspecting test results can bias comparisons.",
+      "Class imbalance, mislabeled examples, duplicates, and inconsistent dataset versions can distort results.",
+      "Baseline performance depends strongly on tuning budget and preprocessing; unequal search effort can make comparisons misleading.",
+      "A dataset collection drawn from public sources may not represent deployment data or all forms of tabular classification.",
+      "Runtime comparisons can be misleading if pretraining costs, hardware, or amortization across tasks are omitted."
+    ]
+  },
+  "raw_provider_response": {
+    "access_programs": null,
+    "background": false,
+    "billing": {
+      "payer": "developer"
+    },
+    "completed_at": 1796077592,
+    "created_at": 1796077577,
+    "error": null,
+    "frequency_penalty": 0.0,
+    "id": "resp_0e3186545575d87d016b0df809cc3487d2b6255c2ee1a9282f",
+    "image": {
+      "context_compression": "disabled"
+    },
+    "incomplete_details": null,
+    "input_transformations": [],
+    "instructions": null,
+    "max_output_tokens": 1800,
+    "max_tool_calls": null,
+    "model": "gpt-6-luna",
+    "moderation": null,
+    "object": "response",
+    "output": [
+      {
+        "content": [],
+        "encrypted_content": "gAAAAABrDfgMcbZF4iygwys1jWARk69xcT97U-zVTpStGEOGTkeiNir30tnp8A7Zc3a7hp1-_zLGOY1e1vpOam_CkyGjSCB0ne3HU3fqzazGs6blDTJiul-S0LfBkfTTcah4v7m-C8KVMIvHivSHn7IHzxqdRlCer5A-AriZgU7mlj1G5fX7NLhY6XSPAfkq38DDOqiywnKIYh7u4eAPuTxIvfrWpXNzdcG03Eo4uzlGfotIs4tIurj5bzSDiXFeP3evu0d215KWiuI30J6vbgOrMyJC0kT-P2dJl74Hqt5rA9yKOaGooVu_8jlLg1fyjHm9emR5wYL-QKRAr3-k1kwyfi0ljtQgkWIoEXVlKDeF3JOa5BkNwImd1N7n-h-KwImOlEdb4AbVa-5gtBXqAfxdCuZnWI8qPwzK2muAAffM4FozqwPqu_muNbo1vMK0Z29Y2OiizaUT6zWk4erFFNOO1mblKn3vegcFBHvr2PawZfty7qnMRSIPP6Kgw-GcDSDmYeuIFSO8MjEmw0VHAkLFnfWrDbn7x7tiF3SXulboYFPJtGClnklnzt_bjeo2UJnkpbJld_bgTq8V7RP_7KBdP_Dj1QvLY1Z2hxlcBp3JzD4-tqHVP6VmLhX9tpf55EAxYeEM_S8u6XigUwr5iNFfj7dIO-mJqiOZcnIuE5T_fic03yftBOHuPbgm_hzvUMljhMALoUkTlSvZO4cNWKca-aWktL3q3rut37bQPYzK-m_Cw6fZr9U_Eii0MaZerkQ30QrMTAT9SvJ8RyL7sqi8zSMCIQKP_RkxtsMSIvcclBHWPrIifoJ4JTWoKqeOfiE0OAikNtHdvV3uoreHNbIMo-Sp0KCL3sZlby9rXokJOYZP0dRcT244SrYgdnKb4d-HTxsEeI0xrqYe37QTkBsNbVHkmG1vU7kFTtXyEnMwRKFFmmDgt2PZ7nEgiL2vWBrYifnCFzNRMNdNu1DcmxkxhnP7dxs7CK6-caqKALMnpYmcSzJFbr7-9ZeO9hwVGRqB2aUrXyr17c2dP1rZyb5A_DvYHNbS3QHC58u8fYoB1af8Se_pkdA8jYSgNR4hoKmpZKFFiU2f2XJhIj8LxpZL4SSkzsTgPjSn6_k3QEu00P5iQCHSMXGRa3kfxKJ7boVirs_wgOB2iBK0ue0MZ_K695BiOjbR1GYz_QEWM0uztTak0Ew8hsStVpw2_OnMULblZrYIzRSM3cRlIdy7Q2gtxbb1yCY3ZiLc7o-KGe0DkqWM0YGMcPx7j4uWwvig-wgd4Yc2Q2_g3WDFtGXnZhRid4_Ndgbx5Zpr9etLfSKC2neJrJeoPyFqxmteUVMjT_oCnORzUwrSfLOr-G7GUhPA9HV5GuKNeFCWYlSX3wJvBuEvEE_gkIfNpOYV_amvvlJiPc2T9H2RGGqjRBbLjBl-Z9s6whZe_W52U597a1ZKqHqvIiIoaXFYioYturSry7t5jpjuFvFv0HMwtx_teNXfd7XYrF86Hi-TU2NzJztYH1PdDo1FVS4ShasEj2Yqao5ROQIXhlm4j2MVdH9_XL91ZQU5Leh4BCrMGLXa3S1yG3opAwY1HjJvNQ0tYnCnfp4JBmdr5I50OQ-yDTpM0S6KoyEvhfW19-6XkLn-O5PS8kCwty1jENA4Q7isLqfqD-pQQBAtBuWyfM6UWjjxAtB-UD3zJXaU3UB9kyxBhFcRgacH5wTxfTw5c_IqBrHWnWrhE98mXKLQjbnXfm-8C0xQlqOhpxbLElobBItKRDL3sraqrB59xJJm4CRSlR9EsNs9r7B1PTinIHLurMRS2UzViM2xrNEGtoKp9_JpgYU3HgUZP3K9mzeuXCkNjHwt6v869SQrtKMNBjZ7gY6ZuKlNX27XFw3070U38eC9ZSfTZOkKqpMvrZ6R7NwVmcT1wXAOfkSJmdZWIZCLwCyqSP7TyOEF3PF2bL3PkFaJTtOtT4CbXEuzKcMnXXX3ES9gv0ckoW8C5YWAg__xhV5Ytg3433gGjNAriROiGlywAft-eZIdPraidQGyoX5ejU4rHJlNnkz3PcO6FQs1acDoB2Et2NIFfz6l726f6RKU7lSOBgEYi_dI_e3T4C4OcXMiPlYYsuDz0t3Z2OkqvBxijd8SU-kopl8NALYKnrTxTvW3362kcvGSfvyfPNnVAQNWQTZ-NbPWaNpadMFEhoPSq1R1CGZ2x1HfSc-15xUh9CM6qiOKeKtHhllsW19zsuI603fdaIH4SFTUdqu6TiBGEy6vnchjwD3D6-2KQ0opVeo8N3Ww6scaTNBjkHudHE5RAaw716wnlWttNqHEjRWsbAgPb2T1X3Hj1tvRNFKiAF7H6-zewpIBl93EIRwVQ3FAY1hTPNphog9QbE8HWhuOVH2pCQ6DGxwnlMkWnTx4m6NLQyznimjcIxG7zK1uh8Kmhp41jXklH_LT9QVTtYxmh9Ngzr5MfBbw9qUqznK3UtI8JnOQSsRFxZWnSqN7arz2w8LmlIq_vnme6hmTOtbADOXvEjo2wGRnYx918oOq0gB1m0Rh3ynUrVxOFrtCf1fE06LQPeZPB-cuKpmpiT9_7DxOK8fikJo4YCQcr_cT7Fi9Pj4wbf8HmdEDbpjVWT0wy7t8tVbWW_R9lS_-uhrcrytJWVOYb83y1aKgpcGUDKCLHNEWvIWAhA9XIohCQcnr-do20T0u8RZs0AunIJcB7j8I3BmyX_79NX63xMYwyvsnbNZLHI37kN7BDjn0XnBkiTcJEVWQtlcNqwaCFpeAxQHB_tac5b37Lv9wkdH4QXCKizvRPkhmNN5yAq2Kc0dzOsfdSXbOiCK0hZzMXRasR7LuSe1majTUxpSJyePAS37iD9sfdCgaEwFNu_hxNfHkIrmsn-ARjdNxH75vj2eSmvN0P6lCmGFquoz2FyrLykbDa4MbJBD7xMTsrxIXx_TaJgM8Ek0zcpC9QfFralBuqH2ynB2kFp2TJRfG2xfEAcBGJ-oe8JRTHT8dVd-yWLKC5g3onAV-jf_NKFG8Yz3QA4Pyi5foUNmCsNh2eE8lJgq5hMHoBQWhmUUv-bKlDntf4WlaEHSwQDCwZvgg-gItQDSV7SzAAJa_Grv33CtIHAvlniYnjJ3qWzMkcJD58NuUo4QCNfGXX-RS60faMcBykblXbqWQ7M2Dek4jd1EOX9lq95P1YX7CmmKcRtowLnVBMmS4D-rO-kzY2PTB1cDPbXJi5g8g109VMz8g0NYNyyE1qcH0J4j1DPUkJMLZqRiKLNkobNrxkdl5YwVn3-1pL2Q5gU3ItQHPX2OQPLJujnF0VWc3WOk086ynE4cQkawI66hVvsiC_zCAUgRvK-Tl4dhAjLBGbdH1gJHT5IzcBoezgHi3xZqYG4AKXEec_KB7JBUtqGN1uzJz2BIDMfvp3bedQXbgKzHiB7wFSQJdu6xPGZ68iHPLiPcLNvnUA885ABC6T_mZENDhKy6v6ozUVVx0wjq5k_n1eF6RlrgYsAHuFUVN3YmrRE3sJezfs0C9KZ_6JLLFx4xclw7OuUKG8_hUl8HF6Io0yocuGmMYh6wB627hGms5fFqJrzVLyPpbs9PuM8fsK6S7EfihCikh3D32OTt3V-Odo5e-vZXkRGbC-wvszZrv2cAJdxI7g9Q5BtLhsjmliL8jRhreInzwgsjDBGQ4D1zEpC-FI1RDz0BcBWgtTy_XCaOcrMjECjpN3J9jSfemq8uvrVl4AqhGNv_KTgly87szNwPV7q2RcCjPskYSp9y1kFZ_84w-KzKkKGs7MlUAlzfeWuaqSe2N6KP6yQukHOeAJbS0KuUfyf4Ik6iTOMrxAxOz_Dp_6vf75iWjg6Z8xY01w_GvC-hfsF9Xj00YtXMqrHGqvapqIjvmqFbJ45iRW2vsrfw-PK7bX2bBs_CIcAioZUg-m32DNJ3zhkcG_-NSeD9lAOO_50S00Jxm_xCZkrbyj83DnIA0-F2GDGxv-SY_DsKZjexU_9jXSrZJCUcHdFzJ1x53DMPfnN_HUJHXee2HkYXZGmXjWPTiaoxzK-Eae9_lFd4QOh6Ofq7mm0FMYELBne2qqmpOGzUwwj69f5gPAHLikMWl4wFH7wl9zZOMmYPDY16D_O8idWotf1bprOZteEy46knp_kobFZTco-5EUt3IdGxNCr-JXq_saH2xCyif-L8NjFabxJ_QqX56RzDbak0lY3B5Sar-ryB5nftiB2rcKJ-DmB4BJB6p507Sk8Xni9udPxRJwYwUpJ53w_9IwAyWFQjvXwZsjLP0p6J30FU9lq_bJrqm3a_TEiDMKEhpZ0hs6ElP5biyGyWf1mQbO5kEsSb8Ai7vGu4LLDIctl-joKZZWqatgWn-GmgX7OPn5MloUTEz7GXQoDdPHS9fOd4eCX15P_abH0JBSYtijTurpuULyviKI3aV-697kQII1hMAtw6oZ76s3ibZg79nuJpxFplhIBMgBAIpT8gcUWmI5PzSpSM_otLbDNaMajSSm4hmIGMlKnb2b1AEQAP7qaewKVEHK_6Esxef-ik02IBWXL4JbQlRvo0Iue0hNJonKbt44zbAK-wK3VNmR5FdUqG8IZlGP7wTaWLYz7Z9I3NyRmgq2jFJkS8Wy4HrQAHtZxKFeoKD3H1NhC-Pn1iVRq9nWyAAzCRMwDSvuk8jwrP_Ur5YdqTjVe-4OXXqpAXZCHzwHnZXR49159Rw06Vwi78bwJDfcivE9uha8GFopdAQF3B4gAx0aqB6aguvfakGVTEae8afXJ_TH91W60_AoJHpTQgksurfrWTdFyNyjt9ym-Qim-KhhUD2tQR5LC_hqw00GLhwiU29Dgm_KOK7GTuwVQYdMy7hvEWi3eWNTWvE4vqFooxd5C0Elxn6kRiIYoyDEHwpu5hHmkcKFQDJBX6UpjGRYrVvZzixpbrN2VAg9LkhLlpUJqhiR8t8YvJfGT1bUqdnMZSjkQ1YkYEcieTohxX2zbJdjdLUhNAijufh54_yTxDWaXplYhPVHZqnixUjr7UtYKm3EGkG6uMyZgIDDgZZs5rpPWefJlu3cJ14wZpkzKO9Ck8rlIZwpgADPguKSC3s6m3uzaymFbVdEhkXYbRuhD1YpBJ6cu94v0Fjhfu4fKlRWydFZfzGsMQH4qcyfxndsqlgi-TaHwHA0QSxveqKJsaG-x6RcWCQPBiMd-sLjTj2QHeORepOXoT-WW51ZuSGISC9j1JKrg==",
+        "id": "rs_0e3186545575d87d016b0df80c0b0487d295c1a886a010175d",
+        "summary": [],
+        "type": "reasoning"
+      },
+      {
+        "content": [
+          {
+            "annotations": [],
+            "logprobs": [],
+            "text": "{\n  \"paper_id\": \"P04\",\n  \"datasets\": {\n    \"recommendations\": [\n      \"Use a preregistered, versioned collection of small classification datasets from UCI or OpenML, with candidate datasets such as Wisconsin Diagnostic Breast Cancer, Wine, Ionosphere, Sonar, and Seeds, subject to checking sample size, label quality, licensing, and availability.\",\n      \"Include binary and multiclass tasks and a range of sample sizes and feature types; report dataset characteristics and exclusions.\"\n    ],\n    \"justification\": \"These datasets are plausible tests of classification in the small-tabular regime and provide variation in task type and dimensionality. A broad, documented collection is more informative than selecting datasets based on observed method performance. The named datasets are recommendations, not claims about the paper's original evaluation.\"\n  },\n  \"baselines\": {\n    \"recommendations\": [\n      \"Regularized logistic regression.\",\n      \"Random forest and a gradient-boosted tree implementation such as CatBoost or XGBoost, if compatible with the data and compute budget.\",\n      \"Support vector machine with an RBF kernel.\",\n      \"A feed-forward multilayer perceptron and k-nearest neighbors.\",\n      \"A simple majority-class or stratified-prior classifier as a sanity baseline.\"\n    ],\n    \"justification\": \"These cover linear, tree-based, kernel, neural, instance-based, and trivial prediction strategies commonly relevant to tabular classification. Compare both a clearly specified default configuration and a tuning protocol with equal validation information; report compute and tuning budgets so that the forward-pass method is not compared unfairly with heavily tuned baselines.\"\n  },\n  \"metrics\": {\n    \"recommendations\": [\n      \"Primary: balanced accuracy, reported alongside ordinary accuracy.\",\n      \"Probability quality: log loss and multiclass or binary Brier score.\",\n      \"Ranking: AUROC for binary tasks; use a stated multiclass extension or report it only where class support permits.\",\n      \"Report per-class recall and confusion matrices as diagnostic results.\"\n    ],\n    \"justification\": \"Accuracy is readily interpretable, while balanced accuracy reduces sensitivity to class imbalance. Log loss and Brier score assess the predictive probabilities, not just the predicted labels, which is important for a probabilistic classifier. Ranking metrics and class-level diagnostics add information but should be interpreted cautiously on very small or highly imbalanced test folds.\"\n  },\n  \"data_splitting\": {\n    \"recommendations\": [\n      \"Use repeated stratified outer cross-validation, with the number of folds and repeats determined in advance and reduced only when class counts make the planned folds infeasible.\",\n      \"Within each outer split, use only the training portion for preprocessing choices and baseline hyperparameter selection; use nested validation or a fixed, documented tuning budget.\",\n      \"Fit imputers, encoders, feature selection, and scaling on training data only, then apply the fitted transformations to the held-out fold.\",\n      \"For the proposed method, form labeled context and unlabeled query examples only within the training fold for any task adaptation or calibration; score query examples from the held-out fold without exposing their labels.\",\n      \"Check for duplicate or near-duplicate records and related dataset variants across folds and sources. Record dataset identities and investigate possible overlap with any pretraining data.\"\n    ],\n    \"justification\": \"Repeated stratified outer evaluation uses scarce data efficiently while preserving held-out predictions for evaluation. Nested selection and fold-local preprocessing prevent test-fold information from influencing model choices or transformations. The context/query procedure reflects the stated inference setup while keeping evaluation labels unavailable to the model.\"\n  },\n  \"statistical_methods\": {\n    \"recommendations\": [\n      \"Report per-dataset results and aggregate results across datasets, giving each dataset equal weight in the primary aggregate.\",\n      \"For each metric, report uncertainty intervals from resampling at the dataset level; where useful, also show variability across outer splits and model seeds separately.\",\n      \"Compare methods using paired differences on the same outer splits and datasets. Use a paired permutation test or Wilcoxon signed-rank test across dataset-level differences, with a stated multiple-comparison correction for secondary comparisons.\",\n      \"Report effect sizes and confidence intervals, not only p-values; avoid treating folds from one dataset as independent datasets.\"\n    ],\n    \"justification\": \"Pairing controls some variation from different splits, while dataset-level aggregation avoids overstating evidence by counting correlated folds as independent observations. Dataset-level resampling reflects uncertainty over the evaluated collection, though inference remains limited by the number and selection of datasets.\"\n  },\n  \"reproducibility\": {\n    \"recommendations\": [\n      \"Publish dataset names, versions, source links, licenses, inclusion and exclusion rules, label definitions, and exact split indices or split-generation seeds.\",\n      \"Release code, preprocessing pipelines, model configurations, tuning spaces and budgets, software versions, and commands needed to reproduce each result.\",\n      \"Record random seeds, hardware, runtime, memory use, and inference cost; distinguish model fitting or pretraining cost from per-dataset inference cost.\",\n      \"Document the synthetic pretraining task-generation procedure and training configuration if the method is trained for this study, and state whether evaluation datasets or derived versions could overlap with pretraining data.\",\n      \"Preserve per-example predictions and fold-level results to enable metric verification and paired reanalysis.\"\n    ],\n    \"justification\": \"Exact data handling, model-selection budgets, and computational costs are necessary to reproduce results and interpret the claimed efficiency. Disclosing pretraining provenance and potential overlap is especially important for a method trained on synthetic tasks.\"\n  },\n  \"assumptions\": [\n    \"The goal is to evaluate classification on small tabular datasets, rather than to establish performance on large-scale or temporally structured data.\",\n    \"The method can accept the selected datasets after documented preprocessing, and its inference protocol permits labeled context examples and unlabeled query features from the training fold.\",\n    \"No particular dataset, baseline, metric, split, or statistical test is asserted to have been used in the paper; these are proposed choices.\",\n    \"The proposed dataset collection and cross-validation design may need adjustment for datasets with too few examples per class or non-independent observations.\"\n  ],\n  \"risks\": [\n    \"Public benchmark datasets may have appeared in pretraining data or related synthetic-task sources; lack of known overlap does not establish independence.\",\n    \"Small datasets produce noisy estimates, and repeated folds do not create independent new datasets.\",\n    \"Dataset selection, preprocessing, or tuning after inspecting test results can bias comparisons.\",\n    \"Class imbalance, mislabeled examples, duplicates, and inconsistent dataset versions can distort results.\",\n    \"Baseline performance depends strongly on tuning budget and preprocessing; unequal search effort can make comparisons misleading.\",\n    \"A dataset collection drawn from public sources may not represent deployment data or all forms of tabular classification.\",\n    \"Runtime comparisons can be misleading if pretraining costs, hardware, or amortization across tasks are omitted.\"\n  ]\n}",
+            "type": "output_text"
+          }
+        ],
+        "id": "msg_0e3186545575d87d016b0df80c239487d285818c235b29c1b3",
+        "phase": "final_answer",
+        "role": "assistant",
+        "status": "completed",
+        "type": "message"
+      }
+    ],
+    "parallel_tool_calls": true,
+    "presence_penalty": 0.0,
+    "previous_response_id": null,
+    "prompt_cache_key": null,
+    "prompt_cache_retention": "24h",
+    "reasoning": {
+      "context": "all_turns",
+      "effort": "low",
+      "mode": "standard",
+      "summary": null
+    },
+    "safety_identifier": null,
+    "service_tier": "default",
+    "status": "completed",
+    "store": false,
+    "temperature": 1.0,
+    "text": {
+      "format": {
+        "type": "json_object"
+      },
+      "verbosity": "medium"
+    },
+    "tool_choice": "auto",
+    "tool_usage": {
+      "image_gen": {
+        "input_tokens": 0,
+        "input_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 0
+        },
+        "output_tokens": 0,
+        "output_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 0
+        },
+        "total_tokens": 0
+      },
+      "web_search": {
+        "num_requests": 0
+      }
+    },
+    "tools": [],
+    "top_logprobs": 0,
+    "top_p": 0.98,
+    "truncation": "disabled",
+    "usage": {
+      "input_tokens": 570,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 1626,
+      "output_tokens_details": {
+        "reasoning_tokens": 207
+      },
+      "total_tokens": 2196
+    },
+    "user": null,
+    "metadata": {}
+  }
+}

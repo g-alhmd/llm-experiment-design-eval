@@ -1,0 +1,208 @@
+{
+  "schema_version": "1.0",
+  "study_id": "cs5063_llm_experimental_design_v2",
+  "experiment_id": "P06__openai_gpt_6_2_sol__basic__r01",
+  "paper_id": "P06",
+  "input_status": "approved_for_generation",
+  "model_name": "openai_gpt_6_2_sol",
+  "provider": "openai",
+  "model_id_requested": "gpt-6.2-sol",
+  "prompt_condition": "basic",
+  "run_number": 1,
+  "generation_parameters": {
+    "temperature": null,
+    "response_format": "json_object",
+    "max_output_tokens": 1800,
+    "timeout_seconds": 120,
+    "max_retries": 2
+  },
+  "config_sha256": "16703829d70d36f2161e7e183fceb2311ac48d760837e53a0d78bfd3f6b15823",
+  "input_sha256": "71bd5803fb139dc0548fb079aef451db4e4b80ac70c271d16730c18304bcdf26",
+  "prompt_sha256": "0840332e9190679f39e2dcb5d80d8c74969747e7746ab02fb83b63ad96fbdbd9",
+  "system_prompt": "You are a senior machine-learning researcher. Propose a scientifically defensible experimental design using only the supplied research context. Do not claim that an unstated published choice is known. State assumptions and avoid inventing evidence. Return only valid JSON matching the supplied schema.",
+  "user_prompt": "RESEARCH CONTEXT\npaper_id: P06\nresearch_problem: Improve prediction accuracy and efficiency on small tabular regression datasets.\nmethod_context: A Transformer attends across features and samples and is pretrained on synthetic tasks generated from structural causal models. Masked target prediction enables in-context inference of continuous targets from labeled examples.\n\nINSTRUCTIONS\nPropose an experimental setup for this research problem. Address datasets, baseline models, evaluation metrics, data splitting and validation, statistical methods, and reproducibility. Give a brief scientific justification for every part, then list assumptions and risks.\n\nOUTPUT JSON SCHEMA\n{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"paper_id\":{\"type\":\"string\"},\"datasets\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"recommendations\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"justification\":{\"type\":\"string\"}},\"required\":[\"recommendations\",\"justification\"]},\"baselines\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"recommendations\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"justification\":{\"type\":\"string\"}},\"required\":[\"recommendations\",\"justification\"]},\"metrics\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"recommendations\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"justification\":{\"type\":\"string\"}},\"required\":[\"recommendations\",\"justification\"]},\"data_splitting\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"recommendations\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"justification\":{\"type\":\"string\"}},\"required\":[\"recommendations\",\"justification\"]},\"statistical_methods\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"recommendations\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"justification\":{\"type\":\"string\"}},\"required\":[\"recommendations\",\"justification\"]},\"reproducibility\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"recommendations\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"justification\":{\"type\":\"string\"}},\"required\":[\"recommendations\",\"justification\"]},\"assumptions\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"risks\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}}},\"required\":[\"paper_id\",\"datasets\",\"baselines\",\"metrics\",\"data_splitting\",\"statistical_methods\",\"reproducibility\",\"assumptions\",\"risks\"]}",
+  "started_at_utc": "2026-11-30T22:29:21.099352Z",
+  "attempts": [
+    {
+      "attempt": 1,
+      "started_at_utc": "2026-11-30T22:29:21.099366Z",
+      "status": "success"
+    }
+  ],
+  "status": "success",
+  "completed_at_utc": "2026-11-30T22:29:45.429631Z",
+  "provider_request_id": "resp_05a189efc4cc1de6016b0df8c337fc87d285013296bcc183de",
+  "model_id_returned": "gpt-6.2-sol",
+  "latency_seconds": 24.3282,
+  "input_tokens": 535,
+  "output_tokens": 1219,
+  "estimated_cost_usd": 0.01326,
+  "raw_text": "{\n  \"paper_id\": \"P06\",\n  \"datasets\": {\n    \"recommendations\": [\n      \"Select public real-world tabular datasets with continuous targets using prespecified eligibility rules for sample count, feature count, missingness, and data availability. Include varied domains, feature types, and sample-to-feature ratios.\",\n      \"Record dataset provenance, remove duplicate benchmark variants or group them into dataset families, and identify repeated entities and temporal structure before splitting.\",\n      \"Use real datasets for the primary evaluation. Use separately generated synthetic tasks with held-out structural causal model families for diagnostic stress tests, not as substitutes for real-data evidence.\"\n    ],\n    \"justification\": \"Real datasets test practical utility, while synthetic stress tests probe sensitivity to departures from the pretraining distribution. Prespecified selection and provenance checks limit cherry-picking and redundant evidence.\"\n  },\n  \"baselines\": {\n    \"recommendations\": [\n      \"Compare against a training-set mean predictor, ridge regression, random forest, gradient-boosted trees, and a small regularized multilayer perceptron.\",\n      \"Include matched Transformer ablations: pretraining on a synthetic prior without the proposed causal structure, and training from scratch on each dataset where feasible. Keep architecture and synthetic pretraining budget fixed for the prior comparison; report any unavoidable differences in the scratch comparison.\",\n      \"Use the same training examples and outer splits for all methods. Prespecify tuning budgets for methods that require per-dataset tuning and report the frozen pretrained model separately from any tuned variant.\"\n    ],\n    \"justification\": \"The baselines span simple, nonlinear, and neural alternatives. The matched prior comparison tests whether the synthetic task generator matters beyond pretraining itself, while the scratch comparison measures the practical value of pretraining relative to fitting the architecture on small datasets.\"\n  },\n  \"metrics\": {\n    \"recommendations\": [\n      \"Use test RMSE divided by the outer training target standard deviation as the primary accuracy metric. Report raw RMSE and MAE per dataset, and prespecify how to handle zero or near-zero training target variance.\",\n      \"Measure end-to-end per-dataset setup and prediction time, including preprocessing, tuning or fitting where applicable, and context construction. Report prediction latency and peak memory at fixed query batch sizes and labeled-context sizes on documented hardware.\",\n      \"Report one-time pretraining compute separately and show how total cost changes under explicit reuse assumptions.\"\n    ],\n    \"justification\": \"Normalized RMSE supports comparison across target scales, while raw errors preserve practical interpretability. Separating pretraining from deployment costs shows whether the efficiency advantage depends on checkpoint reuse.\"\n  },\n  \"data_splitting\": {\n    \"recommendations\": [\n      \"Use shared repeated outer cross-validation for exchangeable rows, group-aware splits for repeated entities, and forward-in-time splits for temporal datasets. Choose the split protocol before running models.\",\n      \"Run preprocessing and hyperparameter selection within the training partition of each split using inner validation. Freeze the pretrained checkpoint and all benchmark-wide design choices before inspecting outer-test results.\",\n      \"For in-context prediction, use only labeled outer-training examples as context and mask every test target. In label-budget experiments, give all methods the same labeled subsets. Prespecify whether test covariates may jointly influence predictions; report single-query inductive results separately from any joint-query results.\"\n    ],\n    \"justification\": \"These controls prevent leakage through preprocessing, entity overlap, future observations, or test labels. Separating inductive and joint-query evaluation makes differences in information access explicit.\"\n  },\n  \"statistical_methods\": {\n    \"recommendations\": [\n      \"Prespecify one primary model comparison and aggregation rule. Average paired normalized RMSE differences over matched splits within each dataset, then summarize across datasets with equal dataset weight.\",\n      \"Report per-dataset effects and a confidence interval for the aggregate paired effect using a dataset-level bootstrap, resampling related datasets as families. Do not treat folds or seeds as independent datasets.\",\n      \"Treat secondary contrasts as exploratory or adjust for multiplicity if making confirmatory claims. Report timing variability from repeated measurements separately from accuracy uncertainty.\"\n    ],\n    \"justification\": \"Pairing controls for split difficulty, and dataset-level inference avoids overstating precision from overlapping folds. Effect sizes and intervals show whether improvements are practically meaningful.\"\n  },\n  \"reproducibility\": {\n    \"recommendations\": [\n      \"Publish dataset identifiers and versions, split indices, seeds, eligibility rules, preprocessing code, baseline search spaces, and run configurations.\",\n      \"Document the synthetic task generator, its parameter distributions, the target masking procedure, and the pretraining budget; release checkpoints and training code where permitted.\",\n      \"Log hardware, software versions, timing and memory measurement procedures, and per-run outcomes, including failures and resource-limit violations.\"\n    ],\n    \"justification\": \"These artifacts make the accuracy results auditable and the efficiency comparisons repeatable, while documenting the synthetic prior well enough to reproduce or challenge it.\"\n  },\n  \"assumptions\": [\n    \"The benchmark contains enough independent dataset families to support a meaningful cross-dataset comparison; otherwise results will be interpreted descriptively.\",\n    \"Grouping and temporal metadata are available where needed to construct realistic splits.\",\n    \"The available compute supports matched pretraining ablations and nested baseline tuning. All listed choices are proposals, not claims about the published setup.\"\n  ],\n  \"risks\": [\n    \"The synthetic prior may not transfer to real datasets with different noise, missingness, or feature structure.\",\n    \"Attention across samples and features may make latency or memory sensitive to context size and feature count, and pretraining may not amortize in low-reuse settings.\",\n    \"A small or redundant benchmark can yield unstable conclusions, and repeated benchmark-driven design changes can overfit even when individual test folds are not used for tuning.\",\n    \"Unrecognized grouping, duplicate observations, or joint access to test covariates can inflate apparent accuracy or undermine comparability.\"\n  ]\n}",
+  "parsed_response": {
+    "paper_id": "P06",
+    "datasets": {
+      "recommendations": [
+        "Select public real-world tabular datasets with continuous targets using prespecified eligibility rules for sample count, feature count, missingness, and data availability. Include varied domains, feature types, and sample-to-feature ratios.",
+        "Record dataset provenance, remove duplicate benchmark variants or group them into dataset families, and identify repeated entities and temporal structure before splitting.",
+        "Use real datasets for the primary evaluation. Use separately generated synthetic tasks with held-out structural causal model families for diagnostic stress tests, not as substitutes for real-data evidence."
+      ],
+      "justification": "Real datasets test practical utility, while synthetic stress tests probe sensitivity to departures from the pretraining distribution. Prespecified selection and provenance checks limit cherry-picking and redundant evidence."
+    },
+    "baselines": {
+      "recommendations": [
+        "Compare against a training-set mean predictor, ridge regression, random forest, gradient-boosted trees, and a small regularized multilayer perceptron.",
+        "Include matched Transformer ablations: pretraining on a synthetic prior without the proposed causal structure, and training from scratch on each dataset where feasible. Keep architecture and synthetic pretraining budget fixed for the prior comparison; report any unavoidable differences in the scratch comparison.",
+        "Use the same training examples and outer splits for all methods. Prespecify tuning budgets for methods that require per-dataset tuning and report the frozen pretrained model separately from any tuned variant."
+      ],
+      "justification": "The baselines span simple, nonlinear, and neural alternatives. The matched prior comparison tests whether the synthetic task generator matters beyond pretraining itself, while the scratch comparison measures the practical value of pretraining relative to fitting the architecture on small datasets."
+    },
+    "metrics": {
+      "recommendations": [
+        "Use test RMSE divided by the outer training target standard deviation as the primary accuracy metric. Report raw RMSE and MAE per dataset, and prespecify how to handle zero or near-zero training target variance.",
+        "Measure end-to-end per-dataset setup and prediction time, including preprocessing, tuning or fitting where applicable, and context construction. Report prediction latency and peak memory at fixed query batch sizes and labeled-context sizes on documented hardware.",
+        "Report one-time pretraining compute separately and show how total cost changes under explicit reuse assumptions."
+      ],
+      "justification": "Normalized RMSE supports comparison across target scales, while raw errors preserve practical interpretability. Separating pretraining from deployment costs shows whether the efficiency advantage depends on checkpoint reuse."
+    },
+    "data_splitting": {
+      "recommendations": [
+        "Use shared repeated outer cross-validation for exchangeable rows, group-aware splits for repeated entities, and forward-in-time splits for temporal datasets. Choose the split protocol before running models.",
+        "Run preprocessing and hyperparameter selection within the training partition of each split using inner validation. Freeze the pretrained checkpoint and all benchmark-wide design choices before inspecting outer-test results.",
+        "For in-context prediction, use only labeled outer-training examples as context and mask every test target. In label-budget experiments, give all methods the same labeled subsets. Prespecify whether test covariates may jointly influence predictions; report single-query inductive results separately from any joint-query results."
+      ],
+      "justification": "These controls prevent leakage through preprocessing, entity overlap, future observations, or test labels. Separating inductive and joint-query evaluation makes differences in information access explicit."
+    },
+    "statistical_methods": {
+      "recommendations": [
+        "Prespecify one primary model comparison and aggregation rule. Average paired normalized RMSE differences over matched splits within each dataset, then summarize across datasets with equal dataset weight.",
+        "Report per-dataset effects and a confidence interval for the aggregate paired effect using a dataset-level bootstrap, resampling related datasets as families. Do not treat folds or seeds as independent datasets.",
+        "Treat secondary contrasts as exploratory or adjust for multiplicity if making confirmatory claims. Report timing variability from repeated measurements separately from accuracy uncertainty."
+      ],
+      "justification": "Pairing controls for split difficulty, and dataset-level inference avoids overstating precision from overlapping folds. Effect sizes and intervals show whether improvements are practically meaningful."
+    },
+    "reproducibility": {
+      "recommendations": [
+        "Publish dataset identifiers and versions, split indices, seeds, eligibility rules, preprocessing code, baseline search spaces, and run configurations.",
+        "Document the synthetic task generator, its parameter distributions, the target masking procedure, and the pretraining budget; release checkpoints and training code where permitted.",
+        "Log hardware, software versions, timing and memory measurement procedures, and per-run outcomes, including failures and resource-limit violations."
+      ],
+      "justification": "These artifacts make the accuracy results auditable and the efficiency comparisons repeatable, while documenting the synthetic prior well enough to reproduce or challenge it."
+    },
+    "assumptions": [
+      "The benchmark contains enough independent dataset families to support a meaningful cross-dataset comparison; otherwise results will be interpreted descriptively.",
+      "Grouping and temporal metadata are available where needed to construct realistic splits.",
+      "The available compute supports matched pretraining ablations and nested baseline tuning. All listed choices are proposals, not claims about the published setup."
+    ],
+    "risks": [
+      "The synthetic prior may not transfer to real datasets with different noise, missingness, or feature structure.",
+      "Attention across samples and features may make latency or memory sensitive to context size and feature count, and pretraining may not amortize in low-reuse settings.",
+      "A small or redundant benchmark can yield unstable conclusions, and repeated benchmark-driven design changes can overfit even when individual test folds are not used for tuning.",
+      "Unrecognized grouping, duplicate observations, or joint access to test covariates can inflate apparent accuracy or undermine comparability."
+    ]
+  },
+  "raw_provider_response": {
+    "access_programs": {
+      "cyber": "standard"
+    },
+    "background": false,
+    "billing": {
+      "payer": "developer"
+    },
+    "completed_at": 1796077784,
+    "created_at": 1796077763,
+    "error": null,
+    "frequency_penalty": 0.0,
+    "id": "resp_05a189efc4cc1de6016b0df8c337fc87d285013296bcc183de",
+    "image": {
+      "context_compression": "disabled"
+    },
+    "incomplete_details": null,
+    "input_transformations": [],
+    "instructions": null,
+    "max_output_tokens": 1800,
+    "max_tool_calls": null,
+    "model": "gpt-6.2-sol",
+    "moderation": null,
+    "object": "response",
+    "output": [
+      {
+        "content": [
+          {
+            "annotations": [],
+            "logprobs": [],
+            "text": "{\n  \"paper_id\": \"P06\",\n  \"datasets\": {\n    \"recommendations\": [\n      \"Select public real-world tabular datasets with continuous targets using prespecified eligibility rules for sample count, feature count, missingness, and data availability. Include varied domains, feature types, and sample-to-feature ratios.\",\n      \"Record dataset provenance, remove duplicate benchmark variants or group them into dataset families, and identify repeated entities and temporal structure before splitting.\",\n      \"Use real datasets for the primary evaluation. Use separately generated synthetic tasks with held-out structural causal model families for diagnostic stress tests, not as substitutes for real-data evidence.\"\n    ],\n    \"justification\": \"Real datasets test practical utility, while synthetic stress tests probe sensitivity to departures from the pretraining distribution. Prespecified selection and provenance checks limit cherry-picking and redundant evidence.\"\n  },\n  \"baselines\": {\n    \"recommendations\": [\n      \"Compare against a training-set mean predictor, ridge regression, random forest, gradient-boosted trees, and a small regularized multilayer perceptron.\",\n      \"Include matched Transformer ablations: pretraining on a synthetic prior without the proposed causal structure, and training from scratch on each dataset where feasible. Keep architecture and synthetic pretraining budget fixed for the prior comparison; report any unavoidable differences in the scratch comparison.\",\n      \"Use the same training examples and outer splits for all methods. Prespecify tuning budgets for methods that require per-dataset tuning and report the frozen pretrained model separately from any tuned variant.\"\n    ],\n    \"justification\": \"The baselines span simple, nonlinear, and neural alternatives. The matched prior comparison tests whether the synthetic task generator matters beyond pretraining itself, while the scratch comparison measures the practical value of pretraining relative to fitting the architecture on small datasets.\"\n  },\n  \"metrics\": {\n    \"recommendations\": [\n      \"Use test RMSE divided by the outer training target standard deviation as the primary accuracy metric. Report raw RMSE and MAE per dataset, and prespecify how to handle zero or near-zero training target variance.\",\n      \"Measure end-to-end per-dataset setup and prediction time, including preprocessing, tuning or fitting where applicable, and context construction. Report prediction latency and peak memory at fixed query batch sizes and labeled-context sizes on documented hardware.\",\n      \"Report one-time pretraining compute separately and show how total cost changes under explicit reuse assumptions.\"\n    ],\n    \"justification\": \"Normalized RMSE supports comparison across target scales, while raw errors preserve practical interpretability. Separating pretraining from deployment costs shows whether the efficiency advantage depends on checkpoint reuse.\"\n  },\n  \"data_splitting\": {\n    \"recommendations\": [\n      \"Use shared repeated outer cross-validation for exchangeable rows, group-aware splits for repeated entities, and forward-in-time splits for temporal datasets. Choose the split protocol before running models.\",\n      \"Run preprocessing and hyperparameter selection within the training partition of each split using inner validation. Freeze the pretrained checkpoint and all benchmark-wide design choices before inspecting outer-test results.\",\n      \"For in-context prediction, use only labeled outer-training examples as context and mask every test target. In label-budget experiments, give all methods the same labeled subsets. Prespecify whether test covariates may jointly influence predictions; report single-query inductive results separately from any joint-query results.\"\n    ],\n    \"justification\": \"These controls prevent leakage through preprocessing, entity overlap, future observations, or test labels. Separating inductive and joint-query evaluation makes differences in information access explicit.\"\n  },\n  \"statistical_methods\": {\n    \"recommendations\": [\n      \"Prespecify one primary model comparison and aggregation rule. Average paired normalized RMSE differences over matched splits within each dataset, then summarize across datasets with equal dataset weight.\",\n      \"Report per-dataset effects and a confidence interval for the aggregate paired effect using a dataset-level bootstrap, resampling related datasets as families. Do not treat folds or seeds as independent datasets.\",\n      \"Treat secondary contrasts as exploratory or adjust for multiplicity if making confirmatory claims. Report timing variability from repeated measurements separately from accuracy uncertainty.\"\n    ],\n    \"justification\": \"Pairing controls for split difficulty, and dataset-level inference avoids overstating precision from overlapping folds. Effect sizes and intervals show whether improvements are practically meaningful.\"\n  },\n  \"reproducibility\": {\n    \"recommendations\": [\n      \"Publish dataset identifiers and versions, split indices, seeds, eligibility rules, preprocessing code, baseline search spaces, and run configurations.\",\n      \"Document the synthetic task generator, its parameter distributions, the target masking procedure, and the pretraining budget; release checkpoints and training code where permitted.\",\n      \"Log hardware, software versions, timing and memory measurement procedures, and per-run outcomes, including failures and resource-limit violations.\"\n    ],\n    \"justification\": \"These artifacts make the accuracy results auditable and the efficiency comparisons repeatable, while documenting the synthetic prior well enough to reproduce or challenge it.\"\n  },\n  \"assumptions\": [\n    \"The benchmark contains enough independent dataset families to support a meaningful cross-dataset comparison; otherwise results will be interpreted descriptively.\",\n    \"Grouping and temporal metadata are available where needed to construct realistic splits.\",\n    \"The available compute supports matched pretraining ablations and nested baseline tuning. All listed choices are proposals, not claims about the published setup.\"\n  ],\n  \"risks\": [\n    \"The synthetic prior may not transfer to real datasets with different noise, missingness, or feature structure.\",\n    \"Attention across samples and features may make latency or memory sensitive to context size and feature count, and pretraining may not amortize in low-reuse settings.\",\n    \"A small or redundant benchmark can yield unstable conclusions, and repeated benchmark-driven design changes can overfit even when individual test folds are not used for tuning.\",\n    \"Unrecognized grouping, duplicate observations, or joint access to test covariates can inflate apparent accuracy or undermine comparability.\"\n  ]\n}",
+            "type": "output_text"
+          }
+        ],
+        "id": "msg_05a189efc4cc1de6016b0df8c3f4a087d2937f88e82cd86349",
+        "phase": "final_answer",
+        "role": "assistant",
+        "status": "completed",
+        "type": "message"
+      }
+    ],
+    "parallel_tool_calls": true,
+    "presence_penalty": 0.0,
+    "previous_response_id": null,
+    "prompt_cache_key": null,
+    "prompt_cache_retention": "24h",
+    "reasoning": {
+      "context": "all_turns",
+      "effort": "low",
+      "mode": "standard",
+      "summary": null
+    },
+    "safety_identifier": null,
+    "service_tier": "default",
+    "status": "completed",
+    "store": false,
+    "temperature": 1.0,
+    "text": {
+      "format": {
+        "type": "json_object"
+      },
+      "verbosity": "medium"
+    },
+    "tool_choice": "auto",
+    "tool_usage": {
+      "image_gen": {
+        "input_tokens": 0,
+        "input_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 0
+        },
+        "output_tokens": 0,
+        "output_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 0
+        },
+        "total_tokens": 0
+      },
+      "web_search": {
+        "num_requests": 0
+      }
+    },
+    "tools": [],
+    "top_logprobs": 0,
+    "top_p": 1.0,
+    "truncation": "disabled",
+    "usage": {
+      "input_tokens": 535,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 1219,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1754
+    },
+    "user": null,
+    "metadata": {}
+  }
+}

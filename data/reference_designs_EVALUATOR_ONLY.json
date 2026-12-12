@@ -1,0 +1,412 @@
+[
+  {
+    "paper_id": "P01",
+    "scope": "Classification subset of 11 main datasets",
+    "datasets": [
+      {
+        "name": "Adult",
+        "train": 26048,
+        "validation": 6513,
+        "test": 16281,
+        "classes": 2
+      },
+      {
+        "name": "Helena",
+        "train": 41724,
+        "validation": 10432,
+        "test": 13040,
+        "classes": 100
+      },
+      {
+        "name": "Jannis",
+        "train": 53588,
+        "validation": 13398,
+        "test": 16747,
+        "classes": 4
+      },
+      {
+        "name": "Higgs Small",
+        "train": 62752,
+        "validation": 15688,
+        "test": 19610,
+        "classes": 2
+      },
+      {
+        "name": "ALOI",
+        "train": 69120,
+        "validation": 17280,
+        "test": 21600,
+        "classes": 1000
+      },
+      {
+        "name": "Epsilon",
+        "train": 320000,
+        "validation": 80000,
+        "test": 100000,
+        "classes": 2
+      },
+      {
+        "name": "Covtype",
+        "train": 371847,
+        "validation": 92962,
+        "test": 116203,
+        "classes": 7
+      }
+    ],
+    "baselines": [
+      "MLP",
+      "SNN",
+      "NODE",
+      "TabNet",
+      "GrowNet",
+      "DCN V2",
+      "AutoInt",
+      "XGBoost",
+      "CatBoost"
+    ],
+    "proposed_models": [
+      "ResNet",
+      "FT-Transformer"
+    ],
+    "metrics": [
+      "Accuracy"
+    ],
+    "split_protocol": "One fixed train/validation/test split per dataset shared by all models.",
+    "preprocessing": "Quantile transformation for DL by default; standardization for Helena and ALOI; raw Epsilon; categorical embeddings for DL, one-hot for XGBoost, native CatBoost. Supplement B.2 describes training quantile noise and no GBDT feature preprocessing.",
+    "tuning": "Validation score; Optuna TPE for most models, predefined grids for others; iteration budget; test not used for tuning.",
+    "repetitions": "15 random seeds per tuned configuration; three disjoint ensembles of five models.",
+    "statistical_test": "One-sided Wilcoxon test, p=0.01 as reported in Supplement C.",
+    "uncertainty": "Mean and standard deviation.",
+    "resources": "Most tuned model-dataset pairs evaluated on one or more NVIDIA Tesla V100 32 GB GPUs.",
+    "ablation": "FT-Transformer without feature biases and AutoInt comparison; Supplement G.2 Table 17.",
+    "additional_datasets": [
+      "Bank",
+      "Kick",
+      "MiniBooNE",
+      "Click"
+    ],
+    "scope_notes": "ALOI is image-derived; retain original record but group must decide inclusion. Additional datasets reported as non-informative benchmarks by authors. Regression and ranking excluded from project subset.",
+    "evidence": [
+      "Main Sections 3, 4.1–4.5, 5.2",
+      "Supplement A, B Table 1, C Tables 2–3, G.2 Table 17, H Tables 18–19"
+    ]
+  },
+  {
+    "paper_id": "P02",
+    "scope": "Classification and interpretability subset",
+    "datasets": [
+      "Syn1–Syn6",
+      "Forest Cover Type",
+      "Poker Hand",
+      "Higgs Boson",
+      "Mushroom",
+      "Adult Census Income"
+    ],
+    "baselines_by_experiment": {
+      "Forest Cover Type": [
+        "XGBoost",
+        "LightGBM",
+        "CatBoost",
+        "AutoML Tables"
+      ],
+      "Poker Hand": [
+        "DT",
+        "MLP",
+        "Deep Neural DT",
+        "XGBoost",
+        "LightGBM",
+        "CatBoost",
+        "Rule-based"
+      ],
+      "Higgs": [
+        "Sparse evolutionary MLP",
+        "MLP",
+        "Gradient boosted trees"
+      ],
+      "Mushroom interpretability": [
+        "LIME",
+        "Integrated Gradients",
+        "DeepLift"
+      ]
+    },
+    "metrics": [
+      "Test AUC for synthetic datasets",
+      "Test accuracy for real-world classification",
+      "Model parameter count for selected comparisons",
+      "Feature importance masks and rankings"
+    ],
+    "split_protocol": "Published comparison splits followed; validation for tuning. arXiv: Poker Hand 6000 and Higgs 500000 validation samples; retrain on full training set after tuning; Forest Cover Type follows Mitchell et al. 2018.",
+    "preprocessing": "Raw numerical inputs, trainable scalar categorical embeddings; batch normalization.",
+    "tuning": "Validation set; arXiv predefined search spaces and same number of search steps for comparison models as reported; some baseline results sourced from previous studies.",
+    "repetitions": "15 runs for Higgs self-supervised comparison; arXiv Forest Cover Type self-supervised comparison also 15 runs.",
+    "statistical_test": null,
+    "significance_threshold": null,
+    "uncertainty": "Mean and standard deviation for selected experiments.",
+    "resources": null,
+    "ablation": "arXiv Table 11 Forest Cover Type: model capacity, decision steps, shared layers, GLU vs ReLU, prior scale, sparsity regularization and batch size; iterations selected on validation set.",
+    "additional_arxiv_experiments": [
+      "KDD Appetency, Churn, Upselling, Census Income (Table 8)",
+      "Adult feature ranking comparison SHAP, Skater, XGBoost, TabNet (Table 9)",
+      "Forest Cover Type self-supervised learning (Table 10)"
+    ],
+    "scope_notes": "Sarcos and Rossmann excluded as regression/forecasting. arXiv additions kept separate from AAAI evidence; full version reconciliation pending.",
+    "evidence": [
+      "AAAI Experiments Tables 1–3, 5, 7; Interpretability",
+      "arXiv v5 pp. 9–12 Tables 8–11, Experiment hyperparameters, Ablation studies"
+    ],
+    "missing_information": "Formal significance test, threshold and hardware not verified; null does not imply absent."
+  },
+  {
+    "paper_id": "P03",
+    "scope": "Binary classification; regression excluded",
+    "datasets": {
+      "published_counts": {
+        "numerical": 16,
+        "mixed": 7
+      },
+      "arxiv_v1_numerical": [
+        "electricity",
+        "covertype",
+        "pol",
+        "house_16H",
+        "kdd_ipums_la_97-small",
+        "MagicTelescope",
+        "bank-marketing",
+        "phoneme",
+        "MiniBooNE",
+        "Higgs",
+        "eye_movements",
+        "jannis",
+        "credit",
+        "california",
+        "wine"
+      ],
+      "arxiv_v1_mixed": [
+        "electricity",
+        "eye_movements",
+        "KDDCup09_upselling",
+        "covertype",
+        "rl",
+        "road-safety",
+        "compass"
+      ],
+      "arxiv_v1_openml_suites": [
+        298,
+        300
+      ]
+    },
+    "baselines": [
+      "RandomForest",
+      "GradientBoostingTrees (HistGradientBoostingTrees for categorical setting)",
+      "XGBoost",
+      "MLP",
+      "ResNet",
+      "FT-Transformer",
+      "SAINT"
+    ],
+    "metrics": [
+      "Test accuracy",
+      "Normalized test accuracy across datasets"
+    ],
+    "split_protocol": "arXiv v1 A.3: nominal 70/9/21 train/validation/test before caps; train capped at 10k or 50k; validation/test each capped at 50k. Separate early-stopping validation within train. Same folds for all models/configurations; 1/2/3/5 folds depending on test size (>6000/3000–6000/1000–3000/<1000).",
+    "preprocessing": "Remove missing entries and high-cardinality categorical features; balanced binary targets; QuantileTransformer for neural networks; one-hot where needed.",
+    "tuning": "Approximately 400 random search iterations per dataset; default first; select by validation, evaluate on test. arXiv A.3: W&B sweeps, 300 epochs with early stopping, patience 40 for MLP/ResNet/FT-Transformer, 10 for SAINT.",
+    "repetitions": "15–30 random search reorderings, not independent retraining runs.",
+    "statistical_test": null,
+    "significance_threshold": null,
+    "uncertainty": "Min/max over search reorderings; selected experiment reports 80% interval across datasets (arXiv Figure 4).",
+    "resources": "CPU for trees, GPU for neural nets; heterogeneous hardware; 20,000 compute hours overall. Timing comparison approximate.",
+    "ablation": "Target smoothing on five RF-ranked features; adding Gaussian noise features and removing low-importance features; random orthogonal rotations with all or half features. arXiv A.4. Hyperparameter importance analysis A.6.",
+    "scope_notes": "Published numerical count 16 vs arXiv v1 15; do not merge counts or assume identical protocols. Wine exception below 3000 samples in v1. High method–experiment overlap. No formal test identified in reviewed versions.",
+    "evidence": [
+      "Published Sections 3–6, Figure 1",
+      "arXiv v1 A.1 pp13–14, A.2 pp14–18, A.3 pp19–25, A.4 pp26–30, A.6–A.7 pp31–33",
+      "https://github.com/LeoGrin/tabular-benchmark"
+    ]
+  },
+  {
+    "paper_id": "P04",
+    "scope": "Small binary and multiclass tabular classification",
+    "datasets": {
+      "main": "18 numerical OpenML-CC18 datasets without missing values",
+      "additional_test": "12 categorical and/or missing-value datasets",
+      "all_test_openml_ids": [
+        11,
+        14,
+        15,
+        16,
+        18,
+        22,
+        23,
+        29,
+        31,
+        37,
+        50,
+        54,
+        188,
+        458,
+        469,
+        1049,
+        1050,
+        1063,
+        1068,
+        1462,
+        1464,
+        1480,
+        1494,
+        1510,
+        6332,
+        23381,
+        40966,
+        40975,
+        40982,
+        40994
+      ],
+      "criteria": "At most 2000 samples, 100 features, 10 classes; 1000 training samples maximum in main benchmark",
+      "meta_validation": "149 evaluated of 150 development datasets; Figure 13: 65 numerical and 84 others; abstract says 67 numerical",
+      "automl": "5 official benchmark datasets; Table 3 and Table 10 disagree on eucalyptus versus wine",
+      "generalisation": "18 larger datasets, Table 11; up to 5000 training and 5000 test samples"
+    },
+    "baselines": [
+      "KNN",
+      "Logistic Regression",
+      "XGBoost",
+      "LightGBM",
+      "CatBoost",
+      "AutoGluon",
+      "Auto-sklearn 2.0",
+      "Regularization Cocktails",
+      "SAINT"
+    ],
+    "proposed_models": [
+      "TabPFN",
+      "TabPFN without ensemble",
+      "TabPFN + AutoGluon"
+    ],
+    "metrics": [
+      "ROC AUC OVO",
+      "Accuracy",
+      "Cross-entropy",
+      "Mean rank",
+      "Wins",
+      "Tune/train/predict runtime"
+    ],
+    "split_protocol": "Five random 50/50 train/test splits shared across methods per seed; standard ML tuning uses 5-fold CV within training; refit best configuration on full training set. Official AutoML benchmark uses 10-fold CV.",
+    "preprocessing": "Baseline-specific mean imputation, one-hot/ordinal encoding and categorical indicators where needed; MinMax scaling for logistic regression, GP and KNN. TabPFN uses zero padding and transformed input ensembles.",
+    "tuning": "Standard ML random search up to time budget or 10000 configurations; maximize CV ROC AUC OVO; Auto-sklearn 2.0 and Regularization Cocktails use cross-entropy for multiclass. Section 5.2 budgets 30,60,300,900,3600 seconds; Figure 5 excludes methods exceeding twice requested budget.",
+    "repetitions": "5 random seeds/splits; TabPFN 32 input permutations, also non-ensemble version.",
+    "statistical_test": "Wilcoxon significance analysis across datasets; critical difference diagrams; multiple testing correction reported.",
+    "significance_threshold": null,
+    "uncertainty": "95% confidence intervals across splits; standard deviation in Table 1.",
+    "resources": "Pretraining 18000 steps x 512 synthetic datasets = 9216000 datasets; 20 hours on 8 RTX 2080 Ti GPUs. Evaluation Intel Xeon Gold 6242, 1 CPU, up to 6 GB RAM; TabPFN also RTX 2080 Ti. 12 layers, 512 embedding, 1024 FFN, 4 heads, 25.82M parameters, Adam.",
+    "ablation": "BNN only vs SCM only vs mixed prior with reduced compute; Table 4. Feature removal/addition, rotations, larger training sizes and ensemble analysis.",
+    "additional_datasets": "See dataset groups above; extended baselines include default/tuned SVM, RF, GP and other methods.",
+    "scope_notes": "Development datasets are not independent meta-test data. Runtime excludes one-time development/pretraining costs and assumes loaded model; CPU/GPU comparisons distinguished. Dataset counts and Table 3/10 discrepancy retained. Dataset groups overlap.",
+    "evidence": [
+      "Sections 2–5, Table 1, Figure 5",
+      "Appendix B.3–B.5, Table 4, Figures 9–14",
+      "Appendix E.1–E.4, F.1–F.5, Tables 7–11",
+      "https://github.com/automl/TabPFN"
+    ],
+    "missing_information": "Exact significance threshold and multiple-testing correction method not identified in reviewed sections."
+  },
+  {
+    "paper_id": "P05",
+    "scope": "Regression subset",
+    "datasets": {
+      "count": 28,
+      "overall_benchmark_count": 46,
+      "examples": [
+        "California Housing",
+        "House 16H",
+        "Diamond",
+        "Black Friday",
+        "Microsoft",
+        "Sberbank Housing",
+        "Maps Routing",
+        "Cooking Time",
+        "Delivery ETA",
+        "Weather"
+      ],
+      "notes": "Examples from Appendix C Tables 4–5; remaining names not enumerated here."
+    },
+    "baselines": [
+      "MLP",
+      "FT-Transformer",
+      "SAINT",
+      "T2G-Former",
+      "ExcelFormer",
+      "TabR",
+      "ModernNCA",
+      "XGBoost",
+      "LightGBM",
+      "CatBoost"
+    ],
+    "metrics": [
+      "RMSE",
+      "R² conversion for relative performance vs MLP",
+      "Ranks",
+      "Training time",
+      "Inference throughput",
+      "Parameter count"
+    ],
+    "split_protocol": "Train/validation/test; inherited random or domain-aware splits. Overall 46 datasets: 37 random, 9 domain-aware; regression-specific split counts not separately stated here.",
+    "preprocessing": "Shared DL preprocessing: quantile normalization by default, one-hot categorical, binary 0/1; TabReD follows original protocol.",
+    "tuning": "Optuna TPE typically 50–100 trials; 25 on some TabReD datasets; AdamW, MSE loss, patience 16.",
+    "repetitions": "Typically 15 seeds; independent ensembles of five models.",
+    "statistical_test": "Critical difference diagram Figure 9; exact test and correction not verified. Rank tiers based on mean minus SD are not significance tests.",
+    "uncertainty": "Mean and SD",
+    "resources": "Mostly NVIDIA A100; occasional RTX 2080 Ti; efficiency measured on specified hardware.",
+    "ablation": "Weight sharing, initialization, ensemble size.",
+    "scope_notes": "Regression only. Some baseline results reused; old TabPFN classification-only baseline excluded. Known leakage datasets excluded by authors. Exact formal significance test not verified.",
+    "evidence": [
+      "Section 3.1 Table 1",
+      "Appendix C Tables 4–5",
+      "Appendix D.2–D.3, D.15–D.18",
+      "Appendix B.2 Figure 9",
+      "https://github.com/yandex-research/tabm"
+    ]
+  },
+  {
+    "paper_id": "P06",
+    "scope": "Regression subset",
+    "datasets": {
+      "count": 28,
+      "sources": [
+        "AutoML Benchmark (16 eligible datasets)",
+        "OpenML-CTR23 (additional eligible datasets)"
+      ],
+      "criteria": "Up to 10000 samples and 500 features; unique combined test datasets",
+      "evidence": "Detailed evaluation protocol; Extended Data Table 4"
+    },
+    "baselines": [
+      "Random forest",
+      "XGBoost",
+      "CatBoost",
+      "LightGBM",
+      "Ridge regression",
+      "SVM",
+      "MLP"
+    ],
+    "metrics": [
+      "R²",
+      "Negative RMSE",
+      "Normalized scores",
+      "Fit and predict runtime"
+    ],
+    "split_protocol": "10 repetitions, 90/10 train/test, shared OpenML splits; five-fold CV for tuning.",
+    "tuning": "Random search with five-fold CV optimizing RMSE; 30 seconds to 4 hours; default first candidate; eight-way default regression inference ensemble.",
+    "repetitions": "10 seeds and splits",
+    "statistical_test": "Two-sided Wilcoxon signed-rank test (Figure 4, Figure 5).",
+    "uncertainty": "95% confidence intervals",
+    "resources": "8 CPU cores; TabPFN RTX 2080 Ti; pretraining eight RTX 2080 GPUs for two weeks.",
+    "ablation": "Robustness to data attributes, missingness, unimportant features and outliers; efficiency and additional benchmarks.",
+    "scope_notes": "Regression only. Development datasets selected separately by authors; P04 shares model family. Runtime excludes one-time pretraining. Individual dataset names not transcribed from image table.",
+    "evidence": [
+      "Figure 4",
+      "Methods: Detailed evaluation protocol; Metrics and cross-validation",
+      "Extended Data Table 4",
+      "https://doi.org/10.1038/s41586-024-08328-6"
+    ]
+  }
+]

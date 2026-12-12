@@ -1,0 +1,5 @@
+model_short,prompt,datasets
+Luna,basic,0.0
+Luna,structured,0.6111111111111112
+Sol,basic,0.0
+Sol,structured,0.6111111111111112

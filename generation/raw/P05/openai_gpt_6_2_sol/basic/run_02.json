@@ -1,0 +1,206 @@
+{
+  "schema_version": "1.0",
+  "study_id": "cs5063_llm_experimental_design_v2",
+  "experiment_id": "P05__openai_gpt_6_2_sol__basic__r02",
+  "paper_id": "P05",
+  "input_status": "approved_for_generation",
+  "model_name": "openai_gpt_6_2_sol",
+  "provider": "openai",
+  "model_id_requested": "gpt-6.2-sol",
+  "prompt_condition": "basic",
+  "run_number": 2,
+  "generation_parameters": {
+    "temperature": null,
+    "response_format": "json_object",
+    "max_output_tokens": 1800,
+    "timeout_seconds": 120,
+    "max_retries": 2
+  },
+  "config_sha256": "16703829d70d36f2161e7e183fceb2311ac48d760837e53a0d78bfd3f6b15823",
+  "input_sha256": "f1ec3e001ac5171d52923b6dd6de21d2dcb7596a3dc773f6df7389fb39fc3940",
+  "prompt_sha256": "0dc0ef1c58fba6337c8b8b6de0c65ea3dc7666fff220a08b4545c96dfc15c9d0",
+  "system_prompt": "You are a senior machine-learning researcher. Propose a scientifically defensible experimental design using only the supplied research context. Do not claim that an unstated published choice is known. State assumptions and avoid inventing evidence. Return only valid JSON matching the supplied schema.",
+  "user_prompt": "RESEARCH CONTEXT\npaper_id: P05\nresearch_problem: Improve accuracy and efficiency of tabular regression.\nmethod_context: An ensemble of feed-forward networks shares most weights while retaining member-specific parameters. Members are trained jointly and their continuous predictions are averaged.\n\nINSTRUCTIONS\nPropose an experimental setup for this research problem. Address datasets, baseline models, evaluation metrics, data splitting and validation, statistical methods, and reproducibility. Give a brief scientific justification for every part, then list assumptions and risks.\n\nOUTPUT JSON SCHEMA\n{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"paper_id\":{\"type\":\"string\"},\"datasets\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"recommendations\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"justification\":{\"type\":\"string\"}},\"required\":[\"recommendations\",\"justification\"]},\"baselines\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"recommendations\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"justification\":{\"type\":\"string\"}},\"required\":[\"recommendations\",\"justification\"]},\"metrics\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"recommendations\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"justification\":{\"type\":\"string\"}},\"required\":[\"recommendations\",\"justification\"]},\"data_splitting\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"recommendations\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"justification\":{\"type\":\"string\"}},\"required\":[\"recommendations\",\"justification\"]},\"statistical_methods\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"recommendations\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"justification\":{\"type\":\"string\"}},\"required\":[\"recommendations\",\"justification\"]},\"reproducibility\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"recommendations\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"justification\":{\"type\":\"string\"}},\"required\":[\"recommendations\",\"justification\"]},\"assumptions\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"risks\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}}},\"required\":[\"paper_id\",\"datasets\",\"baselines\",\"metrics\",\"data_splitting\",\"statistical_methods\",\"reproducibility\",\"assumptions\",\"risks\"]}",
+  "started_at_utc": "2026-11-30T22:27:07.511652Z",
+  "attempts": [
+    {
+      "attempt": 1,
+      "started_at_utc": "2026-11-30T22:27:07.511751Z",
+      "status": "success"
+    }
+  ],
+  "status": "success",
+  "completed_at_utc": "2026-11-30T22:27:27.129156Z",
+  "provider_request_id": "resp_0a7bebd362a6a4a5016b0df83c079487d2a9b202dff70200ff",
+  "model_id_returned": "gpt-6.2-sol",
+  "latency_seconds": 19.6117,
+  "input_tokens": 524,
+  "output_tokens": 1021,
+  "estimated_cost_usd": 0.011258,
+  "raw_text": "{\n  \"paper_id\": \"P05\",\n  \"datasets\": {\n    \"recommendations\": [\n      \"Preselect public tabular datasets with continuous targets, spanning sample sizes, feature counts, numeric and categorical feature mixes, and missingness levels.\",\n      \"Document dataset versions, target definitions, sample counts, and any known grouping, temporal ordering, or duplicate records. Fix inclusion and exclusion criteria before comparing models.\"\n    ],\n    \"justification\": \"A varied benchmark tests whether gains extend beyond one type of tabular task, while advance selection reduces the risk of choosing datasets that favor the proposed method.\"\n  },\n  \"baselines\": {\n    \"recommendations\": [\n      \"Compare against ridge regression, gradient-boosted decision trees, and a single feed-forward network.\",\n      \"Compare the shared-weight ensemble with an independently trained ensemble using the same member count and per-member architecture. Include a single network matched as closely as practical to the shared ensemble's parameter count.\",\n      \"Use the same validation objective and prespecified tuning-budget rules for each model family. Report tuning compute and sweep ensemble size to compare accuracy at similar resource levels.\"\n    ],\n    \"justification\": \"Standard baselines establish practical competitiveness. The matched comparisons help distinguish the effects of ensembling, weight sharing, and model capacity.\"\n  },\n  \"metrics\": {\n    \"recommendations\": [\n      \"Use test RMSE in original target units as the primary accuracy metric and report MAE as a secondary metric. Report results per dataset rather than averaging raw errors across incompatible target scales.\",\n      \"Record trainable parameter count, final training time, peak memory, and inference latency at prespecified batch sizes. Benchmark timing on the same hardware with fixed thread settings, warm-up, and repeated measurements.\",\n      \"Plot test RMSE against training time and inference latency across ensemble sizes.\"\n    ],\n    \"justification\": \"RMSE emphasizes large errors, while MAE is less sensitive to them. Measuring runtime and memory directly tests whether fewer parameters translate into practical savings.\"\n  },\n  \"data_splitting\": {\n    \"recommendations\": [\n      \"Use nested cross-validation with identical outer and inner partitions for all methods. Use shuffled folds for approximately independent rows, group-disjoint folds for clustered observations, and forward-chaining splits for time-ordered prediction.\",\n      \"Fit preprocessing within each training partition. Select hyperparameters and stopping rules using only inner validation data, then refit on the outer training partition and evaluate on the outer test partition.\",\n      \"Repeat stochastic fits with prespecified seeds shared across methods, without selecting the best seed on test performance.\"\n    ],\n    \"justification\": \"Nested validation separates model selection from evaluation. Respecting groups and chronology limits leakage, and matched partitions make model comparisons less sensitive to split difficulty.\"\n  },\n  \"statistical_methods\": {\n    \"recommendations\": [\n      \"Prespecify the primary comparison as shared versus independent ensembles at matched member count. Report paired per-dataset effects for RMSE and training time, with secondary comparisons labeled as such.\",\n      \"Summarize each method's outer-fold and seed results within each dataset, then report the median paired relative difference across datasets where the reference metric is nonzero.\",\n      \"If enough reasonably independent datasets are available, estimate benchmark-level uncertainty with a paired bootstrap over datasets. Do not treat folds or seeds as independent replicates. For a small benchmark, emphasize individual dataset effects and the limits of cross-dataset inference.\"\n    ],\n    \"justification\": \"Pairing accounts for differences in dataset difficulty. Using datasets rather than folds or seeds as the unit of cross-dataset inference avoids overstating precision.\"\n  },\n  \"reproducibility\": {\n    \"recommendations\": [\n      \"Release dataset identifiers and checksums where permitted, split indices, seeds, preprocessing code, search spaces, selected configurations, and scripts that regenerate tables and figures.\",\n      \"Specify exactly which weights are shared, which parameters are member-specific, how the joint loss is computed, and how predictions are averaged. Record software versions, hardware, precision, timing procedures, and tuning and training logs.\"\n    ],\n    \"justification\": \"These records make the statistical comparisons auditable and allow accuracy and efficiency measurements to be repeated under comparable conditions.\"\n  },\n  \"assumptions\": [\n    \"This is a proposed protocol; the supplied context does not identify the original datasets, architecture details, or training settings.\",\n    \"Dataset metadata are sufficient to identify grouping or chronology where those structures matter.\",\n    \"The primary goal is point prediction, not calibrated predictive uncertainty.\"\n  ],\n  \"risks\": [\n    \"Weight sharing may make member errors more correlated and reduce the benefit of averaging.\",\n    \"Fewer trainable parameters may not reduce latency if inference still requires substantial computation for each member.\",\n    \"Tuning budgets and implementation quality can favor one model family; report search cost and disclose differences in optimization.\",\n    \"A small or highly related benchmark suite may yield unstable rankings and support only narrow conclusions.\"\n  ]\n}",
+  "parsed_response": {
+    "paper_id": "P05",
+    "datasets": {
+      "recommendations": [
+        "Preselect public tabular datasets with continuous targets, spanning sample sizes, feature counts, numeric and categorical feature mixes, and missingness levels.",
+        "Document dataset versions, target definitions, sample counts, and any known grouping, temporal ordering, or duplicate records. Fix inclusion and exclusion criteria before comparing models."
+      ],
+      "justification": "A varied benchmark tests whether gains extend beyond one type of tabular task, while advance selection reduces the risk of choosing datasets that favor the proposed method."
+    },
+    "baselines": {
+      "recommendations": [
+        "Compare against ridge regression, gradient-boosted decision trees, and a single feed-forward network.",
+        "Compare the shared-weight ensemble with an independently trained ensemble using the same member count and per-member architecture. Include a single network matched as closely as practical to the shared ensemble's parameter count.",
+        "Use the same validation objective and prespecified tuning-budget rules for each model family. Report tuning compute and sweep ensemble size to compare accuracy at similar resource levels."
+      ],
+      "justification": "Standard baselines establish practical competitiveness. The matched comparisons help distinguish the effects of ensembling, weight sharing, and model capacity."
+    },
+    "metrics": {
+      "recommendations": [
+        "Use test RMSE in original target units as the primary accuracy metric and report MAE as a secondary metric. Report results per dataset rather than averaging raw errors across incompatible target scales.",
+        "Record trainable parameter count, final training time, peak memory, and inference latency at prespecified batch sizes. Benchmark timing on the same hardware with fixed thread settings, warm-up, and repeated measurements.",
+        "Plot test RMSE against training time and inference latency across ensemble sizes."
+      ],
+      "justification": "RMSE emphasizes large errors, while MAE is less sensitive to them. Measuring runtime and memory directly tests whether fewer parameters translate into practical savings."
+    },
+    "data_splitting": {
+      "recommendations": [
+        "Use nested cross-validation with identical outer and inner partitions for all methods. Use shuffled folds for approximately independent rows, group-disjoint folds for clustered observations, and forward-chaining splits for time-ordered prediction.",
+        "Fit preprocessing within each training partition. Select hyperparameters and stopping rules using only inner validation data, then refit on the outer training partition and evaluate on the outer test partition.",
+        "Repeat stochastic fits with prespecified seeds shared across methods, without selecting the best seed on test performance."
+      ],
+      "justification": "Nested validation separates model selection from evaluation. Respecting groups and chronology limits leakage, and matched partitions make model comparisons less sensitive to split difficulty."
+    },
+    "statistical_methods": {
+      "recommendations": [
+        "Prespecify the primary comparison as shared versus independent ensembles at matched member count. Report paired per-dataset effects for RMSE and training time, with secondary comparisons labeled as such.",
+        "Summarize each method's outer-fold and seed results within each dataset, then report the median paired relative difference across datasets where the reference metric is nonzero.",
+        "If enough reasonably independent datasets are available, estimate benchmark-level uncertainty with a paired bootstrap over datasets. Do not treat folds or seeds as independent replicates. For a small benchmark, emphasize individual dataset effects and the limits of cross-dataset inference."
+      ],
+      "justification": "Pairing accounts for differences in dataset difficulty. Using datasets rather than folds or seeds as the unit of cross-dataset inference avoids overstating precision."
+    },
+    "reproducibility": {
+      "recommendations": [
+        "Release dataset identifiers and checksums where permitted, split indices, seeds, preprocessing code, search spaces, selected configurations, and scripts that regenerate tables and figures.",
+        "Specify exactly which weights are shared, which parameters are member-specific, how the joint loss is computed, and how predictions are averaged. Record software versions, hardware, precision, timing procedures, and tuning and training logs."
+      ],
+      "justification": "These records make the statistical comparisons auditable and allow accuracy and efficiency measurements to be repeated under comparable conditions."
+    },
+    "assumptions": [
+      "This is a proposed protocol; the supplied context does not identify the original datasets, architecture details, or training settings.",
+      "Dataset metadata are sufficient to identify grouping or chronology where those structures matter.",
+      "The primary goal is point prediction, not calibrated predictive uncertainty."
+    ],
+    "risks": [
+      "Weight sharing may make member errors more correlated and reduce the benefit of averaging.",
+      "Fewer trainable parameters may not reduce latency if inference still requires substantial computation for each member.",
+      "Tuning budgets and implementation quality can favor one model family; report search cost and disclose differences in optimization.",
+      "A small or highly related benchmark suite may yield unstable rankings and support only narrow conclusions."
+    ]
+  },
+  "raw_provider_response": {
+    "access_programs": {
+      "cyber": "standard"
+    },
+    "background": false,
+    "billing": {
+      "payer": "developer"
+    },
+    "completed_at": 1796077646,
+    "created_at": 1796077628,
+    "error": null,
+    "frequency_penalty": 0.0,
+    "id": "resp_0a7bebd362a6a4a5016b0df83c079487d2a9b202dff70200ff",
+    "image": {
+      "context_compression": "disabled"
+    },
+    "incomplete_details": null,
+    "input_transformations": [],
+    "instructions": null,
+    "max_output_tokens": 1800,
+    "max_tool_calls": null,
+    "model": "gpt-6.2-sol",
+    "moderation": null,
+    "object": "response",
+    "output": [
+      {
+        "content": [
+          {
+            "annotations": [],
+            "logprobs": [],
+            "text": "{\n  \"paper_id\": \"P05\",\n  \"datasets\": {\n    \"recommendations\": [\n      \"Preselect public tabular datasets with continuous targets, spanning sample sizes, feature counts, numeric and categorical feature mixes, and missingness levels.\",\n      \"Document dataset versions, target definitions, sample counts, and any known grouping, temporal ordering, or duplicate records. Fix inclusion and exclusion criteria before comparing models.\"\n    ],\n    \"justification\": \"A varied benchmark tests whether gains extend beyond one type of tabular task, while advance selection reduces the risk of choosing datasets that favor the proposed method.\"\n  },\n  \"baselines\": {\n    \"recommendations\": [\n      \"Compare against ridge regression, gradient-boosted decision trees, and a single feed-forward network.\",\n      \"Compare the shared-weight ensemble with an independently trained ensemble using the same member count and per-member architecture. Include a single network matched as closely as practical to the shared ensemble's parameter count.\",\n      \"Use the same validation objective and prespecified tuning-budget rules for each model family. Report tuning compute and sweep ensemble size to compare accuracy at similar resource levels.\"\n    ],\n    \"justification\": \"Standard baselines establish practical competitiveness. The matched comparisons help distinguish the effects of ensembling, weight sharing, and model capacity.\"\n  },\n  \"metrics\": {\n    \"recommendations\": [\n      \"Use test RMSE in original target units as the primary accuracy metric and report MAE as a secondary metric. Report results per dataset rather than averaging raw errors across incompatible target scales.\",\n      \"Record trainable parameter count, final training time, peak memory, and inference latency at prespecified batch sizes. Benchmark timing on the same hardware with fixed thread settings, warm-up, and repeated measurements.\",\n      \"Plot test RMSE against training time and inference latency across ensemble sizes.\"\n    ],\n    \"justification\": \"RMSE emphasizes large errors, while MAE is less sensitive to them. Measuring runtime and memory directly tests whether fewer parameters translate into practical savings.\"\n  },\n  \"data_splitting\": {\n    \"recommendations\": [\n      \"Use nested cross-validation with identical outer and inner partitions for all methods. Use shuffled folds for approximately independent rows, group-disjoint folds for clustered observations, and forward-chaining splits for time-ordered prediction.\",\n      \"Fit preprocessing within each training partition. Select hyperparameters and stopping rules using only inner validation data, then refit on the outer training partition and evaluate on the outer test partition.\",\n      \"Repeat stochastic fits with prespecified seeds shared across methods, without selecting the best seed on test performance.\"\n    ],\n    \"justification\": \"Nested validation separates model selection from evaluation. Respecting groups and chronology limits leakage, and matched partitions make model comparisons less sensitive to split difficulty.\"\n  },\n  \"statistical_methods\": {\n    \"recommendations\": [\n      \"Prespecify the primary comparison as shared versus independent ensembles at matched member count. Report paired per-dataset effects for RMSE and training time, with secondary comparisons labeled as such.\",\n      \"Summarize each method's outer-fold and seed results within each dataset, then report the median paired relative difference across datasets where the reference metric is nonzero.\",\n      \"If enough reasonably independent datasets are available, estimate benchmark-level uncertainty with a paired bootstrap over datasets. Do not treat folds or seeds as independent replicates. For a small benchmark, emphasize individual dataset effects and the limits of cross-dataset inference.\"\n    ],\n    \"justification\": \"Pairing accounts for differences in dataset difficulty. Using datasets rather than folds or seeds as the unit of cross-dataset inference avoids overstating precision.\"\n  },\n  \"reproducibility\": {\n    \"recommendations\": [\n      \"Release dataset identifiers and checksums where permitted, split indices, seeds, preprocessing code, search spaces, selected configurations, and scripts that regenerate tables and figures.\",\n      \"Specify exactly which weights are shared, which parameters are member-specific, how the joint loss is computed, and how predictions are averaged. Record software versions, hardware, precision, timing procedures, and tuning and training logs.\"\n    ],\n    \"justification\": \"These records make the statistical comparisons auditable and allow accuracy and efficiency measurements to be repeated under comparable conditions.\"\n  },\n  \"assumptions\": [\n    \"This is a proposed protocol; the supplied context does not identify the original datasets, architecture details, or training settings.\",\n    \"Dataset metadata are sufficient to identify grouping or chronology where those structures matter.\",\n    \"The primary goal is point prediction, not calibrated predictive uncertainty.\"\n  ],\n  \"risks\": [\n    \"Weight sharing may make member errors more correlated and reduce the benefit of averaging.\",\n    \"Fewer trainable parameters may not reduce latency if inference still requires substantial computation for each member.\",\n    \"Tuning budgets and implementation quality can favor one model family; report search cost and disclose differences in optimization.\",\n    \"A small or highly related benchmark suite may yield unstable rankings and support only narrow conclusions.\"\n  ]\n}",
+            "type": "output_text"
+          }
+        ],
+        "id": "msg_0a7bebd362a6a4a5016b0df83cabac87d29541207c0ae5ac2e",
+        "phase": "final_answer",
+        "role": "assistant",
+        "status": "completed",
+        "type": "message"
+      }
+    ],
+    "parallel_tool_calls": true,
+    "presence_penalty": 0.0,
+    "previous_response_id": null,
+    "prompt_cache_key": null,
+    "prompt_cache_retention": "24h",
+    "reasoning": {
+      "context": "all_turns",
+      "effort": "low",
+      "mode": "standard",
+      "summary": null
+    },
+    "safety_identifier": null,
+    "service_tier": "default",
+    "status": "completed",
+    "store": false,
+    "temperature": 1.0,
+    "text": {
+      "format": {
+        "type": "json_object"
+      },
+      "verbosity": "medium"
+    },
+    "tool_choice": "auto",
+    "tool_usage": {
+      "image_gen": {
+        "input_tokens": 0,
+        "input_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 0
+        },
+        "output_tokens": 0,
+        "output_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 0
+        },
+        "total_tokens": 0
+      },
+      "web_search": {
+        "num_requests": 0
+      }
+    },
+    "tools": [],
+    "top_logprobs": 0,
+    "top_p": 1.0,
+    "truncation": "disabled",
+    "usage": {
+      "input_tokens": 524,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 1021,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1545
+    },
+    "user": null,
+    "metadata": {}
+  }
+}

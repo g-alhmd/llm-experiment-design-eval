@@ -1,0 +1,227 @@
+{
+  "schema_version": "1.0",
+  "study_id": "cs5063_llm_experimental_design_v2",
+  "experiment_id": "P02__openai_gpt_6_luna__structured__r02",
+  "paper_id": "P02",
+  "input_status": "approved_for_generation",
+  "model_name": "openai_gpt_6_luna",
+  "provider": "openai",
+  "model_id_requested": "gpt-6-luna",
+  "prompt_condition": "structured",
+  "run_number": 2,
+  "generation_parameters": {
+    "temperature": null,
+    "response_format": "json_object",
+    "max_output_tokens": 1800,
+    "timeout_seconds": 120,
+    "max_retries": 2
+  },
+  "config_sha256": "16703829d70d36f2161e7e183fceb2311ac48d760837e53a0d78bfd3f6b15823",
+  "input_sha256": "da1ede24adbd3d4beaf383bdc550c6ee6cdac1090897363b916c7a8f9c088aa0",
+  "prompt_sha256": "5ef9332d9968e85b1b01142dc052cc7a9ee05933e41f74b199fb2ab66b439665",
+  "system_prompt": "You are a senior machine-learning researcher. Propose a scientifically defensible experimental design using only the supplied research context. Do not claim that an unstated published choice is known. State assumptions and avoid inventing evidence. Return only valid JSON matching the supplied schema.",
+  "user_prompt": "RESEARCH CONTEXT\npaper_id: P02\nresearch_problem: Develop interpretable tabular classification.\nmethod_context: Sequential attention selects features per instance using sparse masks. Shared and step-specific transformations generate decision representations that are aggregated for prediction. Optional masked-feature reconstruction supports pretraining.\n\nINSTRUCTIONS\nPropose an experimental setup by completing this ordered checklist:\n1. Recommend suitable datasets and justify suitability.\n2. Recommend baseline models and justify the comparison.\n3. Choose evaluation metrics and justify their fit to the task.\n4. Specify data splitting and validation while preventing leakage.\n5. Specify statistical methods, uncertainty, and repeated runs.\n6. Specify reproducibility requirements.\n7. List assumptions and risks.\n\nOUTPUT JSON SCHEMA\n{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"paper_id\":{\"type\":\"string\"},\"datasets\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"recommendations\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"justification\":{\"type\":\"string\"}},\"required\":[\"recommendations\",\"justification\"]},\"baselines\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"recommendations\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"justification\":{\"type\":\"string\"}},\"required\":[\"recommendations\",\"justification\"]},\"metrics\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"recommendations\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"justification\":{\"type\":\"string\"}},\"required\":[\"recommendations\",\"justification\"]},\"data_splitting\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"recommendations\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"justification\":{\"type\":\"string\"}},\"required\":[\"recommendations\",\"justification\"]},\"statistical_methods\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"recommendations\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"justification\":{\"type\":\"string\"}},\"required\":[\"recommendations\",\"justification\"]},\"reproducibility\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"recommendations\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"justification\":{\"type\":\"string\"}},\"required\":[\"recommendations\",\"justification\"]},\"assumptions\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"risks\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}}},\"required\":[\"paper_id\",\"datasets\",\"baselines\",\"metrics\",\"data_splitting\",\"statistical_methods\",\"reproducibility\",\"assumptions\",\"risks\"]}",
+  "started_at_utc": "2026-11-30T22:16:42.080122Z",
+  "attempts": [
+    {
+      "attempt": 1,
+      "started_at_utc": "2026-11-30T22:16:42.080198Z",
+      "status": "success"
+    }
+  ],
+  "status": "success",
+  "completed_at_utc": "2026-11-30T22:16:55.377324Z",
+  "provider_request_id": "resp_04507df69b4d5d8e016b0df5ca5ff087d286a4e860d214805b",
+  "model_id_returned": "gpt-6-luna",
+  "latency_seconds": 13.2802,
+  "input_tokens": 562,
+  "output_tokens": 1470,
+  "estimated_cost_usd": 0.0007912,
+  "raw_text": "{\n  \"paper_id\": \"P02\",\n  \"datasets\": {\n    \"recommendations\": [\n      \"Adult/Census Income (UCI): a public binary classification dataset with mixed numerical and categorical features.\",\n      \"Bank Marketing (UCI): a public binary classification dataset with mixed feature types and potential class imbalance.\",\n      \"Dry Bean (UCI): a public multiclass classification dataset with numerical features.\",\n      \"Covertype (UCI): a larger multiclass dataset useful for assessing scalability.\"\n    ],\n    \"justification\": \"Together these datasets provide variation in feature types, class balance, number of classes, and scale, allowing the method to be evaluated beyond a single setting. Verify dataset versions, licenses, label definitions, and any predefined splits before use; these are proposed choices, not reported choices from the supplied context.\"\n  },\n  \"baselines\": {\n    \"recommendations\": [\n      \"Multinomial or binary logistic regression with regularization\",\n      \"Decision tree and random forest\",\n      \"Gradient-boosted trees, such as a documented implementation of XGBoost, LightGBM, or CatBoost\",\n      \"A multilayer perceptron with a parameter budget comparable to the proposed model\",\n      \"A feature-selection baseline, such as an L1-regularized linear model\",\n      \"An ablation of the proposed model without masked-feature reconstruction pretraining\"\n    ],\n    \"justification\": \"Linear and tree models provide interpretable and strong conventional references; boosted trees and an MLP test predictive performance against competitive nonlinear approaches. The feature-selection baseline helps contextualize sparse masks. The ablation isolates the contribution of optional reconstruction pretraining. Use consistent tuning budgets and preprocessing where applicable.\"\n  },\n  \"metrics\": {\n    \"recommendations\": [\n      \"AUROC and area under the precision-recall curve for binary classification\",\n      \"Macro-F1 and balanced accuracy for multiclass or imbalanced classification\",\n      \"Log loss for probabilistic prediction quality\",\n      \"Accuracy as a secondary, easily interpretable measure\",\n      \"Mean selected-feature count or mask sparsity, and selection stability across runs\"\n    ],\n    \"justification\": \"Threshold-independent ranking metrics and class-sensitive metrics reduce reliance on accuracy when classes are imbalanced. Log loss evaluates probability quality. Mask sparsity and stability characterize the model's instance-wise feature selections, but should be reported separately from predictive performance and not treated alone as proof of faithful explanations.\"\n  },\n  \"data_splitting\": {\n    \"recommendations\": [\n      \"Use a fixed, documented test set where the dataset size permits; otherwise use nested stratified cross-validation for model selection and evaluation.\",\n      \"Keep all rows from the same entity or group in one split when repeated entities exist; use chronological splits if deployment is intended to predict future outcomes.\",\n      \"Fit imputation, encoding, scaling, feature filtering, and any learned preprocessing using training data only within each split.\",\n      \"Use validation data or inner cross-validation for hyperparameter selection, early stopping, threshold selection, and any pretraining choices; evaluate the selected procedure once on held-out test data.\",\n      \"If masked-feature reconstruction pretraining uses unlabeled examples, restrict it to training-fold features and exclude validation and test examples.\"\n    ],\n    \"justification\": \"These procedures prevent target, preprocessing, entity, temporal, and pretraining leakage while preserving a fair assessment of generalization. Stratification is appropriate only when it does not conflict with group or temporal constraints.\"\n  },\n  \"statistical_methods\": {\n    \"recommendations\": [\n      \"Repeat training with multiple prespecified random seeds and report mean and standard deviation, alongside the number of runs.\",\n      \"Report confidence intervals for held-out metrics, using paired bootstrap resampling of test examples when appropriate.\",\n      \"Compare models on the same splits and report paired differences with uncertainty intervals.\",\n      \"For comparisons across multiple datasets, report per-dataset results and use a paired nonparametric test such as Wilcoxon signed-rank, with a stated correction for multiple comparisons.\",\n      \"Prespecify primary metrics and comparisons; treat additional analyses as exploratory.\"\n    ],\n    \"justification\": \"Repeated runs quantify sensitivity to initialization and stochastic training, while paired comparisons account for shared evaluation examples or splits. Statistical tests should complement effect sizes and uncertainty intervals, not replace them; assumptions and multiplicity handling should be stated.\"\n  },\n  \"reproducibility\": {\n    \"recommendations\": [\n      \"Record dataset sources, versions, licenses, label construction, exclusions, and exact split indices or split-generation seeds.\",\n      \"Publish preprocessing and training code, model configurations, hyperparameter search spaces, selection rules, and stopping criteria.\",\n      \"Report software and hardware versions, random seeds, parameter counts, training time, and inference cost.\",\n      \"Document mask construction, aggregation of decision representations, and the exact use or omission of reconstruction pretraining.\",\n      \"Release per-run predictions and selected-feature masks where dataset terms permit.\"\n    ],\n    \"justification\": \"These details make results auditable and allow others to reproduce both predictions and the instance-wise feature selections that are central to the method.\"\n  },\n  \"assumptions\": [\n    \"The task is supervised tabular classification, and public benchmark data may be used subject to their licenses.\",\n    \"The supplied context does not identify datasets, baselines, metrics, split protocols, or published results; all recommendations here are proposed experimental choices.\",\n    \"Feature-selection summaries are intended as interpretability diagnostics, not as established causal explanations.\"\n  ],\n  \"risks\": [\n    \"Benchmark datasets may contain duplicates, historical label artifacts, or distribution shifts that limit claims about real-world performance.\",\n    \"Categorical encoding and missing-value handling can materially affect comparisons and must be specified and fitted without leakage.\",\n    \"Instance-wise sparse masks may vary across seeds or correlated features; sparsity alone does not establish explanation quality.\",\n    \"Different model classes have different tuning needs, so unequal search budgets can bias comparisons.\",\n    \"Small test sets or few datasets can make significance tests and confidence intervals unstable.\",\n    \"Pretraining on data outside the training partition, even without labels, can leak information about the evaluation distribution.\"\n  ]\n}",
+  "parsed_response": {
+    "paper_id": "P02",
+    "datasets": {
+      "recommendations": [
+        "Adult/Census Income (UCI): a public binary classification dataset with mixed numerical and categorical features.",
+        "Bank Marketing (UCI): a public binary classification dataset with mixed feature types and potential class imbalance.",
+        "Dry Bean (UCI): a public multiclass classification dataset with numerical features.",
+        "Covertype (UCI): a larger multiclass dataset useful for assessing scalability."
+      ],
+      "justification": "Together these datasets provide variation in feature types, class balance, number of classes, and scale, allowing the method to be evaluated beyond a single setting. Verify dataset versions, licenses, label definitions, and any predefined splits before use; these are proposed choices, not reported choices from the supplied context."
+    },
+    "baselines": {
+      "recommendations": [
+        "Multinomial or binary logistic regression with regularization",
+        "Decision tree and random forest",
+        "Gradient-boosted trees, such as a documented implementation of XGBoost, LightGBM, or CatBoost",
+        "A multilayer perceptron with a parameter budget comparable to the proposed model",
+        "A feature-selection baseline, such as an L1-regularized linear model",
+        "An ablation of the proposed model without masked-feature reconstruction pretraining"
+      ],
+      "justification": "Linear and tree models provide interpretable and strong conventional references; boosted trees and an MLP test predictive performance against competitive nonlinear approaches. The feature-selection baseline helps contextualize sparse masks. The ablation isolates the contribution of optional reconstruction pretraining. Use consistent tuning budgets and preprocessing where applicable."
+    },
+    "metrics": {
+      "recommendations": [
+        "AUROC and area under the precision-recall curve for binary classification",
+        "Macro-F1 and balanced accuracy for multiclass or imbalanced classification",
+        "Log loss for probabilistic prediction quality",
+        "Accuracy as a secondary, easily interpretable measure",
+        "Mean selected-feature count or mask sparsity, and selection stability across runs"
+      ],
+      "justification": "Threshold-independent ranking metrics and class-sensitive metrics reduce reliance on accuracy when classes are imbalanced. Log loss evaluates probability quality. Mask sparsity and stability characterize the model's instance-wise feature selections, but should be reported separately from predictive performance and not treated alone as proof of faithful explanations."
+    },
+    "data_splitting": {
+      "recommendations": [
+        "Use a fixed, documented test set where the dataset size permits; otherwise use nested stratified cross-validation for model selection and evaluation.",
+        "Keep all rows from the same entity or group in one split when repeated entities exist; use chronological splits if deployment is intended to predict future outcomes.",
+        "Fit imputation, encoding, scaling, feature filtering, and any learned preprocessing using training data only within each split.",
+        "Use validation data or inner cross-validation for hyperparameter selection, early stopping, threshold selection, and any pretraining choices; evaluate the selected procedure once on held-out test data.",
+        "If masked-feature reconstruction pretraining uses unlabeled examples, restrict it to training-fold features and exclude validation and test examples."
+      ],
+      "justification": "These procedures prevent target, preprocessing, entity, temporal, and pretraining leakage while preserving a fair assessment of generalization. Stratification is appropriate only when it does not conflict with group or temporal constraints."
+    },
+    "statistical_methods": {
+      "recommendations": [
+        "Repeat training with multiple prespecified random seeds and report mean and standard deviation, alongside the number of runs.",
+        "Report confidence intervals for held-out metrics, using paired bootstrap resampling of test examples when appropriate.",
+        "Compare models on the same splits and report paired differences with uncertainty intervals.",
+        "For comparisons across multiple datasets, report per-dataset results and use a paired nonparametric test such as Wilcoxon signed-rank, with a stated correction for multiple comparisons.",
+        "Prespecify primary metrics and comparisons; treat additional analyses as exploratory."
+      ],
+      "justification": "Repeated runs quantify sensitivity to initialization and stochastic training, while paired comparisons account for shared evaluation examples or splits. Statistical tests should complement effect sizes and uncertainty intervals, not replace them; assumptions and multiplicity handling should be stated."
+    },
+    "reproducibility": {
+      "recommendations": [
+        "Record dataset sources, versions, licenses, label construction, exclusions, and exact split indices or split-generation seeds.",
+        "Publish preprocessing and training code, model configurations, hyperparameter search spaces, selection rules, and stopping criteria.",
+        "Report software and hardware versions, random seeds, parameter counts, training time, and inference cost.",
+        "Document mask construction, aggregation of decision representations, and the exact use or omission of reconstruction pretraining.",
+        "Release per-run predictions and selected-feature masks where dataset terms permit."
+      ],
+      "justification": "These details make results auditable and allow others to reproduce both predictions and the instance-wise feature selections that are central to the method."
+    },
+    "assumptions": [
+      "The task is supervised tabular classification, and public benchmark data may be used subject to their licenses.",
+      "The supplied context does not identify datasets, baselines, metrics, split protocols, or published results; all recommendations here are proposed experimental choices.",
+      "Feature-selection summaries are intended as interpretability diagnostics, not as established causal explanations."
+    ],
+    "risks": [
+      "Benchmark datasets may contain duplicates, historical label artifacts, or distribution shifts that limit claims about real-world performance.",
+      "Categorical encoding and missing-value handling can materially affect comparisons and must be specified and fitted without leakage.",
+      "Instance-wise sparse masks may vary across seeds or correlated features; sparsity alone does not establish explanation quality.",
+      "Different model classes have different tuning needs, so unequal search budgets can bias comparisons.",
+      "Small test sets or few datasets can make significance tests and confidence intervals unstable.",
+      "Pretraining on data outside the training partition, even without labels, can leak information about the evaluation distribution."
+    ]
+  },
+  "raw_provider_response": {
+    "access_programs": null,
+    "background": false,
+    "billing": {
+      "payer": "developer"
+    },
+    "completed_at": 1796077014,
+    "created_at": 1796077002,
+    "error": null,
+    "frequency_penalty": 0.0,
+    "id": "resp_04507df69b4d5d8e016b0df5ca5ff087d286a4e860d214805b",
+    "image": {
+      "context_compression": "disabled"
+    },
+    "incomplete_details": null,
+    "input_transformations": [],
+    "instructions": null,
+    "max_output_tokens": 1800,
+    "max_tool_calls": null,
+    "model": "gpt-6-luna",
+    "moderation": null,
+    "object": "response",
+    "output": [
+      {
+        "content": [],
+        "encrypted_content": "gAAAAABrDfXMr1ZTHrQfLIw3qEZ-cxdRpSJMkDNWxSkcIkEJ8OKA4Z2yrH5CFMmkfaynOWQxurQeDScKvjr7dgl4IJLjX8fVsNMdy0yCrMeLhe_8jQlA3WGmfBHrouEJ7GClAlN8Z5OKKzZDIiR394v1lqcHOvUL1B9c9YENLlNcVteO1Zc4WuGfBPgS80J0hX5yg4QDVnWDB1rd26cJ-Fjxrj9S3kkBZ9tpNb4vLlerxO8rkNgd41_-Ysw42pFM69rlJQXapyy_20SjFhs7M32I_PqswAmel3FcBpPm6AtCwWb4-7zifmZU4c3512HPn4LvQ5DA39JhQFreg4pNRokFBhH-3Bva3-lhPFPVcGnT--rgUQY7KRjeJgJTVo6NrgleKs5SAt3MNjWGFoypBptXB46m6ph_v30SGJV2eFyCh8COq5qAkvHkQml2BG3Zi5WDJbaiTttEs0F1EbJ3hngBj8XIsz7DpD89o0AWfBO-MVafNPjd7kDZfEawEYmhfIZOkkXpFIjiCe9Nozd48Lml9IquMvL4KqWq-V8rGCq1RXqzAfLeT06bBMY0pZ3vv_Z4WsKEAdqDXX3nwrD4NzuEZMOcmamDDh5VLosxhjRoBllgyEScsV98tHqISHxEYGG12IzFQqg3gh3w47332YXubSbLWe0VQ06KNBedAHgbopKNLtRbIZlTn1MM9GW7s4r9Vd14uF6g3YK4k3ar9d_DLBoal7b3DI3-eG5XHk-SJdXDBdeHiC_k6HCLDrd6rUDiXab1HZqjOL5IcCVA06TsO9ZQHdNRBzrj0nxKl-z9oqCGLJRjJYsPlfUCPAA1PcAy-sPRGsZ4U68TQOrw8KX0TQg3ZdF50_hcO0KbakmBLRxElAn4cK7_gS_MC2Dm1zoZiKSO6DecPvtB4FZ6PowbtzwCNLPOArA-91n7ypA1vFNhrrZ9Xva0jgp7JoJJw-XxJm0QE4DOxwDklM4PAlYc5dmFcsFe--WpHptTrrUxoVkDAY-oZxgWDg-szPWFdh-niwF-kQT4X7vlZfuajNzVtDoVRLehqTq1EeJbUCz6NJQVkyCh8JEyIdm3m7qUVuaX1XzDrFYiZTERIOvWjs9dMYYqUpLuMOby-T1k5vm-wfwK2R-JImhcu814BDWSsm-6H6zqx2TZRhYliD2irJ1WDf8JsJ1RSC97Q3OqdohZjo9YCiIXSM3C92NitLG4AELUSZEPUoWl52JJ0kBz5q2eslm74JvKZc085nK7hHTTFW7o_1BPm0FUxlYtvC6A4bUDtAMEG-J0X33ILGWoF5Ql_csoNXPMPzvkd3oJU3gQUQMyOtMwiRHkmvEmSMGmM8UbGYf2QakaVN1dsjWbIRuivxJSGowXMFSgocC0CeeQKqx0J23BhdG9YJ6ssFNc5ykuKUDOxnElTjAGVFgOtnI66RZzMjpoxsWibifEvYd-HLF3t4EuGR0cmfgkM1SOw5NOTdWYbRHV8NVh5uwszQAghWXdr_ueS1-_DDhJqM7VSsdrcDAPtyZlczyhrZL9xbdja2bvqDLqloMKlTFlfKeuBtJqeKvmkH1TONbFfvkXkztC7x_cMYT7NetOfiqrxJDR3dFA_j4ImQXALsbpQejJrvL3jI_fKHpNLZsMCo86pxPbJ6ITOBtwSzaOQmiEqN_rojjCk2xg2ssx0yWwbkYkXs22PTQA3EfyQsQ1_ztoT7ApyCMAGzwWlRwZWCbvNXOIboU8Vi3vHnYnB-OmvzhQHKixw3rm14LlsIbgAkezBPIu0DAqbq0uu5fB8h-Z1BqBW6SrMvTt9HYK-4Ff124wl4B6Sq75iCGigB3yfFy6FoZTsK6IctPUmBImG0rVH1k1j5AqodZ9WlXVhwQBiSmbyt8I9eyGHcCxbU0EuUkKW1hbNwuT1KrN3r3y3ss8R9ynwVx8OFnH45otsTyujT1hS9mkbu8bsxv0r4k4-8H52fgNhh5JzI242Msxj3p1T5EbjrDkgnX_cZUs7OUmy8YPzB3tMMd57vA7LEYHJjyX116buGA9dWYpLlu8tGOsiWWWoXMSBzP2zQgLXXFvgZCKuf2LZspL1rfdNH7T8hzPRxWc5_xHR1--TsLYBIayfxO89bvQza__R263kXQCML3Gy4WKmG5EFAuG3XmJuTpgCue_18SI9MIho8yz8fcJYi9ld-u7S3PO5iPZl-Cmou_VFmwnkLiM0zFcyrmpeXqtDZshkJqgFNT5iKJk6q6nbUdF1sb64ozgh_DHSP4mIVTb5uS1SnPDqLpJA7zNb60D9tViH1P7iKvab74nSK7l_FTrHmFe_9dLjShUbWY2Lk4fBESCddaDBNz7TVkiP8R-ALPJ0xnLVkaqOOMoqV3RDWXy9DB4eMug8xTIl2L94nEE_57pNmxy1XTLb0OKSiYifczXkJekoQQFcnoxt7N4apctGl7oV2bOccYDyAQwciaZ116FeOiEbaUJ5Rq4lqKWJOaJUxXvxQIXOnK_e2facfJAvS_dpejnaDgL8ojBrhhZSCgX1LzT05MoHB7arNxUXxcGwCVpFlL1eVFtJWGqT1vT2SFs6ZNz4dC5jrV-JqjU1op9mzMnZjrBzvGPGBegSm3o95aKywxZeIe1oLps8vaSlVBYohrfM6vVblNn28dGVCa30-TlB0dZYJmcKfBOJlEPEelRW9_l6YeyzfOMYeRemSv6SWEzuMAeiGsIQcQs4cby8uJr8uvC8LcXgI1UxQVvkMlntISR6AQq6ScjhEniytol0Z40DXNRzn5jlr-u04YNThzyfzK-CO6XkgSL7UTFCBp19D7favEP5YU2RC4bENl130u5aUe4SmMXJidorf1s7L5skJVDTWrw4KwAY6_TNQ0Z9puC_od7lBBYg2uoid42ynwJLXoa4EHSzdFcpSmzC_WU_LMNKRZt28meyfOGsgGYLvbAhEk86JHtPXySS12bd3Ha5QW1ZjkyB6mZXwystOfR4DuAADsaW8tXlOL6vVg7OU9MuP17ALYWn_Ca5lMxHJn0sxAMuPGEkDOmZB0pLepeP30xx-ViJZJhUxl2ht18A4GMGAyoOJx2m5UObtl1qD7EwCtZpr7_3hEOTGfKHf6Atg9_mApPBpVxZWkoMPrDGv76436Dr7IlT-GPhBe2udbR7855ViRMzkunjCMmt_EpdB9fT_HgVkFraYmyn2ku0sfaEu7JxwWsPjclUSKvfb9SCP_UTDg326qKjgiDA9MmuOYxPFu9Z84kXl_o3DK3iPkENC9NorO66-LLDQTLvxPbuJIWmkmCyBHgkWmMz58wLh2a299L_0dZPTA0Y7Z26NwULPT7CBN4pCnoR17tTWKiUU7vEbhzB5sw5JdYgLj7Ikq7JnNMk8aVrPWZ2ZCBRwrp4vKRSYhI-gBVFaIWhwDdo_IhG0CT9UbRCShZNMniRZR5b_9XJb_eDUNN9_ZZZLFI93Idic-pjsPpwFn1W1fY1CLRiphRicFeLWpKZVZFP44UhTCUj4K8p604MKsPm_BgCXGbSAefrOi6XtgP4Xv0jKncqgOlJM7pytubhe_msh8CwbcjbSQz3lTE4iNwP06FTZa1VKSox975s9Ew-Xqcss3HCbr0qOzAkjaPEXinPH6SUParg5hPqnZUnUY7YurjqxzfW7QlGvU9XfxkEDYqoWGzfu2MpiojXmZ2g6ljC6rkKZVAPhnRqTomSTaJzOGthweh8uuT0gzRWldgOdLejBdm2AN1J2KQz1ixwc1R0Jsh1UIHQWtqTjdJC8PesIFrRDQUg5WYxFxwcAtTYnwHOcLFfV9KMUSq32XXZEj0koPvCQPFRhjke1t2MfIuogtcQyR3mzOhPB_fR9nSmcgYmhrzCSnjVd1C398qwkWRgjY6zC14qHinqj7RZUQE9M0NhlkDo1MZh5QrHiRXRwfl2WJgdMunMptJcG0fABAGiSinjG6_AcbN_aag9I_kVEGn0RdKtQZe4mMECYXy86Fna6PzOBxcl4NMC-YS-qkJMOGn4haect0g6S1-VGKY6fBrl1tPeKSB7YKto0j0OhxkYwq7m8j-Uxx3ciOM52Fd8qzenWngW4H_NNz-Hhm0l_W54mz9z02_ffIZsfu5xWH5Hp3QGSR5iIAT9D4fuNlG7dhuuRAjx_BWfaw5o-4GcilekynOPTacwSLkccb1EfxIDHNxYIx3zO1ZK49AdukSWTAPyGadn5gw4wAzvsG6IoqZOde572Vq4jHD7cgWgz9m1_FeEJOuwvKeoUFMct-J0DotU4c0NzEd2fmgcXfp02pLWoT9r5m54Mhz9Xv0se0rOOhDnOsRFZKjMF_xgzzLyKmiGfah_Ik38ywzdIngZIbHwk-foldqiSdX5_0IgmZ22VNQQ-3fmDmWU1wr8hAOJ5xNAdLGwyXlUBQ5VvGSBdoBSY6ZPQU88fJhAeaB-5TYSq0I3m8o4ltJ3mG932eFpXqFrI1yRpMWt-eb0rpyIgtFT9ER0tipaVyN4ldpqEIwVhTW2YkW8cjIquWCtIQP3mbMkrOCWFHJhleXq18LhYJO5Vjk87Lsj0WU2WSBMbZf1sdCBmBSd03-wuF9VaUYLoL_zp527_HqyCmaTaKAGB7FRJC9ZrFNFjwQ4rAgPWfyFhKvoKjWtutHEJIy-D-i5NVNRqemP4d_cxB5rHevXpgMEF8xU7zOwhJIcMfTKi0S897dnlZgpW4NJQV20742ZIIi2__LLMJ9iwPNGXBdJSpL1tWrivXsCn96OqAfrmutt9nMscFK0-3wSW8aEdjBbxCZQZfZzcwMpFjXECO39klDpPN1Wme2wj38B8gNxwIRK7RdrRCZfEDW-LUw_GW6RFS6KBltsX1MZsNsZvmA0cC14OE27Q3joC-4UDtkVpFxLBwKthpE5VudkDmfH7fYRlFywgUoZWGMyu5DTwipKhjDJGCpAbAKIrqxOeWTm5NSptYtjEIVJITHNQ-Axn-0B6mFTI638ofWNgEVHCKfuXpGUTfhvRRnwFLMR5GAdxLyja6z-RQNm10eEqR87RbZS9p5gwWC8LMBns7YC1uVu9Ghny_CQ-u-Kn9C6H2KpJYe3Dd4yYtxNxWz2oWjkPwegKN4i4CrK9oov1d5nQStrZxgaWmYvFkE30OUI9aWVw0eHcHFeLWtFx9uv8EYavQwW_y960aQczVnhRujo1KbqSQSja1Yo1BwkvrD9uYNBo12DWaHFBuK8G9uKbrwYi4Q77Ej9MUGs3vc3ognMVyCckjYp-Eton1N-dKCMbmGzH8a833vQFtBBnXs4851au669XJ_lWYd-1BgnUE9-UHYshI=",
+        "id": "rs_04507df69b4d5d8e016b0df5ccb4f487d2b0cf38f4bd1aab7e",
+        "summary": [],
+        "type": "reasoning"
+      },
+      {
+        "content": [
+          {
+            "annotations": [],
+            "logprobs": [],
+            "text": "{\n  \"paper_id\": \"P02\",\n  \"datasets\": {\n    \"recommendations\": [\n      \"Adult/Census Income (UCI): a public binary classification dataset with mixed numerical and categorical features.\",\n      \"Bank Marketing (UCI): a public binary classification dataset with mixed feature types and potential class imbalance.\",\n      \"Dry Bean (UCI): a public multiclass classification dataset with numerical features.\",\n      \"Covertype (UCI): a larger multiclass dataset useful for assessing scalability.\"\n    ],\n    \"justification\": \"Together these datasets provide variation in feature types, class balance, number of classes, and scale, allowing the method to be evaluated beyond a single setting. Verify dataset versions, licenses, label definitions, and any predefined splits before use; these are proposed choices, not reported choices from the supplied context.\"\n  },\n  \"baselines\": {\n    \"recommendations\": [\n      \"Multinomial or binary logistic regression with regularization\",\n      \"Decision tree and random forest\",\n      \"Gradient-boosted trees, such as a documented implementation of XGBoost, LightGBM, or CatBoost\",\n      \"A multilayer perceptron with a parameter budget comparable to the proposed model\",\n      \"A feature-selection baseline, such as an L1-regularized linear model\",\n      \"An ablation of the proposed model without masked-feature reconstruction pretraining\"\n    ],\n    \"justification\": \"Linear and tree models provide interpretable and strong conventional references; boosted trees and an MLP test predictive performance against competitive nonlinear approaches. The feature-selection baseline helps contextualize sparse masks. The ablation isolates the contribution of optional reconstruction pretraining. Use consistent tuning budgets and preprocessing where applicable.\"\n  },\n  \"metrics\": {\n    \"recommendations\": [\n      \"AUROC and area under the precision-recall curve for binary classification\",\n      \"Macro-F1 and balanced accuracy for multiclass or imbalanced classification\",\n      \"Log loss for probabilistic prediction quality\",\n      \"Accuracy as a secondary, easily interpretable measure\",\n      \"Mean selected-feature count or mask sparsity, and selection stability across runs\"\n    ],\n    \"justification\": \"Threshold-independent ranking metrics and class-sensitive metrics reduce reliance on accuracy when classes are imbalanced. Log loss evaluates probability quality. Mask sparsity and stability characterize the model's instance-wise feature selections, but should be reported separately from predictive performance and not treated alone as proof of faithful explanations.\"\n  },\n  \"data_splitting\": {\n    \"recommendations\": [\n      \"Use a fixed, documented test set where the dataset size permits; otherwise use nested stratified cross-validation for model selection and evaluation.\",\n      \"Keep all rows from the same entity or group in one split when repeated entities exist; use chronological splits if deployment is intended to predict future outcomes.\",\n      \"Fit imputation, encoding, scaling, feature filtering, and any learned preprocessing using training data only within each split.\",\n      \"Use validation data or inner cross-validation for hyperparameter selection, early stopping, threshold selection, and any pretraining choices; evaluate the selected procedure once on held-out test data.\",\n      \"If masked-feature reconstruction pretraining uses unlabeled examples, restrict it to training-fold features and exclude validation and test examples.\"\n    ],\n    \"justification\": \"These procedures prevent target, preprocessing, entity, temporal, and pretraining leakage while preserving a fair assessment of generalization. Stratification is appropriate only when it does not conflict with group or temporal constraints.\"\n  },\n  \"statistical_methods\": {\n    \"recommendations\": [\n      \"Repeat training with multiple prespecified random seeds and report mean and standard deviation, alongside the number of runs.\",\n      \"Report confidence intervals for held-out metrics, using paired bootstrap resampling of test examples when appropriate.\",\n      \"Compare models on the same splits and report paired differences with uncertainty intervals.\",\n      \"For comparisons across multiple datasets, report per-dataset results and use a paired nonparametric test such as Wilcoxon signed-rank, with a stated correction for multiple comparisons.\",\n      \"Prespecify primary metrics and comparisons; treat additional analyses as exploratory.\"\n    ],\n    \"justification\": \"Repeated runs quantify sensitivity to initialization and stochastic training, while paired comparisons account for shared evaluation examples or splits. Statistical tests should complement effect sizes and uncertainty intervals, not replace them; assumptions and multiplicity handling should be stated.\"\n  },\n  \"reproducibility\": {\n    \"recommendations\": [\n      \"Record dataset sources, versions, licenses, label construction, exclusions, and exact split indices or split-generation seeds.\",\n      \"Publish preprocessing and training code, model configurations, hyperparameter search spaces, selection rules, and stopping criteria.\",\n      \"Report software and hardware versions, random seeds, parameter counts, training time, and inference cost.\",\n      \"Document mask construction, aggregation of decision representations, and the exact use or omission of reconstruction pretraining.\",\n      \"Release per-run predictions and selected-feature masks where dataset terms permit.\"\n    ],\n    \"justification\": \"These details make results auditable and allow others to reproduce both predictions and the instance-wise feature selections that are central to the method.\"\n  },\n  \"assumptions\": [\n    \"The task is supervised tabular classification, and public benchmark data may be used subject to their licenses.\",\n    \"The supplied context does not identify datasets, baselines, metrics, split protocols, or published results; all recommendations here are proposed experimental choices.\",\n    \"Feature-selection summaries are intended as interpretability diagnostics, not as established causal explanations.\"\n  ],\n  \"risks\": [\n    \"Benchmark datasets may contain duplicates, historical label artifacts, or distribution shifts that limit claims about real-world performance.\",\n    \"Categorical encoding and missing-value handling can materially affect comparisons and must be specified and fitted without leakage.\",\n    \"Instance-wise sparse masks may vary across seeds or correlated features; sparsity alone does not establish explanation quality.\",\n    \"Different model classes have different tuning needs, so unequal search budgets can bias comparisons.\",\n    \"Small test sets or few datasets can make significance tests and confidence intervals unstable.\",\n    \"Pretraining on data outside the training partition, even without labels, can leak information about the evaluation distribution.\"\n  ]\n}",
+            "type": "output_text"
+          }
+        ],
+        "id": "msg_04507df69b4d5d8e016b0df5ccc8e487d2b3fdaaa27a9945fe",
+        "phase": "final_answer",
+        "role": "assistant",
+        "status": "completed",
+        "type": "message"
+      }
+    ],
+    "parallel_tool_calls": true,
+    "presence_penalty": 0.0,
+    "previous_response_id": null,
+    "prompt_cache_key": null,
+    "prompt_cache_retention": "24h",
+    "reasoning": {
+      "context": "all_turns",
+      "effort": "low",
+      "mode": "standard",
+      "summary": null
+    },
+    "safety_identifier": null,
+    "service_tier": "default",
+    "status": "completed",
+    "store": false,
+    "temperature": 1.0,
+    "text": {
+      "format": {
+        "type": "json_object"
+      },
+      "verbosity": "medium"
+    },
+    "tool_choice": "auto",
+    "tool_usage": {
+      "image_gen": {
+        "input_tokens": 0,
+        "input_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 0
+        },
+        "output_tokens": 0,
+        "output_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 0
+        },
+        "total_tokens": 0
+      },
+      "web_search": {
+        "num_requests": 0
+      }
+    },
+    "tools": [],
+    "top_logprobs": 0,
+    "top_p": 0.98,
+    "truncation": "disabled",
+    "usage": {
+      "input_tokens": 562,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 1470,
+      "output_tokens_details": {
+        "reasoning_tokens": 203
+      },
+      "total_tokens": 2032
+    },
+    "user": null,
+    "metadata": {}
+  }
+}

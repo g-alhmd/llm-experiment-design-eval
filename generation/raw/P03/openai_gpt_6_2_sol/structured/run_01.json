@@ -1,0 +1,212 @@
+{
+  "schema_version": "1.0",
+  "study_id": "cs5063_llm_experimental_design_v2",
+  "experiment_id": "P03__openai_gpt_6_2_sol__structured__r01",
+  "paper_id": "P03",
+  "input_status": "approved_for_generation",
+  "model_name": "openai_gpt_6_2_sol",
+  "provider": "openai",
+  "model_id_requested": "gpt-6.2-sol",
+  "prompt_condition": "structured",
+  "run_number": 1,
+  "generation_parameters": {
+    "temperature": null,
+    "response_format": "json_object",
+    "max_output_tokens": 1800,
+    "timeout_seconds": 120,
+    "max_retries": 2
+  },
+  "config_sha256": "16703829d70d36f2161e7e183fceb2311ac48d760837e53a0d78bfd3f6b15823",
+  "input_sha256": "cfe0c48902317c9e58b2b22b19466adffcd0b007d1c9dc7a8b357d415a76fa0a",
+  "prompt_sha256": "b7c83092dda40668a08df15183a143e38dd7b82e89c413fb3e1d3eb3686890ce",
+  "system_prompt": "You are a senior machine-learning researcher. Propose a scientifically defensible experimental design using only the supplied research context. Do not claim that an unstated published choice is known. State assumptions and avoid inventing evidence. Return only valid JSON matching the supplied schema.",
+  "user_prompt": "RESEARCH CONTEXT\npaper_id: P03\nresearch_problem: Investigate why tree-based learners and neural networks differ in tabular classification.\nmethod_context: Investigate sensitivity to target-function irregularity, irrelevant features and feature orientation through controlled transformations of tabular data.\n\nINSTRUCTIONS\nPropose an experimental setup by completing this ordered checklist:\n1. Recommend suitable datasets and justify suitability.\n2. Recommend baseline models and justify the comparison.\n3. Choose evaluation metrics and justify their fit to the task.\n4. Specify data splitting and validation while preventing leakage.\n5. Specify statistical methods, uncertainty, and repeated runs.\n6. Specify reproducibility requirements.\n7. List assumptions and risks.\n\nOUTPUT JSON SCHEMA\n{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"paper_id\":{\"type\":\"string\"},\"datasets\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"recommendations\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"justification\":{\"type\":\"string\"}},\"required\":[\"recommendations\",\"justification\"]},\"baselines\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"recommendations\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"justification\":{\"type\":\"string\"}},\"required\":[\"recommendations\",\"justification\"]},\"metrics\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"recommendations\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"justification\":{\"type\":\"string\"}},\"required\":[\"recommendations\",\"justification\"]},\"data_splitting\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"recommendations\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"justification\":{\"type\":\"string\"}},\"required\":[\"recommendations\",\"justification\"]},\"statistical_methods\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"recommendations\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"justification\":{\"type\":\"string\"}},\"required\":[\"recommendations\",\"justification\"]},\"reproducibility\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"recommendations\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"justification\":{\"type\":\"string\"}},\"required\":[\"recommendations\",\"justification\"]},\"assumptions\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"risks\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}}},\"required\":[\"paper_id\",\"datasets\",\"baselines\",\"metrics\",\"data_splitting\",\"statistical_methods\",\"reproducibility\",\"assumptions\",\"risks\"]}",
+  "started_at_utc": "2026-11-30T22:18:27.047111Z",
+  "attempts": [
+    {
+      "attempt": 1,
+      "started_at_utc": "2026-11-30T22:18:27.047130Z",
+      "status": "success"
+    }
+  ],
+  "status": "success",
+  "completed_at_utc": "2026-11-30T22:18:54.117460Z",
+  "provider_request_id": "resp_012b6b91fe5e26f7016b0df633661887d28d38b1c2978cf514",
+  "model_id_returned": "gpt-6.2-sol",
+  "latency_seconds": 27.0683,
+  "input_tokens": 560,
+  "output_tokens": 1416,
+  "estimated_cost_usd": 0.01528,
+  "raw_text": "{\n  \"paper_id\": \"P03\",\n  \"datasets\": {\n    \"recommendations\": [\n      \"Use synthetic binary classification datasets as the primary experiment. Draw continuous features from an isotropic distribution and generate labels from a known probability function. Vary the frequency of a signal component to control target irregularity, and match class prevalence and Bayes error across levels as closely as possible.\",\n      \"Append independent, identically distributed nuisance columns at several predeclared counts while holding signal dimension, rows, and labels fixed. For the primary orientation comparison, apply a shared orthogonal rotation within the signal subspace, preserving labels, pairwise distances, and the number of nuisance columns. Include an identity transformation as a control.\",\n      \"Cross irregularity, nuisance count, and orientation at a common sample size. Use real tabular classification benchmarks with predominantly continuous predictors and a range of sample sizes and feature counts as a secondary check. On real data, test nuisance injection and rotations of continuous predictors without treating the unknown target irregularity as controlled.\"\n    ],\n    \"justification\": \"Synthetic data make it possible to change one property while holding others fixed and to test interactions. Real benchmarks assess whether patterns persist beyond the chosen generators, but their transformations are less clean causal tests.\"\n  },\n  \"baselines\": {\n    \"recommendations\": [\n      \"Compare an axis-aligned random forest and gradient-boosted decision trees with a standard multilayer perceptron trained on the same inputs.\",\n      \"Include regularized logistic regression as a simple reference and, on synthetic data, report the Bayes classifier's expected performance as a difficulty reference.\",\n      \"Use predeclared, model-appropriate search spaces and comparable hyperparameter trial budgets. Retune each model within each condition using only inner validation data, and report tuning compute separately.\"\n    ],\n    \"justification\": \"Two tree ensembles reduce dependence on one implementation, while the multilayer perceptron provides a direct neural comparison. The simpler reference helps show whether added capacity is useful, and the synthetic Bayes reference checks whether the conditions differ in irreducible difficulty.\"\n  },\n  \"metrics\": {\n    \"recommendations\": [\n      \"Use balanced accuracy as the primary metric, with a fixed decision rule or a threshold selected exclusively in inner validation.\",\n      \"Report log loss as a secondary probability-quality metric and, for synthetic data, report excess balanced error relative to the Bayes rule for balanced accuracy.\",\n      \"Report each model's change from the matched control and the resulting change in the treeâ€“neural performance gap.\"\n    ],\n    \"justification\": \"Balanced accuracy weights classes equally despite prevalence differences. Log loss reveals probability errors that hard classifications miss. Paired changes directly measure comparative sensitivity rather than conflating it with baseline performance.\"\n  },\n  \"data_splitting\": {\n    \"recommendations\": [\n      \"Use repeated stratified outer splits with inner cross-validation for tuning. If observations share a source or are temporally ordered, use group-disjoint or chronological splits at both levels instead.\",\n      \"Assign original row identities to folds before creating transformed views. Reuse those assignments across all models and conditions so that no view of a held-out row enters training.\",\n      \"Generate synthetic labels before label-preserving nuisance injection and rotation. Sample data-independent rotations and nuisance values with recorded seeds. Fit imputation, scaling, encoding, and any data-dependent transformation only on the pertinent training fold, then apply the fitted pipeline to validation or test data.\",\n      \"Use inner validation for early stopping and threshold selection. Score outer test data only after model and analysis choices are locked.\"\n    ],\n    \"justification\": \"Nested evaluation separates model selection from performance estimation. Split alignment makes contrasts paired, and fold-local fitting prevents the model pipeline from learning from held-out rows.\"\n  },\n  \"statistical_methods\": {\n    \"recommendations\": [\n      \"Predefine model-by-transformation interaction contrasts: compare each tree ensemble's change from control with the multilayer perceptron's change on the same evaluation rows. Report effect sizes in percentage points.\",\n      \"As a starting design, use at least 20 independent synthetic draws per generator configuration, five repeated outer partitions per real dataset when feasible, and three training seeds per stochastic learner and condition. Check the adequacy of replication with a prespecified precision target using separate pilot data.\",\n      \"Average seed and split results within each independent unit before inference. Estimate 95% confidence intervals for paired contrasts by resampling independent synthetic draws or, for cross-dataset summaries, datasets. Report per-dataset results and avoid population-level claims if the suite is too small for stable intervals.\",\n      \"Use Holm adjustment if testing multiple prespecified primary contrasts, and label other comparisons exploratory.\"\n    ],\n    \"justification\": \"Independent draws or datasets, not individual seeds or overlapping folds, are the relevant replication units. Paired contrasts remove shared variation and target the question of differential sensitivity.\"\n  },\n  \"reproducibility\": {\n    \"recommendations\": [\n      \"Release benchmark identifiers and versions, inclusion criteria, synthetic generator equations and parameter grids, and exact transformation order and definitions.\",\n      \"Publish split indices or deterministic split scripts, seed schedules, preprocessing pipelines, model configurations and search spaces, tuning budgets, and evaluation code.\",\n      \"Record software versions, hardware, runtime, failed runs, and deviations from the plan. Release per-split scores and predictions where licensing and privacy permit.\"\n    ],\n    \"justification\": \"These artifacts allow others to reconstruct the paired comparisons and audit whether results depend on transformation choices, implementation details, or tuning effort.\"\n  },\n  \"assumptions\": [\n    \"The synthetic irregularity parameter changes the frequency of decision-boundary variation over regions with positive input density; it is not assumed to measure irregularity on real datasets.\",\n    \"Independent nuisance columns have no population-level predictive information, although finite samples can contain chance associations.\",\n    \"Rotating an isotropic synthetic signal block preserves its input distribution and Bayes difficulty while changing its relationship to coordinate axes.\",\n    \"The experiment estimates sensitivity for the selected learner implementations and tuning protocol, not for all trees and neural networks.\"\n  ],\n  \"risks\": [\n    \"An irregularity sweep may inadvertently change prevalence, Bayes error, or the distribution of classification margins. Audit those quantities and disclose residual differences.\",\n    \"Rotating real predictors can change marginal distributions and destroy sparsity or feature semantics; analyze these results separately from the clean synthetic orientation comparison.\",\n    \"Nuisance injection changes input dimensionality and may change neural parameter counts as well as the search burden for trees. Report parameter counts and compute, and check whether conclusions persist under a parameter-matched neural sensitivity analysis.\",\n    \"Similar tuning trial counts do not guarantee equally effective search; check whether the main contrasts persist under a larger budget.\",\n    \"A narrow set of synthetic generators or correlated real benchmarks can overstate generality. Report generator- and dataset-level heterogeneity.\"\n  ]\n}",
+  "parsed_response": {
+    "paper_id": "P03",
+    "datasets": {
+      "recommendations": [
+        "Use synthetic binary classification datasets as the primary experiment. Draw continuous features from an isotropic distribution and generate labels from a known probability function. Vary the frequency of a signal component to control target irregularity, and match class prevalence and Bayes error across levels as closely as possible.",
+        "Append independent, identically distributed nuisance columns at several predeclared counts while holding signal dimension, rows, and labels fixed. For the primary orientation comparison, apply a shared orthogonal rotation within the signal subspace, preserving labels, pairwise distances, and the number of nuisance columns. Include an identity transformation as a control.",
+        "Cross irregularity, nuisance count, and orientation at a common sample size. Use real tabular classification benchmarks with predominantly continuous predictors and a range of sample sizes and feature counts as a secondary check. On real data, test nuisance injection and rotations of continuous predictors without treating the unknown target irregularity as controlled."
+      ],
+      "justification": "Synthetic data make it possible to change one property while holding others fixed and to test interactions. Real benchmarks assess whether patterns persist beyond the chosen generators, but their transformations are less clean causal tests."
+    },
+    "baselines": {
+      "recommendations": [
+        "Compare an axis-aligned random forest and gradient-boosted decision trees with a standard multilayer perceptron trained on the same inputs.",
+        "Include regularized logistic regression as a simple reference and, on synthetic data, report the Bayes classifier's expected performance as a difficulty reference.",
+        "Use predeclared, model-appropriate search spaces and comparable hyperparameter trial budgets. Retune each model within each condition using only inner validation data, and report tuning compute separately."
+      ],
+      "justification": "Two tree ensembles reduce dependence on one implementation, while the multilayer perceptron provides a direct neural comparison. The simpler reference helps show whether added capacity is useful, and the synthetic Bayes reference checks whether the conditions differ in irreducible difficulty."
+    },
+    "metrics": {
+      "recommendations": [
+        "Use balanced accuracy as the primary metric, with a fixed decision rule or a threshold selected exclusively in inner validation.",
+        "Report log loss as a secondary probability-quality metric and, for synthetic data, report excess balanced error relative to the Bayes rule for balanced accuracy.",
+        "Report each model's change from the matched control and the resulting change in the treeâ€“neural performance gap."
+      ],
+      "justification": "Balanced accuracy weights classes equally despite prevalence differences. Log loss reveals probability errors that hard classifications miss. Paired changes directly measure comparative sensitivity rather than conflating it with baseline performance."
+    },
+    "data_splitting": {
+      "recommendations": [
+        "Use repeated stratified outer splits with inner cross-validation for tuning. If observations share a source or are temporally ordered, use group-disjoint or chronological splits at both levels instead.",
+        "Assign original row identities to folds before creating transformed views. Reuse those assignments across all models and conditions so that no view of a held-out row enters training.",
+        "Generate synthetic labels before label-preserving nuisance injection and rotation. Sample data-independent rotations and nuisance values with recorded seeds. Fit imputation, scaling, encoding, and any data-dependent transformation only on the pertinent training fold, then apply the fitted pipeline to validation or test data.",
+        "Use inner validation for early stopping and threshold selection. Score outer test data only after model and analysis choices are locked."
+      ],
+      "justification": "Nested evaluation separates model selection from performance estimation. Split alignment makes contrasts paired, and fold-local fitting prevents the model pipeline from learning from held-out rows."
+    },
+    "statistical_methods": {
+      "recommendations": [
+        "Predefine model-by-transformation interaction contrasts: compare each tree ensemble's change from control with the multilayer perceptron's change on the same evaluation rows. Report effect sizes in percentage points.",
+        "As a starting design, use at least 20 independent synthetic draws per generator configuration, five repeated outer partitions per real dataset when feasible, and three training seeds per stochastic learner and condition. Check the adequacy of replication with a prespecified precision target using separate pilot data.",
+        "Average seed and split results within each independent unit before inference. Estimate 95% confidence intervals for paired contrasts by resampling independent synthetic draws or, for cross-dataset summaries, datasets. Report per-dataset results and avoid population-level claims if the suite is too small for stable intervals.",
+        "Use Holm adjustment if testing multiple prespecified primary contrasts, and label other comparisons exploratory."
+      ],
+      "justification": "Independent draws or datasets, not individual seeds or overlapping folds, are the relevant replication units. Paired contrasts remove shared variation and target the question of differential sensitivity."
+    },
+    "reproducibility": {
+      "recommendations": [
+        "Release benchmark identifiers and versions, inclusion criteria, synthetic generator equations and parameter grids, and exact transformation order and definitions.",
+        "Publish split indices or deterministic split scripts, seed schedules, preprocessing pipelines, model configurations and search spaces, tuning budgets, and evaluation code.",
+        "Record software versions, hardware, runtime, failed runs, and deviations from the plan. Release per-split scores and predictions where licensing and privacy permit."
+      ],
+      "justification": "These artifacts allow others to reconstruct the paired comparisons and audit whether results depend on transformation choices, implementation details, or tuning effort."
+    },
+    "assumptions": [
+      "The synthetic irregularity parameter changes the frequency of decision-boundary variation over regions with positive input density; it is not assumed to measure irregularity on real datasets.",
+      "Independent nuisance columns have no population-level predictive information, although finite samples can contain chance associations.",
+      "Rotating an isotropic synthetic signal block preserves its input distribution and Bayes difficulty while changing its relationship to coordinate axes.",
+      "The experiment estimates sensitivity for the selected learner implementations and tuning protocol, not for all trees and neural networks."
+    ],
+    "risks": [
+      "An irregularity sweep may inadvertently change prevalence, Bayes error, or the distribution of classification margins. Audit those quantities and disclose residual differences.",
+      "Rotating real predictors can change marginal distributions and destroy sparsity or feature semantics; analyze these results separately from the clean synthetic orientation comparison.",
+      "Nuisance injection changes input dimensionality and may change neural parameter counts as well as the search burden for trees. Report parameter counts and compute, and check whether conclusions persist under a parameter-matched neural sensitivity analysis.",
+      "Similar tuning trial counts do not guarantee equally effective search; check whether the main contrasts persist under a larger budget.",
+      "A narrow set of synthetic generators or correlated real benchmarks can overstate generality. Report generator- and dataset-level heterogeneity."
+    ]
+  },
+  "raw_provider_response": {
+    "access_programs": {
+      "cyber": "standard"
+    },
+    "background": false,
+    "billing": {
+      "payer": "developer"
+    },
+    "completed_at": 1796077133,
+    "created_at": 1796077107,
+    "error": null,
+    "frequency_penalty": 0.0,
+    "id": "resp_012b6b91fe5e26f7016b0df633661887d28d38b1c2978cf514",
+    "image": {
+      "context_compression": "disabled"
+    },
+    "incomplete_details": null,
+    "input_transformations": [],
+    "instructions": null,
+    "max_output_tokens": 1800,
+    "max_tool_calls": null,
+    "model": "gpt-6.2-sol",
+    "moderation": null,
+    "object": "response",
+    "output": [
+      {
+        "content": [
+          {
+            "annotations": [],
+            "logprobs": [],
+            "text": "{\n  \"paper_id\": \"P03\",\n  \"datasets\": {\n    \"recommendations\": [\n      \"Use synthetic binary classification datasets as the primary experiment. Draw continuous features from an isotropic distribution and generate labels from a known probability function. Vary the frequency of a signal component to control target irregularity, and match class prevalence and Bayes error across levels as closely as possible.\",\n      \"Append independent, identically distributed nuisance columns at several predeclared counts while holding signal dimension, rows, and labels fixed. For the primary orientation comparison, apply a shared orthogonal rotation within the signal subspace, preserving labels, pairwise distances, and the number of nuisance columns. Include an identity transformation as a control.\",\n      \"Cross irregularity, nuisance count, and orientation at a common sample size. Use real tabular classification benchmarks with predominantly continuous predictors and a range of sample sizes and feature counts as a secondary check. On real data, test nuisance injection and rotations of continuous predictors without treating the unknown target irregularity as controlled.\"\n    ],\n    \"justification\": \"Synthetic data make it possible to change one property while holding others fixed and to test interactions. Real benchmarks assess whether patterns persist beyond the chosen generators, but their transformations are less clean causal tests.\"\n  },\n  \"baselines\": {\n    \"recommendations\": [\n      \"Compare an axis-aligned random forest and gradient-boosted decision trees with a standard multilayer perceptron trained on the same inputs.\",\n      \"Include regularized logistic regression as a simple reference and, on synthetic data, report the Bayes classifier's expected performance as a difficulty reference.\",\n      \"Use predeclared, model-appropriate search spaces and comparable hyperparameter trial budgets. Retune each model within each condition using only inner validation data, and report tuning compute separately.\"\n    ],\n    \"justification\": \"Two tree ensembles reduce dependence on one implementation, while the multilayer perceptron provides a direct neural comparison. The simpler reference helps show whether added capacity is useful, and the synthetic Bayes reference checks whether the conditions differ in irreducible difficulty.\"\n  },\n  \"metrics\": {\n    \"recommendations\": [\n      \"Use balanced accuracy as the primary metric, with a fixed decision rule or a threshold selected exclusively in inner validation.\",\n      \"Report log loss as a secondary probability-quality metric and, for synthetic data, report excess balanced error relative to the Bayes rule for balanced accuracy.\",\n      \"Report each model's change from the matched control and the resulting change in the treeâ€“neural performance gap.\"\n    ],\n    \"justification\": \"Balanced accuracy weights classes equally despite prevalence differences. Log loss reveals probability errors that hard classifications miss. Paired changes directly measure comparative sensitivity rather than conflating it with baseline performance.\"\n  },\n  \"data_splitting\": {\n    \"recommendations\": [\n      \"Use repeated stratified outer splits with inner cross-validation for tuning. If observations share a source or are temporally ordered, use group-disjoint or chronological splits at both levels instead.\",\n      \"Assign original row identities to folds before creating transformed views. Reuse those assignments across all models and conditions so that no view of a held-out row enters training.\",\n      \"Generate synthetic labels before label-preserving nuisance injection and rotation. Sample data-independent rotations and nuisance values with recorded seeds. Fit imputation, scaling, encoding, and any data-dependent transformation only on the pertinent training fold, then apply the fitted pipeline to validation or test data.\",\n      \"Use inner validation for early stopping and threshold selection. Score outer test data only after model and analysis choices are locked.\"\n    ],\n    \"justification\": \"Nested evaluation separates model selection from performance estimation. Split alignment makes contrasts paired, and fold-local fitting prevents the model pipeline from learning from held-out rows.\"\n  },\n  \"statistical_methods\": {\n    \"recommendations\": [\n      \"Predefine model-by-transformation interaction contrasts: compare each tree ensemble's change from control with the multilayer perceptron's change on the same evaluation rows. Report effect sizes in percentage points.\",\n      \"As a starting design, use at least 20 independent synthetic draws per generator configuration, five repeated outer partitions per real dataset when feasible, and three training seeds per stochastic learner and condition. Check the adequacy of replication with a prespecified precision target using separate pilot data.\",\n      \"Average seed and split results within each independent unit before inference. Estimate 95% confidence intervals for paired contrasts by resampling independent synthetic draws or, for cross-dataset summaries, datasets. Report per-dataset results and avoid population-level claims if the suite is too small for stable intervals.\",\n      \"Use Holm adjustment if testing multiple prespecified primary contrasts, and label other comparisons exploratory.\"\n    ],\n    \"justification\": \"Independent draws or datasets, not individual seeds or overlapping folds, are the relevant replication units. Paired contrasts remove shared variation and target the question of differential sensitivity.\"\n  },\n  \"reproducibility\": {\n    \"recommendations\": [\n      \"Release benchmark identifiers and versions, inclusion criteria, synthetic generator equations and parameter grids, and exact transformation order and definitions.\",\n      \"Publish split indices or deterministic split scripts, seed schedules, preprocessing pipelines, model configurations and search spaces, tuning budgets, and evaluation code.\",\n      \"Record software versions, hardware, runtime, failed runs, and deviations from the plan. Release per-split scores and predictions where licensing and privacy permit.\"\n    ],\n    \"justification\": \"These artifacts allow others to reconstruct the paired comparisons and audit whether results depend on transformation choices, implementation details, or tuning effort.\"\n  },\n  \"assumptions\": [\n    \"The synthetic irregularity parameter changes the frequency of decision-boundary variation over regions with positive input density; it is not assumed to measure irregularity on real datasets.\",\n    \"Independent nuisance columns have no population-level predictive information, although finite samples can contain chance associations.\",\n    \"Rotating an isotropic synthetic signal block preserves its input distribution and Bayes difficulty while changing its relationship to coordinate axes.\",\n    \"The experiment estimates sensitivity for the selected learner implementations and tuning protocol, not for all trees and neural networks.\"\n  ],\n  \"risks\": [\n    \"An irregularity sweep may inadvertently change prevalence, Bayes error, or the distribution of classification margins. Audit those quantities and disclose residual differences.\",\n    \"Rotating real predictors can change marginal distributions and destroy sparsity or feature semantics; analyze these results separately from the clean synthetic orientation comparison.\",\n    \"Nuisance injection changes input dimensionality and may change neural parameter counts as well as the search burden for trees. Report parameter counts and compute, and check whether conclusions persist under a parameter-matched neural sensitivity analysis.\",\n    \"Similar tuning trial counts do not guarantee equally effective search; check whether the main contrasts persist under a larger budget.\",\n    \"A narrow set of synthetic generators or correlated real benchmarks can overstate generality. Report generator- and dataset-level heterogeneity.\"\n  ]\n}",
+            "type": "output_text"
+          }
+        ],
+        "id": "msg_012b6b91fe5e26f7016b0df63447b087d2adec25c7f13e1929",
+        "phase": "final_answer",
+        "role": "assistant",
+        "status": "completed",
+        "type": "message"
+      }
+    ],
+    "parallel_tool_calls": true,
+    "presence_penalty": 0.0,
+    "previous_response_id": null,
+    "prompt_cache_key": null,
+    "prompt_cache_retention": "24h",
+    "reasoning": {
+      "context": "all_turns",
+      "effort": "low",
+      "mode": "standard",
+      "summary": null
+    },
+    "safety_identifier": null,
+    "service_tier": "default",
+    "status": "completed",
+    "store": false,
+    "temperature": 1.0,
+    "text": {
+      "format": {
+        "type": "json_object"
+      },
+      "verbosity": "medium"
+    },
+    "tool_choice": "auto",
+    "tool_usage": {
+      "image_gen": {
+        "input_tokens": 0,
+        "input_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 0
+        },
+        "output_tokens": 0,
+        "output_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 0
+        },
+        "total_tokens": 0
+      },
+      "web_search": {
+        "num_requests": 0
+      }
+    },
+    "tools": [],
+    "top_logprobs": 0,
+    "top_p": 1.0,
+    "truncation": "disabled",
+    "usage": {
+      "input_tokens": 560,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 1416,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1976
+    },
+    "user": null,
+    "metadata": {}
+  }
+}

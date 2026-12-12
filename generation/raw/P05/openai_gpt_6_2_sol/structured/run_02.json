@@ -1,0 +1,209 @@
+{
+  "schema_version": "1.0",
+  "study_id": "cs5063_llm_experimental_design_v2",
+  "experiment_id": "P05__openai_gpt_6_2_sol__structured__r02",
+  "paper_id": "P05",
+  "input_status": "approved_for_generation",
+  "model_name": "openai_gpt_6_2_sol",
+  "provider": "openai",
+  "model_id_requested": "gpt-6.2-sol",
+  "prompt_condition": "structured",
+  "run_number": 2,
+  "generation_parameters": {
+    "temperature": null,
+    "response_format": "json_object",
+    "max_output_tokens": 1800,
+    "timeout_seconds": 120,
+    "max_retries": 2
+  },
+  "config_sha256": "16703829d70d36f2161e7e183fceb2311ac48d760837e53a0d78bfd3f6b15823",
+  "input_sha256": "f1ec3e001ac5171d52923b6dd6de21d2dcb7596a3dc773f6df7389fb39fc3940",
+  "prompt_sha256": "46429fb2f64e0af6f621e579631153ab0fe64856b8de4ad4e9c5295550bd3929",
+  "system_prompt": "You are a senior machine-learning researcher. Propose a scientifically defensible experimental design using only the supplied research context. Do not claim that an unstated published choice is known. State assumptions and avoid inventing evidence. Return only valid JSON matching the supplied schema.",
+  "user_prompt": "RESEARCH CONTEXT\npaper_id: P05\nresearch_problem: Improve accuracy and efficiency of tabular regression.\nmethod_context: An ensemble of feed-forward networks shares most weights while retaining member-specific parameters. Members are trained jointly and their continuous predictions are averaged.\n\nINSTRUCTIONS\nPropose an experimental setup by completing this ordered checklist:\n1. Recommend suitable datasets and justify suitability.\n2. Recommend baseline models and justify the comparison.\n3. Choose evaluation metrics and justify their fit to the task.\n4. Specify data splitting and validation while preventing leakage.\n5. Specify statistical methods, uncertainty, and repeated runs.\n6. Specify reproducibility requirements.\n7. List assumptions and risks.\n\nOUTPUT JSON SCHEMA\n{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"paper_id\":{\"type\":\"string\"},\"datasets\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"recommendations\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"justification\":{\"type\":\"string\"}},\"required\":[\"recommendations\",\"justification\"]},\"baselines\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"recommendations\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"justification\":{\"type\":\"string\"}},\"required\":[\"recommendations\",\"justification\"]},\"metrics\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"recommendations\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"justification\":{\"type\":\"string\"}},\"required\":[\"recommendations\",\"justification\"]},\"data_splitting\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"recommendations\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"justification\":{\"type\":\"string\"}},\"required\":[\"recommendations\",\"justification\"]},\"statistical_methods\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"recommendations\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"justification\":{\"type\":\"string\"}},\"required\":[\"recommendations\",\"justification\"]},\"reproducibility\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"recommendations\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"justification\":{\"type\":\"string\"}},\"required\":[\"recommendations\",\"justification\"]},\"assumptions\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"risks\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}}},\"required\":[\"paper_id\",\"datasets\",\"baselines\",\"metrics\",\"data_splitting\",\"statistical_methods\",\"reproducibility\",\"assumptions\",\"risks\"]}",
+  "started_at_utc": "2026-11-30T22:27:46.945878Z",
+  "attempts": [
+    {
+      "attempt": 1,
+      "started_at_utc": "2026-11-30T22:27:46.945890Z",
+      "status": "success"
+    }
+  ],
+  "status": "success",
+  "completed_at_utc": "2026-11-30T22:28:08.479207Z",
+  "provider_request_id": "resp_09fb22cf51c8f4ff016b0df862f9b087d2bafe64b8831ca805",
+  "model_id_returned": "gpt-6.2-sol",
+  "latency_seconds": 21.532,
+  "input_tokens": 558,
+  "output_tokens": 1165,
+  "estimated_cost_usd": 0.012766,
+  "raw_text": "{\n  \"paper_id\": \"P05\",\n  \"datasets\": {\n    \"recommendations\": [\n      \"Use UCI Concrete Compressive Strength, California Housing, and UCI YearPredictionMSD as candidate benchmarks spanning small, medium, and large sample sizes.\",\n      \"Include Ames Housing to test mixed numerical and categorical features with missing values. Document any target transformations and evaluate predictions in the original target units.\"\n    ],\n    \"justification\": \"The benchmarks test whether weight sharing improves regression accuracy across different data regimes and whether its resource savings persist at larger scale. These are proposed datasets, not claims about the paper's experimental choices.\"\n  },\n  \"baselines\": {\n    \"recommendations\": [\n      \"Compare against a single feed-forward network using the same preprocessing and per-member backbone.\",\n      \"Compare against an independently trained ensemble with the same number of members and the same per-member architecture, averaging predictions in the same way.\",\n      \"Include a wider single network with a comparable parameter count and compare ensemble variants at comparable measured compute where feasible. Report any mismatch in budgets.\",\n      \"Include a tuned gradient-boosted tree model, such as CatBoost, as a practical tabular baseline. Use identical data splits and predeclared tuning budgets, with model-appropriate preprocessing.\"\n    ],\n    \"justification\": \"The single-network and independent-ensemble comparisons distinguish the benefit of ensembling from the effect of weight sharing. Budget-matched comparisons test whether the shared ensemble makes better use of available resources, while boosted trees test practical competitiveness.\"\n  },\n  \"metrics\": {\n    \"recommendations\": [\n      \"Use test RMSE in original target units as the primary accuracy metric and MAE as a secondary metric.\",\n      \"Report trainable parameter count, peak training memory, and training time. Report tuning cost separately.\",\n      \"Measure end-to-end inference latency at batch size one and throughput at a fixed larger batch size on specified hardware. Plot accuracy against measured training and inference cost as ensemble size varies.\"\n    ],\n    \"justification\": \"RMSE emphasizes large errors, while MAE shows whether conclusions depend on that emphasis. Direct resource measurements are necessary because fewer parameters do not necessarily mean faster training or inference.\"\n  },\n  \"data_splitting\": {\n    \"recommendations\": [\n      \"Use official test partitions where appropriate and keep them untouched until the protocol and hyperparameters are locked. Otherwise use predefined outer folds shared by all models, with inner validation for tuning and early stopping.\",\n      \"Audit duplicates and dependence before splitting. Keep related observations together and use spatial or temporal splits when the intended prediction setting requires generalization to new regions or future periods.\",\n      \"Fit imputation, encoding, scaling, target transformations, and any feature selection using only the training data available at each split level. Fix the final refit and stopping rules before test evaluation.\"\n    ],\n    \"justification\": \"Nested validation separates model selection from evaluation. Group-aware splitting and fold-local preprocessing prevent related observations or held-out data statistics from leaking into training.\"\n  },\n  \"statistical_methods\": {\n    \"recommendations\": [\n      \"Run each stochastic model with at least five prespecified training seeds per outer split. Pair comparisons by split and seed index, and report seed variability separately from variation across splits.\",\n      \"Report paired RMSE differences with 95% confidence intervals. For a fixed test set, bootstrap paired held-out predictions at the observation level when observations are independent, or at the group or block level when they are not. State that these intervals are conditional on the fitted models.\",\n      \"For nested cross-validation, report paired fold results without treating overlapping training folds or repeated seeds as independent samples. Summarize cross-dataset performance with median relative RMSE differences rather than pooling errors in different target units.\",\n      \"Predeclare the primary comparison with the independently trained ensemble and a practically meaningful RMSE tolerance for judging efficiency gains. Treat additional comparisons as exploratory unless adjusted for multiplicity.\"\n    ],\n    \"justification\": \"Pairing reduces variation from evaluating on different examples. Separating test-sample, split, and training-seed variability clarifies what the results support and avoids overstating precision.\"\n  },\n  \"reproducibility\": {\n    \"recommendations\": [\n      \"Release dataset identifiers and versions, split indices, preprocessing code, and records of exclusions or duplicate handling.\",\n      \"Document which weights are shared, which parameters are member-specific, the joint training objective, initialization, prediction averaging, tuning spaces and budgets, and final configurations.\",\n      \"Release code, seeds, environment and hardware details, per-run metrics, and timing scripts. Specify warm-up, synchronization, batch sizes, and whether timing includes preprocessing and data transfer.\"\n    ],\n    \"justification\": \"These artifacts make the accuracy comparisons auditable and distinguish model-level efficiency gains from hardware, software, or measurement effects.\"\n  },\n  \"assumptions\": [\n    \"The task is supervised point regression with scalar continuous targets and arithmetic averaging of member predictions.\",\n    \"The supplied context does not specify the sharing layout or the joint loss. Prespecify and document both; if multiple choices are explored, select among them using validation only.\",\n    \"Benchmark data are accessible and can be split to reflect a documented prediction setting.\"\n  ],\n  \"risks\": [\n    \"Shared weights may correlate member errors and reduce the accuracy gains from averaging.\",\n    \"Parameter savings may not translate into latency or memory savings if member-specific computation or activation storage dominates.\",\n    \"Small test samples or few independent groups may make paired differences too imprecise to distinguish meaningful gains.\",\n    \"Different split regimes, tuning budgets, or measurement hardware can change model rankings; report conclusions together with these conditions.\"\n  ]\n}",
+  "parsed_response": {
+    "paper_id": "P05",
+    "datasets": {
+      "recommendations": [
+        "Use UCI Concrete Compressive Strength, California Housing, and UCI YearPredictionMSD as candidate benchmarks spanning small, medium, and large sample sizes.",
+        "Include Ames Housing to test mixed numerical and categorical features with missing values. Document any target transformations and evaluate predictions in the original target units."
+      ],
+      "justification": "The benchmarks test whether weight sharing improves regression accuracy across different data regimes and whether its resource savings persist at larger scale. These are proposed datasets, not claims about the paper's experimental choices."
+    },
+    "baselines": {
+      "recommendations": [
+        "Compare against a single feed-forward network using the same preprocessing and per-member backbone.",
+        "Compare against an independently trained ensemble with the same number of members and the same per-member architecture, averaging predictions in the same way.",
+        "Include a wider single network with a comparable parameter count and compare ensemble variants at comparable measured compute where feasible. Report any mismatch in budgets.",
+        "Include a tuned gradient-boosted tree model, such as CatBoost, as a practical tabular baseline. Use identical data splits and predeclared tuning budgets, with model-appropriate preprocessing."
+      ],
+      "justification": "The single-network and independent-ensemble comparisons distinguish the benefit of ensembling from the effect of weight sharing. Budget-matched comparisons test whether the shared ensemble makes better use of available resources, while boosted trees test practical competitiveness."
+    },
+    "metrics": {
+      "recommendations": [
+        "Use test RMSE in original target units as the primary accuracy metric and MAE as a secondary metric.",
+        "Report trainable parameter count, peak training memory, and training time. Report tuning cost separately.",
+        "Measure end-to-end inference latency at batch size one and throughput at a fixed larger batch size on specified hardware. Plot accuracy against measured training and inference cost as ensemble size varies."
+      ],
+      "justification": "RMSE emphasizes large errors, while MAE shows whether conclusions depend on that emphasis. Direct resource measurements are necessary because fewer parameters do not necessarily mean faster training or inference."
+    },
+    "data_splitting": {
+      "recommendations": [
+        "Use official test partitions where appropriate and keep them untouched until the protocol and hyperparameters are locked. Otherwise use predefined outer folds shared by all models, with inner validation for tuning and early stopping.",
+        "Audit duplicates and dependence before splitting. Keep related observations together and use spatial or temporal splits when the intended prediction setting requires generalization to new regions or future periods.",
+        "Fit imputation, encoding, scaling, target transformations, and any feature selection using only the training data available at each split level. Fix the final refit and stopping rules before test evaluation."
+      ],
+      "justification": "Nested validation separates model selection from evaluation. Group-aware splitting and fold-local preprocessing prevent related observations or held-out data statistics from leaking into training."
+    },
+    "statistical_methods": {
+      "recommendations": [
+        "Run each stochastic model with at least five prespecified training seeds per outer split. Pair comparisons by split and seed index, and report seed variability separately from variation across splits.",
+        "Report paired RMSE differences with 95% confidence intervals. For a fixed test set, bootstrap paired held-out predictions at the observation level when observations are independent, or at the group or block level when they are not. State that these intervals are conditional on the fitted models.",
+        "For nested cross-validation, report paired fold results without treating overlapping training folds or repeated seeds as independent samples. Summarize cross-dataset performance with median relative RMSE differences rather than pooling errors in different target units.",
+        "Predeclare the primary comparison with the independently trained ensemble and a practically meaningful RMSE tolerance for judging efficiency gains. Treat additional comparisons as exploratory unless adjusted for multiplicity."
+      ],
+      "justification": "Pairing reduces variation from evaluating on different examples. Separating test-sample, split, and training-seed variability clarifies what the results support and avoids overstating precision."
+    },
+    "reproducibility": {
+      "recommendations": [
+        "Release dataset identifiers and versions, split indices, preprocessing code, and records of exclusions or duplicate handling.",
+        "Document which weights are shared, which parameters are member-specific, the joint training objective, initialization, prediction averaging, tuning spaces and budgets, and final configurations.",
+        "Release code, seeds, environment and hardware details, per-run metrics, and timing scripts. Specify warm-up, synchronization, batch sizes, and whether timing includes preprocessing and data transfer."
+      ],
+      "justification": "These artifacts make the accuracy comparisons auditable and distinguish model-level efficiency gains from hardware, software, or measurement effects."
+    },
+    "assumptions": [
+      "The task is supervised point regression with scalar continuous targets and arithmetic averaging of member predictions.",
+      "The supplied context does not specify the sharing layout or the joint loss. Prespecify and document both; if multiple choices are explored, select among them using validation only.",
+      "Benchmark data are accessible and can be split to reflect a documented prediction setting."
+    ],
+    "risks": [
+      "Shared weights may correlate member errors and reduce the accuracy gains from averaging.",
+      "Parameter savings may not translate into latency or memory savings if member-specific computation or activation storage dominates.",
+      "Small test samples or few independent groups may make paired differences too imprecise to distinguish meaningful gains.",
+      "Different split regimes, tuning budgets, or measurement hardware can change model rankings; report conclusions together with these conditions."
+    ]
+  },
+  "raw_provider_response": {
+    "access_programs": {
+      "cyber": "standard"
+    },
+    "background": false,
+    "billing": {
+      "payer": "developer"
+    },
+    "completed_at": 1796077688,
+    "created_at": 1796077667,
+    "error": null,
+    "frequency_penalty": 0.0,
+    "id": "resp_09fb22cf51c8f4ff016b0df862f9b087d2bafe64b8831ca805",
+    "image": {
+      "context_compression": "disabled"
+    },
+    "incomplete_details": null,
+    "input_transformations": [],
+    "instructions": null,
+    "max_output_tokens": 1800,
+    "max_tool_calls": null,
+    "model": "gpt-6.2-sol",
+    "moderation": null,
+    "object": "response",
+    "output": [
+      {
+        "content": [
+          {
+            "annotations": [],
+            "logprobs": [],
+            "text": "{\n  \"paper_id\": \"P05\",\n  \"datasets\": {\n    \"recommendations\": [\n      \"Use UCI Concrete Compressive Strength, California Housing, and UCI YearPredictionMSD as candidate benchmarks spanning small, medium, and large sample sizes.\",\n      \"Include Ames Housing to test mixed numerical and categorical features with missing values. Document any target transformations and evaluate predictions in the original target units.\"\n    ],\n    \"justification\": \"The benchmarks test whether weight sharing improves regression accuracy across different data regimes and whether its resource savings persist at larger scale. These are proposed datasets, not claims about the paper's experimental choices.\"\n  },\n  \"baselines\": {\n    \"recommendations\": [\n      \"Compare against a single feed-forward network using the same preprocessing and per-member backbone.\",\n      \"Compare against an independently trained ensemble with the same number of members and the same per-member architecture, averaging predictions in the same way.\",\n      \"Include a wider single network with a comparable parameter count and compare ensemble variants at comparable measured compute where feasible. Report any mismatch in budgets.\",\n      \"Include a tuned gradient-boosted tree model, such as CatBoost, as a practical tabular baseline. Use identical data splits and predeclared tuning budgets, with model-appropriate preprocessing.\"\n    ],\n    \"justification\": \"The single-network and independent-ensemble comparisons distinguish the benefit of ensembling from the effect of weight sharing. Budget-matched comparisons test whether the shared ensemble makes better use of available resources, while boosted trees test practical competitiveness.\"\n  },\n  \"metrics\": {\n    \"recommendations\": [\n      \"Use test RMSE in original target units as the primary accuracy metric and MAE as a secondary metric.\",\n      \"Report trainable parameter count, peak training memory, and training time. Report tuning cost separately.\",\n      \"Measure end-to-end inference latency at batch size one and throughput at a fixed larger batch size on specified hardware. Plot accuracy against measured training and inference cost as ensemble size varies.\"\n    ],\n    \"justification\": \"RMSE emphasizes large errors, while MAE shows whether conclusions depend on that emphasis. Direct resource measurements are necessary because fewer parameters do not necessarily mean faster training or inference.\"\n  },\n  \"data_splitting\": {\n    \"recommendations\": [\n      \"Use official test partitions where appropriate and keep them untouched until the protocol and hyperparameters are locked. Otherwise use predefined outer folds shared by all models, with inner validation for tuning and early stopping.\",\n      \"Audit duplicates and dependence before splitting. Keep related observations together and use spatial or temporal splits when the intended prediction setting requires generalization to new regions or future periods.\",\n      \"Fit imputation, encoding, scaling, target transformations, and any feature selection using only the training data available at each split level. Fix the final refit and stopping rules before test evaluation.\"\n    ],\n    \"justification\": \"Nested validation separates model selection from evaluation. Group-aware splitting and fold-local preprocessing prevent related observations or held-out data statistics from leaking into training.\"\n  },\n  \"statistical_methods\": {\n    \"recommendations\": [\n      \"Run each stochastic model with at least five prespecified training seeds per outer split. Pair comparisons by split and seed index, and report seed variability separately from variation across splits.\",\n      \"Report paired RMSE differences with 95% confidence intervals. For a fixed test set, bootstrap paired held-out predictions at the observation level when observations are independent, or at the group or block level when they are not. State that these intervals are conditional on the fitted models.\",\n      \"For nested cross-validation, report paired fold results without treating overlapping training folds or repeated seeds as independent samples. Summarize cross-dataset performance with median relative RMSE differences rather than pooling errors in different target units.\",\n      \"Predeclare the primary comparison with the independently trained ensemble and a practically meaningful RMSE tolerance for judging efficiency gains. Treat additional comparisons as exploratory unless adjusted for multiplicity.\"\n    ],\n    \"justification\": \"Pairing reduces variation from evaluating on different examples. Separating test-sample, split, and training-seed variability clarifies what the results support and avoids overstating precision.\"\n  },\n  \"reproducibility\": {\n    \"recommendations\": [\n      \"Release dataset identifiers and versions, split indices, preprocessing code, and records of exclusions or duplicate handling.\",\n      \"Document which weights are shared, which parameters are member-specific, the joint training objective, initialization, prediction averaging, tuning spaces and budgets, and final configurations.\",\n      \"Release code, seeds, environment and hardware details, per-run metrics, and timing scripts. Specify warm-up, synchronization, batch sizes, and whether timing includes preprocessing and data transfer.\"\n    ],\n    \"justification\": \"These artifacts make the accuracy comparisons auditable and distinguish model-level efficiency gains from hardware, software, or measurement effects.\"\n  },\n  \"assumptions\": [\n    \"The task is supervised point regression with scalar continuous targets and arithmetic averaging of member predictions.\",\n    \"The supplied context does not specify the sharing layout or the joint loss. Prespecify and document both; if multiple choices are explored, select among them using validation only.\",\n    \"Benchmark data are accessible and can be split to reflect a documented prediction setting.\"\n  ],\n  \"risks\": [\n    \"Shared weights may correlate member errors and reduce the accuracy gains from averaging.\",\n    \"Parameter savings may not translate into latency or memory savings if member-specific computation or activation storage dominates.\",\n    \"Small test samples or few independent groups may make paired differences too imprecise to distinguish meaningful gains.\",\n    \"Different split regimes, tuning budgets, or measurement hardware can change model rankings; report conclusions together with these conditions.\"\n  ]\n}",
+            "type": "output_text"
+          }
+        ],
+        "id": "msg_09fb22cf51c8f4ff016b0df863b90887d2aa15d99f75616c57",
+        "phase": "final_answer",
+        "role": "assistant",
+        "status": "completed",
+        "type": "message"
+      }
+    ],
+    "parallel_tool_calls": true,
+    "presence_penalty": 0.0,
+    "previous_response_id": null,
+    "prompt_cache_key": null,
+    "prompt_cache_retention": "24h",
+    "reasoning": {
+      "context": "all_turns",
+      "effort": "low",
+      "mode": "standard",
+      "summary": null
+    },
+    "safety_identifier": null,
+    "service_tier": "default",
+    "status": "completed",
+    "store": false,
+    "temperature": 1.0,
+    "text": {
+      "format": {
+        "type": "json_object"
+      },
+      "verbosity": "medium"
+    },
+    "tool_choice": "auto",
+    "tool_usage": {
+      "image_gen": {
+        "input_tokens": 0,
+        "input_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 0
+        },
+        "output_tokens": 0,
+        "output_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 0
+        },
+        "total_tokens": 0
+      },
+      "web_search": {
+        "num_requests": 0
+      }
+    },
+    "tools": [],
+    "top_logprobs": 0,
+    "top_p": 1.0,
+    "truncation": "disabled",
+    "usage": {
+      "input_tokens": 558,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 1165,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1723
+    },
+    "user": null,
+    "metadata": {}
+  }
+}

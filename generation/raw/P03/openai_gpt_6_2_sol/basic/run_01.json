@@ -1,0 +1,213 @@
+{
+  "schema_version": "1.0",
+  "study_id": "cs5063_llm_experimental_design_v2",
+  "experiment_id": "P03__openai_gpt_6_2_sol__basic__r01",
+  "paper_id": "P03",
+  "input_status": "approved_for_generation",
+  "model_name": "openai_gpt_6_2_sol",
+  "provider": "openai",
+  "model_id_requested": "gpt-6.2-sol",
+  "prompt_condition": "basic",
+  "run_number": 1,
+  "generation_parameters": {
+    "temperature": null,
+    "response_format": "json_object",
+    "max_output_tokens": 1800,
+    "timeout_seconds": 120,
+    "max_retries": 2
+  },
+  "config_sha256": "16703829d70d36f2161e7e183fceb2311ac48d760837e53a0d78bfd3f6b15823",
+  "input_sha256": "cfe0c48902317c9e58b2b22b19466adffcd0b007d1c9dc7a8b357d415a76fa0a",
+  "prompt_sha256": "a4e66cbcad77fb46fcf5bf173f0998c926055a157beff01bee1374dbfd151f94",
+  "system_prompt": "You are a senior machine-learning researcher. Propose a scientifically defensible experimental design using only the supplied research context. Do not claim that an unstated published choice is known. State assumptions and avoid inventing evidence. Return only valid JSON matching the supplied schema.",
+  "user_prompt": "RESEARCH CONTEXT\npaper_id: P03\nresearch_problem: Investigate why tree-based learners and neural networks differ in tabular classification.\nmethod_context: Investigate sensitivity to target-function irregularity, irrelevant features and feature orientation through controlled transformations of tabular data.\n\nINSTRUCTIONS\nPropose an experimental setup for this research problem. Address datasets, baseline models, evaluation metrics, data splitting and validation, statistical methods, and reproducibility. Give a brief scientific justification for every part, then list assumptions and risks.\n\nOUTPUT JSON SCHEMA\n{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"paper_id\":{\"type\":\"string\"},\"datasets\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"recommendations\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"justification\":{\"type\":\"string\"}},\"required\":[\"recommendations\",\"justification\"]},\"baselines\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"recommendations\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"justification\":{\"type\":\"string\"}},\"required\":[\"recommendations\",\"justification\"]},\"metrics\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"recommendations\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"justification\":{\"type\":\"string\"}},\"required\":[\"recommendations\",\"justification\"]},\"data_splitting\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"recommendations\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"justification\":{\"type\":\"string\"}},\"required\":[\"recommendations\",\"justification\"]},\"statistical_methods\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"recommendations\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"justification\":{\"type\":\"string\"}},\"required\":[\"recommendations\",\"justification\"]},\"reproducibility\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"recommendations\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"justification\":{\"type\":\"string\"}},\"required\":[\"recommendations\",\"justification\"]},\"assumptions\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"risks\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}}},\"required\":[\"paper_id\",\"datasets\",\"baselines\",\"metrics\",\"data_splitting\",\"statistical_methods\",\"reproducibility\",\"assumptions\",\"risks\"]}",
+  "started_at_utc": "2026-11-30T22:17:09.975346Z",
+  "attempts": [
+    {
+      "attempt": 1,
+      "started_at_utc": "2026-11-30T22:17:09.975395Z",
+      "status": "success"
+    }
+  ],
+  "status": "success",
+  "completed_at_utc": "2026-11-30T22:17:38.866269Z",
+  "provider_request_id": "resp_00c38cf6ab433c91016b0df5e6299c87d2b1b5c340b89495d7",
+  "model_id_returned": "gpt-6.2-sol",
+  "latency_seconds": 28.8863,
+  "input_tokens": 526,
+  "output_tokens": 1451,
+  "estimated_cost_usd": 0.015562,
+  "raw_text": "{\n  \"paper_id\": \"P03\",\n  \"datasets\": {\n    \"recommendations\": [\n      \"Use synthetic binary classification tasks for mechanism tests and a prespecified suite of real tabular classification datasets for robustness checks. Record dataset size, feature types, dimensionality, class balance, and any grouping or temporal structure.\",\n      \"On synthetic tasks, vary target irregularity by changing the spatial frequency of a nonlinear decision rule while keeping the input distribution and sample size fixed. Construct or verify matched class prevalence and Bayes error across levels so that irregularity is not confounded with imbalance or label noise.\",\n      \"Append increasing numbers of independently generated noise columns without changing informative columns or labels. Compare each condition with the same rows and no added columns.\",\n      \"Compare axis-aligned inputs with orthogonally rotated versions of the same continuous inputs, preserving labels. Rotate the informative block before appending noise, and use multiple rotation seeds. On real data, restrict rotations to continuous feature blocks with a defensible numeric representation and interpret results separately from the synthetic tests.\",\n      \"Prespecify a crossed synthetic design that varies irregularity, noise-column count, and orientation. On real data, retain the original labels and test noise addition and rotation against unmodified controls; do not treat these comparisons as direct tests of target irregularity.\"\n    ],\n    \"justification\": \"Known synthetic targets permit controlled interventions and interaction tests. Real-data transformations test whether the resulting sensitivities transfer to practical settings without assuming that the underlying real-data target function is known.\"\n  },\n  \"baselines\": {\n    \"recommendations\": [\n      \"Include a random forest and gradient-boosted decision trees as tree baselines, a fully connected multilayer perceptron as a neural baseline, and regularized logistic regression and a class-prior predictor as reference points.\",\n      \"Prespecify model-specific search spaces and give models the same number of tuning trials per condition, subject to documented resource limits. Report realized compute and repeat stochastic fits with prespecified seeds.\",\n      \"Use the same information, split assignments, and transformations for all models. Allow model-appropriate preprocessing, fit it only on training data, and document it separately from the experimental transformations.\",\n      \"Use per-condition retuning for the primary comparison and repeat the comparison with hyperparameters fixed from the unmodified condition to distinguish performance after adaptation from sensitivity with settings held fixed.\"\n    ],\n    \"justification\": \"Two tree learners reduce dependence on one implementation, while simple references help interpret whether a condition rewards nonlinear modeling or exposes a weak baseline. Retuned and fixed-setting analyses answer different questions about sensitivity.\"\n  },\n  \"metrics\": {\n    \"recommendations\": [\n      \"Use held-out balanced accuracy as the primary metric. Report accuracy and multiclass-compatible log loss as secondary metrics.\",\n      \"For each model, report the paired score change from the matched control at each intervention level. Compare those changes across models and report absolute scores alongside them.\",\n      \"Where synthetic Bayes error is known, also report excess ordinary classification error relative to the Bayes classifier.\"\n    ],\n    \"justification\": \"Balanced accuracy limits the influence of class prevalence, log loss captures probability quality, and paired changes distinguish sensitivity to an intervention from a preexisting performance gap. The synthetic Bayes reference helps diagnose floor and ceiling effects.\"\n  },\n  \"data_splitting\": {\n    \"recommendations\": [\n      \"Use nested validation with shared outer test splits and inner tuning splits across models and conditions. Stratify independent observations where feasible; use group-aware or chronological splits instead when the data structure requires them.\",\n      \"Assign splits before creating transformed views. Fit imputation, scaling, encoding, and any data-dependent transformation parameters on the relevant training partition only, then apply them to its validation or test partition. Use the same prespecified rotation matrix across partitions within a matched comparison.\",\n      \"Repeat synthetic experiments over independent data-generation seeds, using matched draws within each seed wherever the intervention permits. Keep outer test scores out of model selection and early stopping.\"\n    ],\n    \"justification\": \"Shared splits improve precision in paired comparisons, while nesting and training-only preprocessing prevent tuning or transformation leakage. Independent synthetic draws measure sensitivity beyond one generated sample.\"\n  },\n  \"statistical_methods\": {\n    \"recommendations\": [\n      \"Prespecify model-by-intervention contrasts: estimate how much each learner's score changes under an intervention relative to its control, then compare those changes across learners. Treat higher-order interactions as exploratory unless prespecified and adequately replicated.\",\n      \"Aggregate repeated folds and model seeds within each real dataset before estimating cross-dataset effects. For synthetic analyses, preserve pairing across conditions within independent generator replicates and report results by generator family.\",\n      \"Report effect sizes and uncertainty intervals using paired resampling at the dataset level for real benchmarks and at the independent generator-replicate level for synthetic tasks. If too few datasets support stable intervals, emphasize dataset-level estimates and limit generalization claims.\",\n      \"If testing multiple primary contrasts, prespecify the test family and apply a multiplicity adjustment such as Holm's method.\"\n    ],\n    \"justification\": \"The contrasts test whether interventions widen or narrow performance gaps rather than merely ranking models. Resampling independent units preserves pairing and avoids treating overlapping folds as independent evidence.\"\n  },\n  \"reproducibility\": {\n    \"recommendations\": [\n      \"Release dataset identifiers and versions, inclusion rules, split indices where permitted, generator equations, transformation code, and seeds.\",\n      \"Publish model configurations, search spaces, selected hyperparameters, package versions, hardware details, and compute budgets.\",\n      \"Provide scripts that regenerate tables and figures from per-split results. Document failed runs, exclusions, and deviations from the prespecified plan.\"\n    ],\n    \"justification\": \"These artifacts make it possible to reproduce the paired comparisons and check whether conclusions depend on preprocessing, tuning, or selective reporting.\"\n  },\n  \"assumptions\": [\n    \"The proposed models, datasets, and protocols are experimental recommendations, not claims about choices made in P03.\",\n    \"Synthetic irregularity is defined relative to the chosen generator and coordinate system. Matching prevalence and Bayes error controls those factors but does not guarantee equal finite-sample difficulty.\",\n    \"An invertible rotation of the complete modeled continuous feature block preserves its information, but can change the representation's suitability for a learner.\",\n    \"Benchmark inclusion rules and primary contrasts will be fixed before inspecting comparative results.\"\n  ],\n  \"risks\": [\n    \"Higher-frequency targets may be undersampled, making sensitivity to irregularity hard to distinguish from insufficient data; repeat key contrasts across sample sizes.\",\n    \"Rotated real features may lose their semantic interpretation, and imputation or scaling can affect the comparison; document transformation order and limit conclusions to the transformed representation.\",\n    \"Independent appended noise does not represent correlated distractors, proxies, or leakage features, so the irrelevant-feature results may not transfer to those settings.\",\n    \"Equal trial counts do not imply equal tuning quality or compute. Check whether primary conclusions persist under alternative budgets and describe them as comparisons of the tested learners rather than universal family rankings.\"\n  ]\n}",
+  "parsed_response": {
+    "paper_id": "P03",
+    "datasets": {
+      "recommendations": [
+        "Use synthetic binary classification tasks for mechanism tests and a prespecified suite of real tabular classification datasets for robustness checks. Record dataset size, feature types, dimensionality, class balance, and any grouping or temporal structure.",
+        "On synthetic tasks, vary target irregularity by changing the spatial frequency of a nonlinear decision rule while keeping the input distribution and sample size fixed. Construct or verify matched class prevalence and Bayes error across levels so that irregularity is not confounded with imbalance or label noise.",
+        "Append increasing numbers of independently generated noise columns without changing informative columns or labels. Compare each condition with the same rows and no added columns.",
+        "Compare axis-aligned inputs with orthogonally rotated versions of the same continuous inputs, preserving labels. Rotate the informative block before appending noise, and use multiple rotation seeds. On real data, restrict rotations to continuous feature blocks with a defensible numeric representation and interpret results separately from the synthetic tests.",
+        "Prespecify a crossed synthetic design that varies irregularity, noise-column count, and orientation. On real data, retain the original labels and test noise addition and rotation against unmodified controls; do not treat these comparisons as direct tests of target irregularity."
+      ],
+      "justification": "Known synthetic targets permit controlled interventions and interaction tests. Real-data transformations test whether the resulting sensitivities transfer to practical settings without assuming that the underlying real-data target function is known."
+    },
+    "baselines": {
+      "recommendations": [
+        "Include a random forest and gradient-boosted decision trees as tree baselines, a fully connected multilayer perceptron as a neural baseline, and regularized logistic regression and a class-prior predictor as reference points.",
+        "Prespecify model-specific search spaces and give models the same number of tuning trials per condition, subject to documented resource limits. Report realized compute and repeat stochastic fits with prespecified seeds.",
+        "Use the same information, split assignments, and transformations for all models. Allow model-appropriate preprocessing, fit it only on training data, and document it separately from the experimental transformations.",
+        "Use per-condition retuning for the primary comparison and repeat the comparison with hyperparameters fixed from the unmodified condition to distinguish performance after adaptation from sensitivity with settings held fixed."
+      ],
+      "justification": "Two tree learners reduce dependence on one implementation, while simple references help interpret whether a condition rewards nonlinear modeling or exposes a weak baseline. Retuned and fixed-setting analyses answer different questions about sensitivity."
+    },
+    "metrics": {
+      "recommendations": [
+        "Use held-out balanced accuracy as the primary metric. Report accuracy and multiclass-compatible log loss as secondary metrics.",
+        "For each model, report the paired score change from the matched control at each intervention level. Compare those changes across models and report absolute scores alongside them.",
+        "Where synthetic Bayes error is known, also report excess ordinary classification error relative to the Bayes classifier."
+      ],
+      "justification": "Balanced accuracy limits the influence of class prevalence, log loss captures probability quality, and paired changes distinguish sensitivity to an intervention from a preexisting performance gap. The synthetic Bayes reference helps diagnose floor and ceiling effects."
+    },
+    "data_splitting": {
+      "recommendations": [
+        "Use nested validation with shared outer test splits and inner tuning splits across models and conditions. Stratify independent observations where feasible; use group-aware or chronological splits instead when the data structure requires them.",
+        "Assign splits before creating transformed views. Fit imputation, scaling, encoding, and any data-dependent transformation parameters on the relevant training partition only, then apply them to its validation or test partition. Use the same prespecified rotation matrix across partitions within a matched comparison.",
+        "Repeat synthetic experiments over independent data-generation seeds, using matched draws within each seed wherever the intervention permits. Keep outer test scores out of model selection and early stopping."
+      ],
+      "justification": "Shared splits improve precision in paired comparisons, while nesting and training-only preprocessing prevent tuning or transformation leakage. Independent synthetic draws measure sensitivity beyond one generated sample."
+    },
+    "statistical_methods": {
+      "recommendations": [
+        "Prespecify model-by-intervention contrasts: estimate how much each learner's score changes under an intervention relative to its control, then compare those changes across learners. Treat higher-order interactions as exploratory unless prespecified and adequately replicated.",
+        "Aggregate repeated folds and model seeds within each real dataset before estimating cross-dataset effects. For synthetic analyses, preserve pairing across conditions within independent generator replicates and report results by generator family.",
+        "Report effect sizes and uncertainty intervals using paired resampling at the dataset level for real benchmarks and at the independent generator-replicate level for synthetic tasks. If too few datasets support stable intervals, emphasize dataset-level estimates and limit generalization claims.",
+        "If testing multiple primary contrasts, prespecify the test family and apply a multiplicity adjustment such as Holm's method."
+      ],
+      "justification": "The contrasts test whether interventions widen or narrow performance gaps rather than merely ranking models. Resampling independent units preserves pairing and avoids treating overlapping folds as independent evidence."
+    },
+    "reproducibility": {
+      "recommendations": [
+        "Release dataset identifiers and versions, inclusion rules, split indices where permitted, generator equations, transformation code, and seeds.",
+        "Publish model configurations, search spaces, selected hyperparameters, package versions, hardware details, and compute budgets.",
+        "Provide scripts that regenerate tables and figures from per-split results. Document failed runs, exclusions, and deviations from the prespecified plan."
+      ],
+      "justification": "These artifacts make it possible to reproduce the paired comparisons and check whether conclusions depend on preprocessing, tuning, or selective reporting."
+    },
+    "assumptions": [
+      "The proposed models, datasets, and protocols are experimental recommendations, not claims about choices made in P03.",
+      "Synthetic irregularity is defined relative to the chosen generator and coordinate system. Matching prevalence and Bayes error controls those factors but does not guarantee equal finite-sample difficulty.",
+      "An invertible rotation of the complete modeled continuous feature block preserves its information, but can change the representation's suitability for a learner.",
+      "Benchmark inclusion rules and primary contrasts will be fixed before inspecting comparative results."
+    ],
+    "risks": [
+      "Higher-frequency targets may be undersampled, making sensitivity to irregularity hard to distinguish from insufficient data; repeat key contrasts across sample sizes.",
+      "Rotated real features may lose their semantic interpretation, and imputation or scaling can affect the comparison; document transformation order and limit conclusions to the transformed representation.",
+      "Independent appended noise does not represent correlated distractors, proxies, or leakage features, so the irrelevant-feature results may not transfer to those settings.",
+      "Equal trial counts do not imply equal tuning quality or compute. Check whether primary conclusions persist under alternative budgets and describe them as comparisons of the tested learners rather than universal family rankings."
+    ]
+  },
+  "raw_provider_response": {
+    "access_programs": {
+      "cyber": "standard"
+    },
+    "background": false,
+    "billing": {
+      "payer": "developer"
+    },
+    "completed_at": 1796077058,
+    "created_at": 1796077030,
+    "error": null,
+    "frequency_penalty": 0.0,
+    "id": "resp_00c38cf6ab433c91016b0df5e6299c87d2b1b5c340b89495d7",
+    "image": {
+      "context_compression": "disabled"
+    },
+    "incomplete_details": null,
+    "input_transformations": [],
+    "instructions": null,
+    "max_output_tokens": 1800,
+    "max_tool_calls": null,
+    "model": "gpt-6.2-sol",
+    "moderation": null,
+    "object": "response",
+    "output": [
+      {
+        "content": [
+          {
+            "annotations": [],
+            "logprobs": [],
+            "text": "{\n  \"paper_id\": \"P03\",\n  \"datasets\": {\n    \"recommendations\": [\n      \"Use synthetic binary classification tasks for mechanism tests and a prespecified suite of real tabular classification datasets for robustness checks. Record dataset size, feature types, dimensionality, class balance, and any grouping or temporal structure.\",\n      \"On synthetic tasks, vary target irregularity by changing the spatial frequency of a nonlinear decision rule while keeping the input distribution and sample size fixed. Construct or verify matched class prevalence and Bayes error across levels so that irregularity is not confounded with imbalance or label noise.\",\n      \"Append increasing numbers of independently generated noise columns without changing informative columns or labels. Compare each condition with the same rows and no added columns.\",\n      \"Compare axis-aligned inputs with orthogonally rotated versions of the same continuous inputs, preserving labels. Rotate the informative block before appending noise, and use multiple rotation seeds. On real data, restrict rotations to continuous feature blocks with a defensible numeric representation and interpret results separately from the synthetic tests.\",\n      \"Prespecify a crossed synthetic design that varies irregularity, noise-column count, and orientation. On real data, retain the original labels and test noise addition and rotation against unmodified controls; do not treat these comparisons as direct tests of target irregularity.\"\n    ],\n    \"justification\": \"Known synthetic targets permit controlled interventions and interaction tests. Real-data transformations test whether the resulting sensitivities transfer to practical settings without assuming that the underlying real-data target function is known.\"\n  },\n  \"baselines\": {\n    \"recommendations\": [\n      \"Include a random forest and gradient-boosted decision trees as tree baselines, a fully connected multilayer perceptron as a neural baseline, and regularized logistic regression and a class-prior predictor as reference points.\",\n      \"Prespecify model-specific search spaces and give models the same number of tuning trials per condition, subject to documented resource limits. Report realized compute and repeat stochastic fits with prespecified seeds.\",\n      \"Use the same information, split assignments, and transformations for all models. Allow model-appropriate preprocessing, fit it only on training data, and document it separately from the experimental transformations.\",\n      \"Use per-condition retuning for the primary comparison and repeat the comparison with hyperparameters fixed from the unmodified condition to distinguish performance after adaptation from sensitivity with settings held fixed.\"\n    ],\n    \"justification\": \"Two tree learners reduce dependence on one implementation, while simple references help interpret whether a condition rewards nonlinear modeling or exposes a weak baseline. Retuned and fixed-setting analyses answer different questions about sensitivity.\"\n  },\n  \"metrics\": {\n    \"recommendations\": [\n      \"Use held-out balanced accuracy as the primary metric. Report accuracy and multiclass-compatible log loss as secondary metrics.\",\n      \"For each model, report the paired score change from the matched control at each intervention level. Compare those changes across models and report absolute scores alongside them.\",\n      \"Where synthetic Bayes error is known, also report excess ordinary classification error relative to the Bayes classifier.\"\n    ],\n    \"justification\": \"Balanced accuracy limits the influence of class prevalence, log loss captures probability quality, and paired changes distinguish sensitivity to an intervention from a preexisting performance gap. The synthetic Bayes reference helps diagnose floor and ceiling effects.\"\n  },\n  \"data_splitting\": {\n    \"recommendations\": [\n      \"Use nested validation with shared outer test splits and inner tuning splits across models and conditions. Stratify independent observations where feasible; use group-aware or chronological splits instead when the data structure requires them.\",\n      \"Assign splits before creating transformed views. Fit imputation, scaling, encoding, and any data-dependent transformation parameters on the relevant training partition only, then apply them to its validation or test partition. Use the same prespecified rotation matrix across partitions within a matched comparison.\",\n      \"Repeat synthetic experiments over independent data-generation seeds, using matched draws within each seed wherever the intervention permits. Keep outer test scores out of model selection and early stopping.\"\n    ],\n    \"justification\": \"Shared splits improve precision in paired comparisons, while nesting and training-only preprocessing prevent tuning or transformation leakage. Independent synthetic draws measure sensitivity beyond one generated sample.\"\n  },\n  \"statistical_methods\": {\n    \"recommendations\": [\n      \"Prespecify model-by-intervention contrasts: estimate how much each learner's score changes under an intervention relative to its control, then compare those changes across learners. Treat higher-order interactions as exploratory unless prespecified and adequately replicated.\",\n      \"Aggregate repeated folds and model seeds within each real dataset before estimating cross-dataset effects. For synthetic analyses, preserve pairing across conditions within independent generator replicates and report results by generator family.\",\n      \"Report effect sizes and uncertainty intervals using paired resampling at the dataset level for real benchmarks and at the independent generator-replicate level for synthetic tasks. If too few datasets support stable intervals, emphasize dataset-level estimates and limit generalization claims.\",\n      \"If testing multiple primary contrasts, prespecify the test family and apply a multiplicity adjustment such as Holm's method.\"\n    ],\n    \"justification\": \"The contrasts test whether interventions widen or narrow performance gaps rather than merely ranking models. Resampling independent units preserves pairing and avoids treating overlapping folds as independent evidence.\"\n  },\n  \"reproducibility\": {\n    \"recommendations\": [\n      \"Release dataset identifiers and versions, inclusion rules, split indices where permitted, generator equations, transformation code, and seeds.\",\n      \"Publish model configurations, search spaces, selected hyperparameters, package versions, hardware details, and compute budgets.\",\n      \"Provide scripts that regenerate tables and figures from per-split results. Document failed runs, exclusions, and deviations from the prespecified plan.\"\n    ],\n    \"justification\": \"These artifacts make it possible to reproduce the paired comparisons and check whether conclusions depend on preprocessing, tuning, or selective reporting.\"\n  },\n  \"assumptions\": [\n    \"The proposed models, datasets, and protocols are experimental recommendations, not claims about choices made in P03.\",\n    \"Synthetic irregularity is defined relative to the chosen generator and coordinate system. Matching prevalence and Bayes error controls those factors but does not guarantee equal finite-sample difficulty.\",\n    \"An invertible rotation of the complete modeled continuous feature block preserves its information, but can change the representation's suitability for a learner.\",\n    \"Benchmark inclusion rules and primary contrasts will be fixed before inspecting comparative results.\"\n  ],\n  \"risks\": [\n    \"Higher-frequency targets may be undersampled, making sensitivity to irregularity hard to distinguish from insufficient data; repeat key contrasts across sample sizes.\",\n    \"Rotated real features may lose their semantic interpretation, and imputation or scaling can affect the comparison; document transformation order and limit conclusions to the transformed representation.\",\n    \"Independent appended noise does not represent correlated distractors, proxies, or leakage features, so the irrelevant-feature results may not transfer to those settings.\",\n    \"Equal trial counts do not imply equal tuning quality or compute. Check whether primary conclusions persist under alternative budgets and describe them as comparisons of the tested learners rather than universal family rankings.\"\n  ]\n}",
+            "type": "output_text"
+          }
+        ],
+        "id": "msg_00c38cf6ab433c91016b0df5e719ec87d2b81e5fcf582ce36e",
+        "phase": "final_answer",
+        "role": "assistant",
+        "status": "completed",
+        "type": "message"
+      }
+    ],
+    "parallel_tool_calls": true,
+    "presence_penalty": 0.0,
+    "previous_response_id": null,
+    "prompt_cache_key": null,
+    "prompt_cache_retention": "24h",
+    "reasoning": {
+      "context": "all_turns",
+      "effort": "low",
+      "mode": "standard",
+      "summary": null
+    },
+    "safety_identifier": null,
+    "service_tier": "default",
+    "status": "completed",
+    "store": false,
+    "temperature": 1.0,
+    "text": {
+      "format": {
+        "type": "json_object"
+      },
+      "verbosity": "medium"
+    },
+    "tool_choice": "auto",
+    "tool_usage": {
+      "image_gen": {
+        "input_tokens": 0,
+        "input_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 0
+        },
+        "output_tokens": 0,
+        "output_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 0
+        },
+        "total_tokens": 0
+      },
+      "web_search": {
+        "num_requests": 0
+      }
+    },
+    "tools": [],
+    "top_logprobs": 0,
+    "top_p": 1.0,
+    "truncation": "disabled",
+    "usage": {
+      "input_tokens": 526,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 1451,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1977
+    },
+    "user": null,
+    "metadata": {}
+  }
+}

@@ -1,0 +1,219 @@
+{
+  "schema_version": "1.0",
+  "study_id": "cs5063_llm_experimental_design_v2",
+  "experiment_id": "P04__openai_gpt_6_luna__structured__r02",
+  "paper_id": "P04",
+  "input_status": "approved_for_generation",
+  "model_name": "openai_gpt_6_luna",
+  "provider": "openai",
+  "model_id_requested": "gpt-6-luna",
+  "prompt_condition": "structured",
+  "run_number": 2,
+  "generation_parameters": {
+    "temperature": null,
+    "response_format": "json_object",
+    "max_output_tokens": 1800,
+    "timeout_seconds": 120,
+    "max_retries": 2
+  },
+  "config_sha256": "16703829d70d36f2161e7e183fceb2311ac48d760837e53a0d78bfd3f6b15823",
+  "input_sha256": "948c9fabe36d81ed4cb6aefd1cd2059050fd00bc63b9e2a4d1fabc4d34f8c38e",
+  "prompt_sha256": "75bae6737e77c2881bc292e9e7785d0329cb928b265269baf4615032d42ab9e6",
+  "system_prompt": "You are a senior machine-learning researcher. Propose a scientifically defensible experimental design using only the supplied research context. Do not claim that an unstated published choice is known. State assumptions and avoid inventing evidence. Return only valid JSON matching the supplied schema.",
+  "user_prompt": "RESEARCH CONTEXT\npaper_id: P04\nresearch_problem: Efficient classification of small tabular datasets.\nmethod_context: A prior-data fitted Transformer learns from synthetic tasks sampled from structural causal models and Bayesian neural networks. Labeled context and unlabeled query features are processed in a forward pass without task-specific gradient updates.\n\nINSTRUCTIONS\nPropose an experimental setup by completing this ordered checklist:\n1. Recommend suitable datasets and justify suitability.\n2. Recommend baseline models and justify the comparison.\n3. Choose evaluation metrics and justify their fit to the task.\n4. Specify data splitting and validation while preventing leakage.\n5. Specify statistical methods, uncertainty, and repeated runs.\n6. Specify reproducibility requirements.\n7. List assumptions and risks.\n\nOUTPUT JSON SCHEMA\n{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"paper_id\":{\"type\":\"string\"},\"datasets\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"recommendations\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"justification\":{\"type\":\"string\"}},\"required\":[\"recommendations\",\"justification\"]},\"baselines\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"recommendations\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"justification\":{\"type\":\"string\"}},\"required\":[\"recommendations\",\"justification\"]},\"metrics\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"recommendations\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"justification\":{\"type\":\"string\"}},\"required\":[\"recommendations\",\"justification\"]},\"data_splitting\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"recommendations\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"justification\":{\"type\":\"string\"}},\"required\":[\"recommendations\",\"justification\"]},\"statistical_methods\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"recommendations\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"justification\":{\"type\":\"string\"}},\"required\":[\"recommendations\",\"justification\"]},\"reproducibility\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"recommendations\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"justification\":{\"type\":\"string\"}},\"required\":[\"recommendations\",\"justification\"]},\"assumptions\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"risks\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}}},\"required\":[\"paper_id\",\"datasets\",\"baselines\",\"metrics\",\"data_splitting\",\"statistical_methods\",\"reproducibility\",\"assumptions\",\"risks\"]}",
+  "started_at_utc": "2026-11-30T22:26:33.216459Z",
+  "attempts": [
+    {
+      "attempt": 1,
+      "started_at_utc": "2026-11-30T22:26:33.216473Z",
+      "status": "success"
+    }
+  ],
+  "status": "success",
+  "completed_at_utc": "2026-11-30T22:26:44.671276Z",
+  "provider_request_id": "resp_01b3341e6aa9096f016b0df819342887d2a57d8cf892d8f4b6",
+  "model_id_returned": "gpt-6-luna",
+  "latency_seconds": 11.4537,
+  "input_tokens": 570,
+  "output_tokens": 1437,
+  "estimated_cost_usd": 0.0007755,
+  "raw_text": "{\n  \"paper_id\": \"P04\",\n  \"datasets\": {\n    \"recommendations\": [\n      \"Use public, small-to-medium tabular classification datasets from established repositories such as OpenML or the UCI Machine Learning Repository, selecting datasets with documented features, labels, and sample counts.\",\n      \"Include binary and multiclass tasks, and include both numeric-only and mixed numeric/categorical feature sets where feasible.\",\n      \"Define dataset inclusion criteria in advance, including minimum class counts for stratified evaluation, and report the full dataset list and exclusions.\"\n    ],\n    \"justification\": \"These datasets directly test classification on small tabular data and can probe variation in feature types, class structure, and sample size. No particular benchmark suite is specified in the supplied context, so dataset choice should be preregistered and reported rather than presented as a known choice from the prior work.\"\n  },\n  \"baselines\": {\n    \"recommendations\": [\n      \"Regularized logistic regression, with preprocessing and regularization tuned using training data only.\",\n      \"Random forest and gradient-boosted decision trees, using a clearly identified implementation and training-only hyperparameter selection.\",\n      \"A support vector machine with a suitable kernel, with scaling and hyperparameters selected within training data.\",\n      \"A conventional multilayer perceptron trained on the labeled training data.\",\n      \"A simple majority-class classifier as a reference point.\",\n      \"Where feasible, a gradient-based version of the proposed Transformer or a comparable neural model trained separately per task, to isolate the value of forward-pass adaptation without task-specific updates.\"\n    ],\n    \"justification\": \"The set spans simple, neural, and tree-based approaches that are relevant to tabular classification and provides both a minimal reference and competitive alternatives. Comparing against a task-trained neural model can help distinguish the proposed use of prior fitting and in-context prediction from ordinary task-specific optimization; this comparison is conditional on implementing it fairly.\"\n  },\n  \"metrics\": {\n    \"recommendations\": [\n      \"Balanced accuracy as the primary metric, with ordinary accuracy reported alongside it.\",\n      \"Macro-averaged F1 for class-wise performance.\",\n      \"Multiclass log loss or cross-entropy, computed from predicted probabilities, when probabilities are available.\",\n      \"Inference latency and peak memory under a prespecified hardware and batch protocol, reported separately from predictive quality.\"\n    ],\n    \"justification\": \"Balanced accuracy and macro-F1 reduce the influence of class imbalance, while accuracy remains interpretable. Probability-sensitive loss evaluates predictive confidence when the model exposes probabilities. Runtime and memory are relevant to the efficiency goal, but should not replace predictive metrics and require controlled measurement conditions.\"\n  },\n  \"data_splitting\": {\n    \"recommendations\": [\n      \"Use stratified train/validation/test splits where class counts permit; otherwise use repeated stratified cross-validation or document a justified alternative.\",\n      \"Keep the final test partition untouched during model selection, preprocessing decisions, and threshold selection.\",\n      \"Fit imputation, scaling, categorical encoding, feature selection, and any resampling using training data only, applying the fitted transformations to validation and test data.\",\n      \"Tune baselines on training/validation data using nested cross-validation or an equivalent procedure, and use the same outer evaluation partitions for all methods.\",\n      \"For the Transformer, form labeled context and unlabeled query examples only from the training partition during fitting; at evaluation, use context examples from the permitted training or evaluation context protocol and score only held-out queries. State this protocol explicitly and ensure query labels are never supplied.\",\n      \"If multiple rows come from the same entity, group splits by entity; if time ordering is meaningful, use a temporal split rather than random splitting.\"\n    ],\n    \"justification\": \"These procedures prevent preprocessing, model selection, or context construction from exposing held-out labels or information. A common outer split enables paired comparisons. The appropriate context protocol depends on the intended deployment setting and is not specified in the supplied context.\"\n  },\n  \"statistical_methods\": {\n    \"recommendations\": [\n      \"Repeat evaluation across prespecified split seeds, or use repeated outer cross-validation when dataset size makes a single split unstable.\",\n      \"Report per-dataset results, aggregate results across datasets, and uncertainty intervals for both; distinguish variability across splits from variability across training seeds.\",\n      \"Use paired comparisons on identical dataset-split units, with a paired permutation test or Wilcoxon signed-rank test as an option, and report effect sizes and confidence intervals.\",\n      \"Correct for multiple comparisons when making claims across several baselines or metrics, and treat datasetsâ€”not individual rowsâ€”as the primary units for cross-dataset inference.\"\n    ],\n    \"justification\": \"Small datasets can yield substantial split-to-split variability. Paired evaluation improves comparability, while explicit uncertainty and multiplicity handling limit overinterpretation. The number of repetitions and any test should be selected before inspecting results and reported transparently.\"\n  },\n  \"reproducibility\": {\n    \"recommendations\": [\n      \"Publish dataset identifiers, versions, retrieval dates, inclusion and exclusion rules, split indices, and preprocessing code.\",\n      \"Record model architecture, prior-fitting data generation and structural causal model/Bayesian neural network settings to the extent available, optimization details, context/query protocol, and all hyperparameter search spaces.\",\n      \"Specify software and library versions, hardware, random seeds, runtime measurement procedure, and stopping rules.\",\n      \"Release code and configuration files sufficient to reproduce training, evaluation, and statistical analysis, subject to dataset licensing and availability.\",\n      \"Report failed runs, computational budgets, and deviations from the prespecified protocol.\"\n    ],\n    \"justification\": \"The method depends on synthetic task generation and a specific inference protocol, so these details are necessary to interpret and reproduce results. The supplied context does not provide their settings; they must be documented rather than inferred.\"\n  },\n  \"assumptions\": [\n    \"The target use case is classification on small tabular datasets, and public datasets representative of that use case are available.\",\n    \"The proposed model can produce class predictions and, for probability-sensitive metrics, calibrated or otherwise usable class probabilities.\",\n    \"A deployment-relevant context/query protocol can be defined without exposing query labels.\",\n    \"Baseline implementations can be tuned within comparable compute and information constraints.\"\n  ],\n  \"risks\": [\n    \"Public benchmark datasets may not represent the intended deployment distribution, and repeated use may encourage benchmark overfitting.\",\n    \"Small sample sizes and rare classes can make estimates unstable or make stratified splits infeasible.\",\n    \"Differences in preprocessing, hyperparameter-search budgets, or access to context examples can confound method comparisons.\",\n    \"Prior fitting on synthetic tasks may not transfer to real datasets with distribution shift, unusual missingness, or feature semantics absent from the synthetic generator.\",\n    \"Efficiency measurements can be hardware- and implementation-dependent and may omit prior-fitting costs unless training and inference costs are reported separately.\",\n    \"Dataset duplicates, entity overlap, temporal dependence, or preprocessing leakage can invalidate nominally held-out evaluation.\"\n  ]\n}",
+  "parsed_response": {
+    "paper_id": "P04",
+    "datasets": {
+      "recommendations": [
+        "Use public, small-to-medium tabular classification datasets from established repositories such as OpenML or the UCI Machine Learning Repository, selecting datasets with documented features, labels, and sample counts.",
+        "Include binary and multiclass tasks, and include both numeric-only and mixed numeric/categorical feature sets where feasible.",
+        "Define dataset inclusion criteria in advance, including minimum class counts for stratified evaluation, and report the full dataset list and exclusions."
+      ],
+      "justification": "These datasets directly test classification on small tabular data and can probe variation in feature types, class structure, and sample size. No particular benchmark suite is specified in the supplied context, so dataset choice should be preregistered and reported rather than presented as a known choice from the prior work."
+    },
+    "baselines": {
+      "recommendations": [
+        "Regularized logistic regression, with preprocessing and regularization tuned using training data only.",
+        "Random forest and gradient-boosted decision trees, using a clearly identified implementation and training-only hyperparameter selection.",
+        "A support vector machine with a suitable kernel, with scaling and hyperparameters selected within training data.",
+        "A conventional multilayer perceptron trained on the labeled training data.",
+        "A simple majority-class classifier as a reference point.",
+        "Where feasible, a gradient-based version of the proposed Transformer or a comparable neural model trained separately per task, to isolate the value of forward-pass adaptation without task-specific updates."
+      ],
+      "justification": "The set spans simple, neural, and tree-based approaches that are relevant to tabular classification and provides both a minimal reference and competitive alternatives. Comparing against a task-trained neural model can help distinguish the proposed use of prior fitting and in-context prediction from ordinary task-specific optimization; this comparison is conditional on implementing it fairly."
+    },
+    "metrics": {
+      "recommendations": [
+        "Balanced accuracy as the primary metric, with ordinary accuracy reported alongside it.",
+        "Macro-averaged F1 for class-wise performance.",
+        "Multiclass log loss or cross-entropy, computed from predicted probabilities, when probabilities are available.",
+        "Inference latency and peak memory under a prespecified hardware and batch protocol, reported separately from predictive quality."
+      ],
+      "justification": "Balanced accuracy and macro-F1 reduce the influence of class imbalance, while accuracy remains interpretable. Probability-sensitive loss evaluates predictive confidence when the model exposes probabilities. Runtime and memory are relevant to the efficiency goal, but should not replace predictive metrics and require controlled measurement conditions."
+    },
+    "data_splitting": {
+      "recommendations": [
+        "Use stratified train/validation/test splits where class counts permit; otherwise use repeated stratified cross-validation or document a justified alternative.",
+        "Keep the final test partition untouched during model selection, preprocessing decisions, and threshold selection.",
+        "Fit imputation, scaling, categorical encoding, feature selection, and any resampling using training data only, applying the fitted transformations to validation and test data.",
+        "Tune baselines on training/validation data using nested cross-validation or an equivalent procedure, and use the same outer evaluation partitions for all methods.",
+        "For the Transformer, form labeled context and unlabeled query examples only from the training partition during fitting; at evaluation, use context examples from the permitted training or evaluation context protocol and score only held-out queries. State this protocol explicitly and ensure query labels are never supplied.",
+        "If multiple rows come from the same entity, group splits by entity; if time ordering is meaningful, use a temporal split rather than random splitting."
+      ],
+      "justification": "These procedures prevent preprocessing, model selection, or context construction from exposing held-out labels or information. A common outer split enables paired comparisons. The appropriate context protocol depends on the intended deployment setting and is not specified in the supplied context."
+    },
+    "statistical_methods": {
+      "recommendations": [
+        "Repeat evaluation across prespecified split seeds, or use repeated outer cross-validation when dataset size makes a single split unstable.",
+        "Report per-dataset results, aggregate results across datasets, and uncertainty intervals for both; distinguish variability across splits from variability across training seeds.",
+        "Use paired comparisons on identical dataset-split units, with a paired permutation test or Wilcoxon signed-rank test as an option, and report effect sizes and confidence intervals.",
+        "Correct for multiple comparisons when making claims across several baselines or metrics, and treat datasetsâ€”not individual rowsâ€”as the primary units for cross-dataset inference."
+      ],
+      "justification": "Small datasets can yield substantial split-to-split variability. Paired evaluation improves comparability, while explicit uncertainty and multiplicity handling limit overinterpretation. The number of repetitions and any test should be selected before inspecting results and reported transparently."
+    },
+    "reproducibility": {
+      "recommendations": [
+        "Publish dataset identifiers, versions, retrieval dates, inclusion and exclusion rules, split indices, and preprocessing code.",
+        "Record model architecture, prior-fitting data generation and structural causal model/Bayesian neural network settings to the extent available, optimization details, context/query protocol, and all hyperparameter search spaces.",
+        "Specify software and library versions, hardware, random seeds, runtime measurement procedure, and stopping rules.",
+        "Release code and configuration files sufficient to reproduce training, evaluation, and statistical analysis, subject to dataset licensing and availability.",
+        "Report failed runs, computational budgets, and deviations from the prespecified protocol."
+      ],
+      "justification": "The method depends on synthetic task generation and a specific inference protocol, so these details are necessary to interpret and reproduce results. The supplied context does not provide their settings; they must be documented rather than inferred."
+    },
+    "assumptions": [
+      "The target use case is classification on small tabular datasets, and public datasets representative of that use case are available.",
+      "The proposed model can produce class predictions and, for probability-sensitive metrics, calibrated or otherwise usable class probabilities.",
+      "A deployment-relevant context/query protocol can be defined without exposing query labels.",
+      "Baseline implementations can be tuned within comparable compute and information constraints."
+    ],
+    "risks": [
+      "Public benchmark datasets may not represent the intended deployment distribution, and repeated use may encourage benchmark overfitting.",
+      "Small sample sizes and rare classes can make estimates unstable or make stratified splits infeasible.",
+      "Differences in preprocessing, hyperparameter-search budgets, or access to context examples can confound method comparisons.",
+      "Prior fitting on synthetic tasks may not transfer to real datasets with distribution shift, unusual missingness, or feature semantics absent from the synthetic generator.",
+      "Efficiency measurements can be hardware- and implementation-dependent and may omit prior-fitting costs unless training and inference costs are reported separately.",
+      "Dataset duplicates, entity overlap, temporal dependence, or preprocessing leakage can invalidate nominally held-out evaluation."
+    ]
+  },
+  "raw_provider_response": {
+    "access_programs": null,
+    "background": false,
+    "billing": {
+      "payer": "developer"
+    },
+    "completed_at": 1796077604,
+    "created_at": 1796077593,
+    "error": null,
+    "frequency_penalty": 0.0,
+    "id": "resp_01b3341e6aa9096f016b0df819342887d2a57d8cf892d8f4b6",
+    "image": {
+      "context_compression": "disabled"
+    },
+    "incomplete_details": null,
+    "input_transformations": [],
+    "instructions": null,
+    "max_output_tokens": 1800,
+    "max_tool_calls": null,
+    "model": "gpt-6-luna",
+    "moderation": null,
+    "object": "response",
+    "output": [
+      {
+        "content": [
+          {
+            "annotations": [],
+            "logprobs": [],
+            "text": "{\n  \"paper_id\": \"P04\",\n  \"datasets\": {\n    \"recommendations\": [\n      \"Use public, small-to-medium tabular classification datasets from established repositories such as OpenML or the UCI Machine Learning Repository, selecting datasets with documented features, labels, and sample counts.\",\n      \"Include binary and multiclass tasks, and include both numeric-only and mixed numeric/categorical feature sets where feasible.\",\n      \"Define dataset inclusion criteria in advance, including minimum class counts for stratified evaluation, and report the full dataset list and exclusions.\"\n    ],\n    \"justification\": \"These datasets directly test classification on small tabular data and can probe variation in feature types, class structure, and sample size. No particular benchmark suite is specified in the supplied context, so dataset choice should be preregistered and reported rather than presented as a known choice from the prior work.\"\n  },\n  \"baselines\": {\n    \"recommendations\": [\n      \"Regularized logistic regression, with preprocessing and regularization tuned using training data only.\",\n      \"Random forest and gradient-boosted decision trees, using a clearly identified implementation and training-only hyperparameter selection.\",\n      \"A support vector machine with a suitable kernel, with scaling and hyperparameters selected within training data.\",\n      \"A conventional multilayer perceptron trained on the labeled training data.\",\n      \"A simple majority-class classifier as a reference point.\",\n      \"Where feasible, a gradient-based version of the proposed Transformer or a comparable neural model trained separately per task, to isolate the value of forward-pass adaptation without task-specific updates.\"\n    ],\n    \"justification\": \"The set spans simple, neural, and tree-based approaches that are relevant to tabular classification and provides both a minimal reference and competitive alternatives. Comparing against a task-trained neural model can help distinguish the proposed use of prior fitting and in-context prediction from ordinary task-specific optimization; this comparison is conditional on implementing it fairly.\"\n  },\n  \"metrics\": {\n    \"recommendations\": [\n      \"Balanced accuracy as the primary metric, with ordinary accuracy reported alongside it.\",\n      \"Macro-averaged F1 for class-wise performance.\",\n      \"Multiclass log loss or cross-entropy, computed from predicted probabilities, when probabilities are available.\",\n      \"Inference latency and peak memory under a prespecified hardware and batch protocol, reported separately from predictive quality.\"\n    ],\n    \"justification\": \"Balanced accuracy and macro-F1 reduce the influence of class imbalance, while accuracy remains interpretable. Probability-sensitive loss evaluates predictive confidence when the model exposes probabilities. Runtime and memory are relevant to the efficiency goal, but should not replace predictive metrics and require controlled measurement conditions.\"\n  },\n  \"data_splitting\": {\n    \"recommendations\": [\n      \"Use stratified train/validation/test splits where class counts permit; otherwise use repeated stratified cross-validation or document a justified alternative.\",\n      \"Keep the final test partition untouched during model selection, preprocessing decisions, and threshold selection.\",\n      \"Fit imputation, scaling, categorical encoding, feature selection, and any resampling using training data only, applying the fitted transformations to validation and test data.\",\n      \"Tune baselines on training/validation data using nested cross-validation or an equivalent procedure, and use the same outer evaluation partitions for all methods.\",\n      \"For the Transformer, form labeled context and unlabeled query examples only from the training partition during fitting; at evaluation, use context examples from the permitted training or evaluation context protocol and score only held-out queries. State this protocol explicitly and ensure query labels are never supplied.\",\n      \"If multiple rows come from the same entity, group splits by entity; if time ordering is meaningful, use a temporal split rather than random splitting.\"\n    ],\n    \"justification\": \"These procedures prevent preprocessing, model selection, or context construction from exposing held-out labels or information. A common outer split enables paired comparisons. The appropriate context protocol depends on the intended deployment setting and is not specified in the supplied context.\"\n  },\n  \"statistical_methods\": {\n    \"recommendations\": [\n      \"Repeat evaluation across prespecified split seeds, or use repeated outer cross-validation when dataset size makes a single split unstable.\",\n      \"Report per-dataset results, aggregate results across datasets, and uncertainty intervals for both; distinguish variability across splits from variability across training seeds.\",\n      \"Use paired comparisons on identical dataset-split units, with a paired permutation test or Wilcoxon signed-rank test as an option, and report effect sizes and confidence intervals.\",\n      \"Correct for multiple comparisons when making claims across several baselines or metrics, and treat datasetsâ€”not individual rowsâ€”as the primary units for cross-dataset inference.\"\n    ],\n    \"justification\": \"Small datasets can yield substantial split-to-split variability. Paired evaluation improves comparability, while explicit uncertainty and multiplicity handling limit overinterpretation. The number of repetitions and any test should be selected before inspecting results and reported transparently.\"\n  },\n  \"reproducibility\": {\n    \"recommendations\": [\n      \"Publish dataset identifiers, versions, retrieval dates, inclusion and exclusion rules, split indices, and preprocessing code.\",\n      \"Record model architecture, prior-fitting data generation and structural causal model/Bayesian neural network settings to the extent available, optimization details, context/query protocol, and all hyperparameter search spaces.\",\n      \"Specify software and library versions, hardware, random seeds, runtime measurement procedure, and stopping rules.\",\n      \"Release code and configuration files sufficient to reproduce training, evaluation, and statistical analysis, subject to dataset licensing and availability.\",\n      \"Report failed runs, computational budgets, and deviations from the prespecified protocol.\"\n    ],\n    \"justification\": \"The method depends on synthetic task generation and a specific inference protocol, so these details are necessary to interpret and reproduce results. The supplied context does not provide their settings; they must be documented rather than inferred.\"\n  },\n  \"assumptions\": [\n    \"The target use case is classification on small tabular datasets, and public datasets representative of that use case are available.\",\n    \"The proposed model can produce class predictions and, for probability-sensitive metrics, calibrated or otherwise usable class probabilities.\",\n    \"A deployment-relevant context/query protocol can be defined without exposing query labels.\",\n    \"Baseline implementations can be tuned within comparable compute and information constraints.\"\n  ],\n  \"risks\": [\n    \"Public benchmark datasets may not represent the intended deployment distribution, and repeated use may encourage benchmark overfitting.\",\n    \"Small sample sizes and rare classes can make estimates unstable or make stratified splits infeasible.\",\n    \"Differences in preprocessing, hyperparameter-search budgets, or access to context examples can confound method comparisons.\",\n    \"Prior fitting on synthetic tasks may not transfer to real datasets with distribution shift, unusual missingness, or feature semantics absent from the synthetic generator.\",\n    \"Efficiency measurements can be hardware- and implementation-dependent and may omit prior-fitting costs unless training and inference costs are reported separately.\",\n    \"Dataset duplicates, entity overlap, temporal dependence, or preprocessing leakage can invalidate nominally held-out evaluation.\"\n  ]\n}",
+            "type": "output_text"
+          }
+        ],
+        "id": "msg_01b3341e6aa9096f016b0df819ba7087d28076fd0e60a76917",
+        "phase": "final_answer",
+        "role": "assistant",
+        "status": "completed",
+        "type": "message"
+      }
+    ],
+    "parallel_tool_calls": true,
+    "presence_penalty": 0.0,
+    "previous_response_id": null,
+    "prompt_cache_key": null,
+    "prompt_cache_retention": "24h",
+    "reasoning": {
+      "context": "all_turns",
+      "effort": "low",
+      "mode": "standard",
+      "summary": null
+    },
+    "safety_identifier": null,
+    "service_tier": "default",
+    "status": "completed",
+    "store": false,
+    "temperature": 1.0,
+    "text": {
+      "format": {
+        "type": "json_object"
+      },
+      "verbosity": "medium"
+    },
+    "tool_choice": "auto",
+    "tool_usage": {
+      "image_gen": {
+        "input_tokens": 0,
+        "input_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 0
+        },
+        "output_tokens": 0,
+        "output_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 0
+        },
+        "total_tokens": 0
+      },
+      "web_search": {
+        "num_requests": 0
+      }
+    },
+    "tools": [],
+    "top_logprobs": 0,
+    "top_p": 0.98,
+    "truncation": "disabled",
+    "usage": {
+      "input_tokens": 570,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 1437,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 2007
+    },
+    "user": null,
+    "metadata": {}
+  }
+}

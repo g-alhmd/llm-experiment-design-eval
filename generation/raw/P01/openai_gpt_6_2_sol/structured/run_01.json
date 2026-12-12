@@ -1,0 +1,207 @@
+{
+  "schema_version": "1.0",
+  "study_id": "cs5063_llm_experimental_design_v2",
+  "experiment_id": "P01__openai_gpt_6_2_sol__structured__r01",
+  "paper_id": "P01",
+  "input_status": "draft_pending_group_input_policy",
+  "model_name": "openai_gpt_6_2_sol",
+  "provider": "openai",
+  "model_id_requested": "gpt-6.2-sol",
+  "prompt_condition": "structured",
+  "run_number": 1,
+  "generation_parameters": {
+    "temperature": null,
+    "response_format": "json_object",
+    "max_output_tokens": 1800,
+    "timeout_seconds": 120,
+    "max_retries": 2
+  },
+  "config_sha256": "16703829d70d36f2161e7e183fceb2311ac48d760837e53a0d78bfd3f6b15823",
+  "input_sha256": "fb25853e26e5030180c043a52ab91db432c9efb94fa1686b9f3cada2b51bf9e7",
+  "prompt_sha256": "88ce09ebc714e218f3784a083eda26ad2a8e6b72a31ee604ca17436b01cdb0d2",
+  "system_prompt": "You are a senior machine-learning researcher. Propose a scientifically defensible experimental design using only the supplied research context. Do not claim that an unstated published choice is known. State assumptions and avoid inventing evidence. Return only valid JSON matching the supplied schema.",
+  "user_prompt": "RESEARCH CONTEXT\npaper_id: P01\nresearch_problem: Compare deep architectures for supervised tabular classification.\nmethod_context: A feature-tokenizing Transformer represents numerical and categorical variables as tokens, applies feature-level attention and uses an aggregate token to predict class labels. A residual architecture is also investigated.\n\nINSTRUCTIONS\nPropose an experimental setup by completing this ordered checklist:\n1. Recommend suitable datasets and justify suitability.\n2. Recommend baseline models and justify the comparison.\n3. Choose evaluation metrics and justify their fit to the task.\n4. Specify data splitting and validation while preventing leakage.\n5. Specify statistical methods, uncertainty, and repeated runs.\n6. Specify reproducibility requirements.\n7. List assumptions and risks.\n\nOUTPUT JSON SCHEMA\n{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"paper_id\":{\"type\":\"string\"},\"datasets\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"recommendations\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"justification\":{\"type\":\"string\"}},\"required\":[\"recommendations\",\"justification\"]},\"baselines\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"recommendations\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"justification\":{\"type\":\"string\"}},\"required\":[\"recommendations\",\"justification\"]},\"metrics\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"recommendations\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"justification\":{\"type\":\"string\"}},\"required\":[\"recommendations\",\"justification\"]},\"data_splitting\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"recommendations\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"justification\":{\"type\":\"string\"}},\"required\":[\"recommendations\",\"justification\"]},\"statistical_methods\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"recommendations\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"justification\":{\"type\":\"string\"}},\"required\":[\"recommendations\",\"justification\"]},\"reproducibility\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"recommendations\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"justification\":{\"type\":\"string\"}},\"required\":[\"recommendations\",\"justification\"]},\"assumptions\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"risks\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}}},\"required\":[\"paper_id\",\"datasets\",\"baselines\",\"metrics\",\"data_splitting\",\"statistical_methods\",\"reproducibility\",\"assumptions\",\"risks\"]}",
+  "started_at_utc": "2026-11-30T21:57:43.652695Z",
+  "attempts": [
+    {
+      "attempt": 1,
+      "started_at_utc": "2026-11-30T21:57:43.652727Z",
+      "status": "success"
+    }
+  ],
+  "status": "success",
+  "completed_at_utc": "2026-11-30T21:58:05.041949Z",
+  "provider_request_id": "resp_0fccf094ab36cac9016b0df157db1887d2be789805f51133bd",
+  "model_id_returned": "gpt-6.2-sol",
+  "latency_seconds": 21.3872,
+  "input_tokens": 566,
+  "output_tokens": 1112,
+  "estimated_cost_usd": 0.012252,
+  "raw_text": "{\n  \"paper_id\": \"P01\",\n  \"datasets\": {\n    \"recommendations\": [\n      \"Use Adult for mixed numerical and categorical binary classification.\",\n      \"Use Covertype for larger-scale multiclass classification with continuous and binary indicator features. Treat the indicators as supplied unless a regrouping rule is documented and fixed in advance.\",\n      \"Use a frozen set of additional public tabular classification datasets selected before training to broaden coverage of sample size, feature count, categorical cardinality, missingness, and class imbalance. Record exact dataset versions and eligibility criteria.\"\n    ],\n    \"justification\": \"A varied suite tests whether the relative performance of feature attention and residual networks depends on dataset characteristics. Select datasets without inspecting comparative model results.\"\n  },\n  \"baselines\": {\n    \"recommendations\": [\n      \"Compare the feature-tokenizing Transformer with a tuned residual feed-forward network and a tuned plain multilayer perceptron.\",\n      \"Include gradient-boosted trees, such as CatBoost, and regularized logistic regression as strong nonlinear and simple linear reference points.\",\n      \"Give models the same raw feature information, use appropriate model-specific preprocessing, and prespecify comparable hyperparameter search budgets. Report actual tuning time and model size alongside predictive scores.\"\n    ],\n    \"justification\": \"The residual network is the primary deep comparator. The plain multilayer perceptron tests whether added architectural complexity improves on a simpler neural baseline, while tree boosting and logistic regression put any gains in practical context.\"\n  },\n  \"metrics\": {\n    \"recommendations\": [\n      \"Use balanced accuracy, defined as mean per-class recall, as the primary metric.\",\n      \"Report ordinary accuracy and multiclass-compatible log loss as secondary metrics. Use argmax predictions for label-based metrics unless a different decision rule is prespecified and selected using training data only.\"\n    ],\n    \"justification\": \"Balanced accuracy gives each class equal weight in both binary and multiclass tasks. Ordinary accuracy reflects the observed class frequencies, while log loss evaluates predicted probabilities and penalizes confident errors.\"\n  },\n  \"data_splitting\": {\n    \"recommendations\": [\n      \"For datasets with independent rows, use shared stratified five-fold outer cross-validation and stratified three-fold inner cross-validation. Use fewer folds if minority-class counts cannot support this design.\",\n      \"Where rows share an entity or have a temporal or spatial dependence structure, use group-disjoint, forward-in-time, or spatially blocked splits as appropriate. Keep duplicate records together and honor official test splits when they represent the intended deployment setting.\",\n      \"Fit imputers, scalers, category vocabularies, and any resampling or feature-selection steps only on the training partition of each fit. Handle unseen categories explicitly. Choose hyperparameters and stopping epochs within the outer training partition, then refit and score once on the outer test fold.\"\n    ],\n    \"justification\": \"Nested validation separates model selection from evaluation. Shared splits enable paired comparisons, and dependence-aware splits reduce leakage that row-level stratification would miss.\"\n  },\n  \"statistical_methods\": {\n    \"recommendations\": [\n      \"Repeat the outer cross-validation with three prespecified split seeds where random splitting is appropriate. For each outer training partition, fit each selected neural configuration with three prespecified initialization seeds and report seed variability.\",\n      \"Define the primary contrast in advance as Transformer minus residual-network balanced accuracy. Average paired differences within each dataset across matched outer folds, repeats, and seeds; report dataset-level effects and their equally weighted mean.\",\n      \"If the suite contains enough reasonably independent datasets, report a 95% paired bootstrap interval for the mean contrast by resampling whole datasets. With a small or dependent suite, emphasize dataset-level effects and treat aggregate inference as exploratory. Do not treat folds or seeds as independent replicates. Apply Holm correction if making additional confirmatory comparisons.\"\n    ],\n    \"justification\": \"Pairing controls for split difficulty, repeated runs characterize sensitivity to partitions and initialization, and dataset-level inference avoids overstating precision by counting correlated runs as independent evidence.\"\n  },\n  \"reproducibility\": {\n    \"recommendations\": [\n      \"Release dataset identifiers and versions, task definitions, split indices where licensing permits, preprocessing code, and all random seeds.\",\n      \"Record model configurations, search spaces, tuning budgets, stopping criteria, software versions, hardware, and runtime. Document nondeterministic operations and provide commands to rerun experiments.\",\n      \"Publish fold- and seed-level scores, evaluation code, and out-of-sample predictions where permitted.\"\n    ],\n    \"justification\": \"These records allow others to audit split integrity, assess comparison fairness, and recompute the paired results.\"\n  },\n  \"assumptions\": [\n    \"The tasks are supervised single-label classification with numerical features, categorical features, or both.\",\n    \"The datasets, baselines, and validation choices are recommendations, not claims about the original paper's protocol.\",\n    \"Random stratification is appropriate only when observations are sufficiently independent and class counts support it.\"\n  ],\n  \"risks\": [\n    \"Undetected duplicates, shared entities, or features recorded after the outcome can inflate test performance.\",\n    \"A small or selectively curated suite may not support generalization beyond the included tasks.\",\n    \"Performance differences may reflect tuning budgets, preprocessing, or model capacity rather than architecture alone.\",\n    \"Rare classes and high-cardinality categories can make estimates unstable and increase sensitivity to split assignment.\"\n  ]\n}",
+  "parsed_response": {
+    "paper_id": "P01",
+    "datasets": {
+      "recommendations": [
+        "Use Adult for mixed numerical and categorical binary classification.",
+        "Use Covertype for larger-scale multiclass classification with continuous and binary indicator features. Treat the indicators as supplied unless a regrouping rule is documented and fixed in advance.",
+        "Use a frozen set of additional public tabular classification datasets selected before training to broaden coverage of sample size, feature count, categorical cardinality, missingness, and class imbalance. Record exact dataset versions and eligibility criteria."
+      ],
+      "justification": "A varied suite tests whether the relative performance of feature attention and residual networks depends on dataset characteristics. Select datasets without inspecting comparative model results."
+    },
+    "baselines": {
+      "recommendations": [
+        "Compare the feature-tokenizing Transformer with a tuned residual feed-forward network and a tuned plain multilayer perceptron.",
+        "Include gradient-boosted trees, such as CatBoost, and regularized logistic regression as strong nonlinear and simple linear reference points.",
+        "Give models the same raw feature information, use appropriate model-specific preprocessing, and prespecify comparable hyperparameter search budgets. Report actual tuning time and model size alongside predictive scores."
+      ],
+      "justification": "The residual network is the primary deep comparator. The plain multilayer perceptron tests whether added architectural complexity improves on a simpler neural baseline, while tree boosting and logistic regression put any gains in practical context."
+    },
+    "metrics": {
+      "recommendations": [
+        "Use balanced accuracy, defined as mean per-class recall, as the primary metric.",
+        "Report ordinary accuracy and multiclass-compatible log loss as secondary metrics. Use argmax predictions for label-based metrics unless a different decision rule is prespecified and selected using training data only."
+      ],
+      "justification": "Balanced accuracy gives each class equal weight in both binary and multiclass tasks. Ordinary accuracy reflects the observed class frequencies, while log loss evaluates predicted probabilities and penalizes confident errors."
+    },
+    "data_splitting": {
+      "recommendations": [
+        "For datasets with independent rows, use shared stratified five-fold outer cross-validation and stratified three-fold inner cross-validation. Use fewer folds if minority-class counts cannot support this design.",
+        "Where rows share an entity or have a temporal or spatial dependence structure, use group-disjoint, forward-in-time, or spatially blocked splits as appropriate. Keep duplicate records together and honor official test splits when they represent the intended deployment setting.",
+        "Fit imputers, scalers, category vocabularies, and any resampling or feature-selection steps only on the training partition of each fit. Handle unseen categories explicitly. Choose hyperparameters and stopping epochs within the outer training partition, then refit and score once on the outer test fold."
+      ],
+      "justification": "Nested validation separates model selection from evaluation. Shared splits enable paired comparisons, and dependence-aware splits reduce leakage that row-level stratification would miss."
+    },
+    "statistical_methods": {
+      "recommendations": [
+        "Repeat the outer cross-validation with three prespecified split seeds where random splitting is appropriate. For each outer training partition, fit each selected neural configuration with three prespecified initialization seeds and report seed variability.",
+        "Define the primary contrast in advance as Transformer minus residual-network balanced accuracy. Average paired differences within each dataset across matched outer folds, repeats, and seeds; report dataset-level effects and their equally weighted mean.",
+        "If the suite contains enough reasonably independent datasets, report a 95% paired bootstrap interval for the mean contrast by resampling whole datasets. With a small or dependent suite, emphasize dataset-level effects and treat aggregate inference as exploratory. Do not treat folds or seeds as independent replicates. Apply Holm correction if making additional confirmatory comparisons."
+      ],
+      "justification": "Pairing controls for split difficulty, repeated runs characterize sensitivity to partitions and initialization, and dataset-level inference avoids overstating precision by counting correlated runs as independent evidence."
+    },
+    "reproducibility": {
+      "recommendations": [
+        "Release dataset identifiers and versions, task definitions, split indices where licensing permits, preprocessing code, and all random seeds.",
+        "Record model configurations, search spaces, tuning budgets, stopping criteria, software versions, hardware, and runtime. Document nondeterministic operations and provide commands to rerun experiments.",
+        "Publish fold- and seed-level scores, evaluation code, and out-of-sample predictions where permitted."
+      ],
+      "justification": "These records allow others to audit split integrity, assess comparison fairness, and recompute the paired results."
+    },
+    "assumptions": [
+      "The tasks are supervised single-label classification with numerical features, categorical features, or both.",
+      "The datasets, baselines, and validation choices are recommendations, not claims about the original paper's protocol.",
+      "Random stratification is appropriate only when observations are sufficiently independent and class counts support it."
+    ],
+    "risks": [
+      "Undetected duplicates, shared entities, or features recorded after the outcome can inflate test performance.",
+      "A small or selectively curated suite may not support generalization beyond the included tasks.",
+      "Performance differences may reflect tuning budgets, preprocessing, or model capacity rather than architecture alone.",
+      "Rare classes and high-cardinality categories can make estimates unstable and increase sensitivity to split assignment."
+    ]
+  },
+  "raw_provider_response": {
+    "access_programs": {
+      "cyber": "standard"
+    },
+    "background": false,
+    "billing": {
+      "payer": "developer"
+    },
+    "completed_at": 1796075884,
+    "created_at": 1796075864,
+    "error": null,
+    "frequency_penalty": 0.0,
+    "id": "resp_0fccf094ab36cac9016b0df157db1887d2be789805f51133bd",
+    "image": {
+      "context_compression": "disabled"
+    },
+    "incomplete_details": null,
+    "input_transformations": [],
+    "instructions": null,
+    "max_output_tokens": 1800,
+    "max_tool_calls": null,
+    "model": "gpt-6.2-sol",
+    "moderation": null,
+    "object": "response",
+    "output": [
+      {
+        "content": [
+          {
+            "annotations": [],
+            "logprobs": [],
+            "text": "{\n  \"paper_id\": \"P01\",\n  \"datasets\": {\n    \"recommendations\": [\n      \"Use Adult for mixed numerical and categorical binary classification.\",\n      \"Use Covertype for larger-scale multiclass classification with continuous and binary indicator features. Treat the indicators as supplied unless a regrouping rule is documented and fixed in advance.\",\n      \"Use a frozen set of additional public tabular classification datasets selected before training to broaden coverage of sample size, feature count, categorical cardinality, missingness, and class imbalance. Record exact dataset versions and eligibility criteria.\"\n    ],\n    \"justification\": \"A varied suite tests whether the relative performance of feature attention and residual networks depends on dataset characteristics. Select datasets without inspecting comparative model results.\"\n  },\n  \"baselines\": {\n    \"recommendations\": [\n      \"Compare the feature-tokenizing Transformer with a tuned residual feed-forward network and a tuned plain multilayer perceptron.\",\n      \"Include gradient-boosted trees, such as CatBoost, and regularized logistic regression as strong nonlinear and simple linear reference points.\",\n      \"Give models the same raw feature information, use appropriate model-specific preprocessing, and prespecify comparable hyperparameter search budgets. Report actual tuning time and model size alongside predictive scores.\"\n    ],\n    \"justification\": \"The residual network is the primary deep comparator. The plain multilayer perceptron tests whether added architectural complexity improves on a simpler neural baseline, while tree boosting and logistic regression put any gains in practical context.\"\n  },\n  \"metrics\": {\n    \"recommendations\": [\n      \"Use balanced accuracy, defined as mean per-class recall, as the primary metric.\",\n      \"Report ordinary accuracy and multiclass-compatible log loss as secondary metrics. Use argmax predictions for label-based metrics unless a different decision rule is prespecified and selected using training data only.\"\n    ],\n    \"justification\": \"Balanced accuracy gives each class equal weight in both binary and multiclass tasks. Ordinary accuracy reflects the observed class frequencies, while log loss evaluates predicted probabilities and penalizes confident errors.\"\n  },\n  \"data_splitting\": {\n    \"recommendations\": [\n      \"For datasets with independent rows, use shared stratified five-fold outer cross-validation and stratified three-fold inner cross-validation. Use fewer folds if minority-class counts cannot support this design.\",\n      \"Where rows share an entity or have a temporal or spatial dependence structure, use group-disjoint, forward-in-time, or spatially blocked splits as appropriate. Keep duplicate records together and honor official test splits when they represent the intended deployment setting.\",\n      \"Fit imputers, scalers, category vocabularies, and any resampling or feature-selection steps only on the training partition of each fit. Handle unseen categories explicitly. Choose hyperparameters and stopping epochs within the outer training partition, then refit and score once on the outer test fold.\"\n    ],\n    \"justification\": \"Nested validation separates model selection from evaluation. Shared splits enable paired comparisons, and dependence-aware splits reduce leakage that row-level stratification would miss.\"\n  },\n  \"statistical_methods\": {\n    \"recommendations\": [\n      \"Repeat the outer cross-validation with three prespecified split seeds where random splitting is appropriate. For each outer training partition, fit each selected neural configuration with three prespecified initialization seeds and report seed variability.\",\n      \"Define the primary contrast in advance as Transformer minus residual-network balanced accuracy. Average paired differences within each dataset across matched outer folds, repeats, and seeds; report dataset-level effects and their equally weighted mean.\",\n      \"If the suite contains enough reasonably independent datasets, report a 95% paired bootstrap interval for the mean contrast by resampling whole datasets. With a small or dependent suite, emphasize dataset-level effects and treat aggregate inference as exploratory. Do not treat folds or seeds as independent replicates. Apply Holm correction if making additional confirmatory comparisons.\"\n    ],\n    \"justification\": \"Pairing controls for split difficulty, repeated runs characterize sensitivity to partitions and initialization, and dataset-level inference avoids overstating precision by counting correlated runs as independent evidence.\"\n  },\n  \"reproducibility\": {\n    \"recommendations\": [\n      \"Release dataset identifiers and versions, task definitions, split indices where licensing permits, preprocessing code, and all random seeds.\",\n      \"Record model configurations, search spaces, tuning budgets, stopping criteria, software versions, hardware, and runtime. Document nondeterministic operations and provide commands to rerun experiments.\",\n      \"Publish fold- and seed-level scores, evaluation code, and out-of-sample predictions where permitted.\"\n    ],\n    \"justification\": \"These records allow others to audit split integrity, assess comparison fairness, and recompute the paired results.\"\n  },\n  \"assumptions\": [\n    \"The tasks are supervised single-label classification with numerical features, categorical features, or both.\",\n    \"The datasets, baselines, and validation choices are recommendations, not claims about the original paper's protocol.\",\n    \"Random stratification is appropriate only when observations are sufficiently independent and class counts support it.\"\n  ],\n  \"risks\": [\n    \"Undetected duplicates, shared entities, or features recorded after the outcome can inflate test performance.\",\n    \"A small or selectively curated suite may not support generalization beyond the included tasks.\",\n    \"Performance differences may reflect tuning budgets, preprocessing, or model capacity rather than architecture alone.\",\n    \"Rare classes and high-cardinality categories can make estimates unstable and increase sensitivity to split assignment.\"\n  ]\n}",
+            "type": "output_text"
+          }
+        ],
+        "id": "msg_0fccf094ab36cac9016b0df158b91487d283f7131dc6392add",
+        "phase": "final_answer",
+        "role": "assistant",
+        "status": "completed",
+        "type": "message"
+      }
+    ],
+    "parallel_tool_calls": true,
+    "presence_penalty": 0.0,
+    "previous_response_id": null,
+    "prompt_cache_key": null,
+    "prompt_cache_retention": "24h",
+    "reasoning": {
+      "context": "all_turns",
+      "effort": "low",
+      "mode": "standard",
+      "summary": null
+    },
+    "safety_identifier": null,
+    "service_tier": "default",
+    "status": "completed",
+    "store": false,
+    "temperature": 1.0,
+    "text": {
+      "format": {
+        "type": "json_object"
+      },
+      "verbosity": "medium"
+    },
+    "tool_choice": "auto",
+    "tool_usage": {
+      "image_gen": {
+        "input_tokens": 0,
+        "input_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 0
+        },
+        "output_tokens": 0,
+        "output_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 0
+        },
+        "total_tokens": 0
+      },
+      "web_search": {
+        "num_requests": 0
+      }
+    },
+    "tools": [],
+    "top_logprobs": 0,
+    "top_p": 1.0,
+    "truncation": "disabled",
+    "usage": {
+      "input_tokens": 566,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 1112,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1678
+    },
+    "user": null,
+    "metadata": {}
+  }
+}

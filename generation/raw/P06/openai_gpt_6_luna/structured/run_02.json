@@ -1,0 +1,226 @@
+{
+  "schema_version": "1.0",
+  "study_id": "cs5063_llm_experimental_design_v2",
+  "experiment_id": "P06__openai_gpt_6_luna__structured__r02",
+  "paper_id": "P06",
+  "input_status": "approved_for_generation",
+  "model_name": "openai_gpt_6_luna",
+  "provider": "openai",
+  "model_id_requested": "gpt-6-luna",
+  "prompt_condition": "structured",
+  "run_number": 2,
+  "generation_parameters": {
+    "temperature": null,
+    "response_format": "json_object",
+    "max_output_tokens": 1800,
+    "timeout_seconds": 120,
+    "max_retries": 2
+  },
+  "config_sha256": "16703829d70d36f2161e7e183fceb2311ac48d760837e53a0d78bfd3f6b15823",
+  "input_sha256": "71bd5803fb139dc0548fb079aef451db4e4b80ac70c271d16730c18304bcdf26",
+  "prompt_sha256": "3f07eee0d449de48b30bb97ea97b375b251be1a0fa7ace978d63ca66e69ad18d",
+  "system_prompt": "You are a senior machine-learning researcher. Propose a scientifically defensible experimental design using only the supplied research context. Do not claim that an unstated published choice is known. State assumptions and avoid inventing evidence. Return only valid JSON matching the supplied schema.",
+  "user_prompt": "RESEARCH CONTEXT\npaper_id: P06\nresearch_problem: Improve prediction accuracy and efficiency on small tabular regression datasets.\nmethod_context: A Transformer attends across features and samples and is pretrained on synthetic tasks generated from structural causal models. Masked target prediction enables in-context inference of continuous targets from labeled examples.\n\nINSTRUCTIONS\nPropose an experimental setup by completing this ordered checklist:\n1. Recommend suitable datasets and justify suitability.\n2. Recommend baseline models and justify the comparison.\n3. Choose evaluation metrics and justify their fit to the task.\n4. Specify data splitting and validation while preventing leakage.\n5. Specify statistical methods, uncertainty, and repeated runs.\n6. Specify reproducibility requirements.\n7. List assumptions and risks.\n\nOUTPUT JSON SCHEMA\n{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"paper_id\":{\"type\":\"string\"},\"datasets\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"recommendations\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"justification\":{\"type\":\"string\"}},\"required\":[\"recommendations\",\"justification\"]},\"baselines\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"recommendations\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"justification\":{\"type\":\"string\"}},\"required\":[\"recommendations\",\"justification\"]},\"metrics\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"recommendations\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"justification\":{\"type\":\"string\"}},\"required\":[\"recommendations\",\"justification\"]},\"data_splitting\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"recommendations\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"justification\":{\"type\":\"string\"}},\"required\":[\"recommendations\",\"justification\"]},\"statistical_methods\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"recommendations\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"justification\":{\"type\":\"string\"}},\"required\":[\"recommendations\",\"justification\"]},\"reproducibility\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"recommendations\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"justification\":{\"type\":\"string\"}},\"required\":[\"recommendations\",\"justification\"]},\"assumptions\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"risks\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}}},\"required\":[\"paper_id\",\"datasets\",\"baselines\",\"metrics\",\"data_splitting\",\"statistical_methods\",\"reproducibility\",\"assumptions\",\"risks\"]}",
+  "started_at_utc": "2026-11-30T22:32:35.599557Z",
+  "attempts": [
+    {
+      "attempt": 1,
+      "started_at_utc": "2026-11-30T22:32:35.599569Z",
+      "status": "success"
+    }
+  ],
+  "status": "success",
+  "completed_at_utc": "2026-11-30T22:32:50.107206Z",
+  "provider_request_id": "resp_0309920e19b7731f016b0df983c06487d2b243b047f685dc86",
+  "model_id_returned": "gpt-6-luna",
+  "latency_seconds": 14.5067,
+  "input_tokens": 569,
+  "output_tokens": 1626,
+  "estimated_cost_usd": 0.0008699,
+  "raw_text": "{\n  \"paper_id\": \"P06\",\n  \"datasets\": {\n    \"recommendations\": [\n      \"Use a versioned collection of small tabular regression datasets from UCI or OpenML, including candidates such as Concrete Compressive Strength, Energy Efficiency, Yacht Hydrodynamics, and California Housing.\",\n      \"Include datasets spanning different sample sizes, feature counts, and target distributions; record dataset versions and apply prespecified inclusion criteria.\"\n    ],\n    \"justification\": \"These are candidate benchmarks for tabular regression, with several relatively small datasets suited to testing prediction from limited labeled examples. A collection rather than a single dataset makes results less dependent on one task. Their suitability and exact sizes should be verified against the chosen versions; these are recommendations, not asserted choices from the paper.\"\n  },\n  \"baselines\": {\n    \"recommendations\": [\n      \"Regularized linear regression, such as ridge regression, and a small multilayer perceptron.\",\n      \"Random Forest or Extra Trees.\",\n      \"Gradient-boosted trees, using a prespecified implementation such as XGBoost, LightGBM, or CatBoost.\",\n      \"A Gaussian process regressor where dataset size and computational budget permit.\",\n      \"A simple mean-prediction baseline.\",\n      \"The proposed pretrained Transformer, evaluated with the same available labeled training examples as the baselines.\"\n    ],\n    \"justification\": \"The set covers simple, neural, tree-ensemble, and probabilistic approaches commonly relevant to tabular regression, while the mean baseline checks basic predictive skill. Compare methods under clearly stated and reasonably comparable tuning and compute budgets; distinguish pretrained inference cost from any training or adaptation cost.\"\n  },\n  \"metrics\": {\n    \"recommendations\": [\n      \"Root mean squared error (RMSE) in the target's original units.\",\n      \"Mean absolute error (MAE) in the target's original units.\",\n      \"R-squared, reported alongside error metrics rather than as the sole measure.\",\n      \"Per-dataset normalized RMSE or a relative error against a prespecified training-only reference, for cross-dataset aggregation.\",\n      \"Inference time and peak memory, measured under a specified hardware and batching setup.\"\n    ],\n    \"justification\": \"RMSE emphasizes large errors, whereas MAE is more robust to outliers; original-unit values remain interpretable. R-squared provides a familiar variance-relative summary but can be unstable on small test sets. A prespecified normalized measure supports aggregation across different target scales. Runtime and memory address the efficiency objective and should be reported separately from predictive accuracy.\"\n  },\n  \"data_splitting\": {\n    \"recommendations\": [\n      \"Use repeated train/test partitions, with split seeds fixed and published; use grouped or temporal splits instead when observations have known group or time dependencies.\",\n      \"Within each outer training partition, perform hyperparameter selection using only inner validation data. Do not use the outer test partition for model selection, preprocessing choices, or early stopping.\",\n      \"Fit imputation, encoding, scaling, feature selection, and any target transformation using training data only; apply the fitted transformations to validation and test data.\",\n      \"For the Transformer, define labeled support examples and query examples within each outer training partition. Evaluate queries only on the held-out outer test partition, and never include their targets in context.\",\n      \"If labeled-context size is a study factor, prespecify several sizes and sample context examples only from the outer training partition.\"\n    ],\n    \"justification\": \"Nested selection and train-only preprocessing prevent test leakage and give a fair estimate after tuning. Explicit support/query separation matches the method's in-context prediction setting. Repeated partitions help characterize sensitivity to small-sample splits; the split strategy should respect any dependence structure in a dataset.\"\n  },\n  \"statistical_methods\": {\n    \"recommendations\": [\n      \"Report per-dataset results and paired differences between the proposed method and each baseline on identical outer splits.\",\n      \"Summarize across datasets with a macro-average of prespecified per-dataset scores, and report the distribution of dataset-level results rather than relying only on a pooled observation-level score.\",\n      \"Provide confidence intervals using a hierarchical bootstrap that resamples datasets and then outer splits, or clearly label intervals that quantify only split variability.\",\n      \"Use a paired nonparametric comparison, such as Wilcoxon signed-rank on dataset-level paired scores, with a stated multiple-comparison correction when testing several baselines.\",\n      \"Repeat stochastic training or inference runs with multiple declared seeds where applicable; report the number of runs and separate seed variability from split variability.\"\n    ],\n    \"justification\": \"Paired evaluation controls for differences in test examples, while dataset-level summaries avoid allowing larger datasets to dominate. Resampling at both dataset and split levels reflects two sources of uncertainty, though estimates remain limited by the number and selection of datasets. Statistical tests should complement effect sizes and intervals, not replace them.\"\n  },\n  \"reproducibility\": {\n    \"recommendations\": [\n      \"Publish dataset names, versions, sources, licenses where applicable, inclusion and exclusion rules, and preprocessing code.\",\n      \"Record all split indices, random seeds, software and library versions, hardware, and numerical precision.\",\n      \"Document model configurations, pretrained checkpoint provenance, tuning search spaces, stopping rules, and compute budgets for every method.\",\n      \"Report the exact context construction and prediction protocol, including labeled-context sizes and query batching.\",\n      \"Release evaluation code and, where redistribution is permitted, trained checkpoints or instructions to obtain them.\"\n    ],\n    \"justification\": \"These details are needed to reproduce both small-data splits and in-context evaluation, and to interpret efficiency measurements. The context does not specify checkpoint availability or licensing, so release plans must be stated conditionally.\"\n  },\n  \"assumptions\": [\n    \"The goal is supervised continuous-target regression on small tabular datasets, with prediction accuracy and inference efficiency both of interest.\",\n    \"The proposed dataset names are candidates only; the supplied context does not identify the paper's actual datasets, baselines, metrics, or split protocol.\",\n    \"A pretrained checkpoint or a reproducible way to construct the pretrained model is available for evaluation; if not, the experiment must separately describe and measure pretraining.\",\n    \"Dataset-specific dependence, missingness, and target characteristics will be inspected before finalizing split and preprocessing choices.\"\n  ],\n  \"risks\": [\n    \"Benchmark conclusions may depend strongly on which small datasets and dataset versions are selected.\",\n    \"Repeated random splits can overstate generalization when observations are grouped, spatially related, or temporally ordered.\",\n    \"Unequal tuning effort or compute budgets can bias comparisons, especially between pretrained models and models trained from scratch.\",\n    \"Small test partitions produce noisy metrics and can make rankings or significance tests unstable.\",\n    \"Pretraining data overlap with benchmark datasets, or use of test information during preprocessing or context construction, could cause leakage; provenance and access must be checked where possible.\",\n    \"Runtime comparisons may not transfer across hardware, software implementations, batching choices, or whether preprocessing and model loading are included.\"\n  ]\n}",
+  "parsed_response": {
+    "paper_id": "P06",
+    "datasets": {
+      "recommendations": [
+        "Use a versioned collection of small tabular regression datasets from UCI or OpenML, including candidates such as Concrete Compressive Strength, Energy Efficiency, Yacht Hydrodynamics, and California Housing.",
+        "Include datasets spanning different sample sizes, feature counts, and target distributions; record dataset versions and apply prespecified inclusion criteria."
+      ],
+      "justification": "These are candidate benchmarks for tabular regression, with several relatively small datasets suited to testing prediction from limited labeled examples. A collection rather than a single dataset makes results less dependent on one task. Their suitability and exact sizes should be verified against the chosen versions; these are recommendations, not asserted choices from the paper."
+    },
+    "baselines": {
+      "recommendations": [
+        "Regularized linear regression, such as ridge regression, and a small multilayer perceptron.",
+        "Random Forest or Extra Trees.",
+        "Gradient-boosted trees, using a prespecified implementation such as XGBoost, LightGBM, or CatBoost.",
+        "A Gaussian process regressor where dataset size and computational budget permit.",
+        "A simple mean-prediction baseline.",
+        "The proposed pretrained Transformer, evaluated with the same available labeled training examples as the baselines."
+      ],
+      "justification": "The set covers simple, neural, tree-ensemble, and probabilistic approaches commonly relevant to tabular regression, while the mean baseline checks basic predictive skill. Compare methods under clearly stated and reasonably comparable tuning and compute budgets; distinguish pretrained inference cost from any training or adaptation cost."
+    },
+    "metrics": {
+      "recommendations": [
+        "Root mean squared error (RMSE) in the target's original units.",
+        "Mean absolute error (MAE) in the target's original units.",
+        "R-squared, reported alongside error metrics rather than as the sole measure.",
+        "Per-dataset normalized RMSE or a relative error against a prespecified training-only reference, for cross-dataset aggregation.",
+        "Inference time and peak memory, measured under a specified hardware and batching setup."
+      ],
+      "justification": "RMSE emphasizes large errors, whereas MAE is more robust to outliers; original-unit values remain interpretable. R-squared provides a familiar variance-relative summary but can be unstable on small test sets. A prespecified normalized measure supports aggregation across different target scales. Runtime and memory address the efficiency objective and should be reported separately from predictive accuracy."
+    },
+    "data_splitting": {
+      "recommendations": [
+        "Use repeated train/test partitions, with split seeds fixed and published; use grouped or temporal splits instead when observations have known group or time dependencies.",
+        "Within each outer training partition, perform hyperparameter selection using only inner validation data. Do not use the outer test partition for model selection, preprocessing choices, or early stopping.",
+        "Fit imputation, encoding, scaling, feature selection, and any target transformation using training data only; apply the fitted transformations to validation and test data.",
+        "For the Transformer, define labeled support examples and query examples within each outer training partition. Evaluate queries only on the held-out outer test partition, and never include their targets in context.",
+        "If labeled-context size is a study factor, prespecify several sizes and sample context examples only from the outer training partition."
+      ],
+      "justification": "Nested selection and train-only preprocessing prevent test leakage and give a fair estimate after tuning. Explicit support/query separation matches the method's in-context prediction setting. Repeated partitions help characterize sensitivity to small-sample splits; the split strategy should respect any dependence structure in a dataset."
+    },
+    "statistical_methods": {
+      "recommendations": [
+        "Report per-dataset results and paired differences between the proposed method and each baseline on identical outer splits.",
+        "Summarize across datasets with a macro-average of prespecified per-dataset scores, and report the distribution of dataset-level results rather than relying only on a pooled observation-level score.",
+        "Provide confidence intervals using a hierarchical bootstrap that resamples datasets and then outer splits, or clearly label intervals that quantify only split variability.",
+        "Use a paired nonparametric comparison, such as Wilcoxon signed-rank on dataset-level paired scores, with a stated multiple-comparison correction when testing several baselines.",
+        "Repeat stochastic training or inference runs with multiple declared seeds where applicable; report the number of runs and separate seed variability from split variability."
+      ],
+      "justification": "Paired evaluation controls for differences in test examples, while dataset-level summaries avoid allowing larger datasets to dominate. Resampling at both dataset and split levels reflects two sources of uncertainty, though estimates remain limited by the number and selection of datasets. Statistical tests should complement effect sizes and intervals, not replace them."
+    },
+    "reproducibility": {
+      "recommendations": [
+        "Publish dataset names, versions, sources, licenses where applicable, inclusion and exclusion rules, and preprocessing code.",
+        "Record all split indices, random seeds, software and library versions, hardware, and numerical precision.",
+        "Document model configurations, pretrained checkpoint provenance, tuning search spaces, stopping rules, and compute budgets for every method.",
+        "Report the exact context construction and prediction protocol, including labeled-context sizes and query batching.",
+        "Release evaluation code and, where redistribution is permitted, trained checkpoints or instructions to obtain them."
+      ],
+      "justification": "These details are needed to reproduce both small-data splits and in-context evaluation, and to interpret efficiency measurements. The context does not specify checkpoint availability or licensing, so release plans must be stated conditionally."
+    },
+    "assumptions": [
+      "The goal is supervised continuous-target regression on small tabular datasets, with prediction accuracy and inference efficiency both of interest.",
+      "The proposed dataset names are candidates only; the supplied context does not identify the paper's actual datasets, baselines, metrics, or split protocol.",
+      "A pretrained checkpoint or a reproducible way to construct the pretrained model is available for evaluation; if not, the experiment must separately describe and measure pretraining.",
+      "Dataset-specific dependence, missingness, and target characteristics will be inspected before finalizing split and preprocessing choices."
+    ],
+    "risks": [
+      "Benchmark conclusions may depend strongly on which small datasets and dataset versions are selected.",
+      "Repeated random splits can overstate generalization when observations are grouped, spatially related, or temporally ordered.",
+      "Unequal tuning effort or compute budgets can bias comparisons, especially between pretrained models and models trained from scratch.",
+      "Small test partitions produce noisy metrics and can make rankings or significance tests unstable.",
+      "Pretraining data overlap with benchmark datasets, or use of test information during preprocessing or context construction, could cause leakage; provenance and access must be checked where possible.",
+      "Runtime comparisons may not transfer across hardware, software implementations, batching choices, or whether preprocessing and model loading are included."
+    ]
+  },
+  "raw_provider_response": {
+    "access_programs": null,
+    "background": false,
+    "billing": {
+      "payer": "developer"
+    },
+    "completed_at": 1796077969,
+    "created_at": 1796077955,
+    "error": null,
+    "frequency_penalty": 0.0,
+    "id": "resp_0309920e19b7731f016b0df983c06487d2b243b047f685dc86",
+    "image": {
+      "context_compression": "disabled"
+    },
+    "incomplete_details": null,
+    "input_transformations": [],
+    "instructions": null,
+    "max_output_tokens": 1800,
+    "max_tool_calls": null,
+    "model": "gpt-6-luna",
+    "moderation": null,
+    "object": "response",
+    "output": [
+      {
+        "content": [],
+        "encrypted_content": "gAAAAABrDfmFybGZQSLnnNx6xXy4buowTTzodR3DO4aBVi0c0jhks_Vu6zwW4Hgt1dnNC_t_HIm-gy0qjaT8iPachhlxBCda5n9QKZ8yJGf2jUAQHBtv2mXqdcFoOZsyhRjFkA1NnsLrMLbq8GH0pypfNg2Mx_vMDRex56KDTwiJ9Whfou2YtN9xRoctJDLXCnYgGf9XdLoYchb56e6LlfVSRC5nLdxJa1kV74qv33vx78zWIXPQzknGHPt2oyb6b0ELc1ycJh4lvRC2t4WKJqSjkfYQ6cyxth5xkVlcxDcQ7r4ccNZJU0pTioTsXzyRub1ulqn1GczjUsJsyIzC0hHXFMcEkOoiQ0TyNeAQFFJCnZF8cqCiScNzEpYSU9zOOHOQPheaVb3RTDMG-GJG3D161r0iuECCydxY556FgoFSFwKUOu9tpcjA3n7X1WvahDhLVEOu4W7bScG1xuG7RWFCNx5ThtSAYBu6Jmc_Caf575na71I5lYsSkdJsRX-dC_KVxrbmEFgIv06_uZ5twUo1yqKvJ2PFzyIUs4kvErHdoMLcBzy5AEfXnfc8IjYjzWLgwkuJELhKWYvb8FdgEWXYn1SjK1tpuLEk9kpZ4ayR0TVbNTAJUpfF8NAJVANpLrxyUJwRIq08YQMEcDU39EW0w0kRGX514pNknEbg0E_djklztwzkIWhSDMsh3-EaX9v5VU0In9CFv_i9ENUj9QAbOmtMYwqqsImn-UUb3Y9i9y6Muyf1sb4VbTnTjnbjVr7afO1L2wC88iJMCh6DISTdlK41K6PKsu5b3E4uE_RMfmlu3TOjfe6363wBcJbXDi331zgYqkMLG1Wg6bqK02MCH4MsO_32F6LFm3H2eQO3vRvx0rr2tYKeBZLJ5b_ArTeWvKBqngJHdFBIVYcVND7FbMmbOCEZ4fSq8WWMXg48F6DRhpjcxWa-8qkOrE96vaYZZXQ9zTffKbg-WurHvTu4-Xbz48bmaZMjZE7cJyp1b8d2Exb8raQtbonv6Neb0WGRb7xdmRwGqgVIq7hwJspQJ36LRl-v_pRXjwlZtay3SrJLueXZlterZbwm_T7nRQE_e2pHi6RqZpepYo0SFeJ7bMKgDXGuUO2-2QkSxTlHxwIZ8X_Kn1K7wIi71DJFwXnInx3igL4ijzehrH_T5BJ5cqP_3akipNAeAndIu4HR9f-b-arfko98zDKgaUu24yVeM5vW7mJy5dBgIC8faOxg4l6xu_vgZlMu3FOEBupAj4bDyqwC1BWR_arvYShVdrhV3HvyDbct8LFinNVn8OOce7g8dWvyx3NRdd89QyIlwMfd9d9dguQoa7qbAdemAhc7ERKwQJ1LnthnL_EwxuAg_IkQvGZyWnUuwn8ZEg8A0_T1zlxkgh9-27rSaC0DRRy7r2Jnr0KbiuMl_dhNv1z7KaU9rQPYYiOU9zSf8PKqMZZfB1WbrdGmVbkFgubcv5pIFFdw9ESeoAoYL08C_MBK9LzZZBX7EnVWZOOUv_15g0Vj3YhRuBi2I1Jnm7Q09H9VnSv0Dl-iH6PETyhMetElBAXFQXwehiz7zGe0qdqz6-5GQD1bfl7sLSQ5bKRGVdMTzbAWF52MUDKa65FzrHKrymIq25Y4ONdhIQ-YLkQOt_PCwZ8_x8Ig6kOROEGlMz4-lNcaM3a7lCc77FB4x08b_v5Oipy6yI87TNnsA_o360JvuBrDeTFShKrvSjYSPCiGlqx8FtFM3J015bpS-yRxV-PyGELIz9Slg9I6w008TplBEIu4aKd4tRdxeQDzgeJutzczhkuRpp0BVU-O-d7Abd8Pa89-kpxIwJD_6GNUvkMdZFu7qHwxutyKaM8zV42iwqUvW5veBmDLLSpbWeQCQ0tHCWC7kEGjPubrNce6nSBz_R-T0m5fdfVuUQxE6f3h_Hb_A-rj9ppRv1bXZC4gFoHeSx_OxZYxePC1-hQT_JasxhYHLpoA3tNkL1aHuxrLmOwmVrsxNz_fCrRjHgcN01jplDi2dOhWfGNJhwy6ALjSjrJsFTlsuunyfK-mbwGGGoBuMqxYDLGPRKDTJXDqDLoyGWOZLpLLW8MbzrFX3yhkltPMfhZTOGqS6OkxHabTNJdttWsPfL-bm4gCd5b0KLHgtwMNQNEsAbm0DoZFnW1CFzOElNyeai2W_vC-7glgAss35dWwJtSGvDgDZMzqeOOvi9uRfUef9CUnx_HTuJSRzPxgtWwB_rBt4mMmR0yx5rJEdFANstCrppyE6FM8WLZ2i_Dq-cWIafupmgHruYwcXsdbxqmVlE7Q9Wke9Xj-ksnYBOhbY1Yy7oK7vqA6HQ9r0uEb3XJbd_nNVAKQVwxjcTZcc7F_jgu5yrQwN5XPfMLp57OxJyvJzEwjoxmd31SinIrfKwwG96xwNcDRSBau3WbncNJcxj8KLMMEKLjP-DKp-5zTvMcb1VmBonGDrnVTc3sb4xlATBuPXTAgYw5uNWLdwJ8GnTX55Yniu7kBrcdE11E8L6s2UDGHvFx6Fi2IqUyJCz_3BdErIh6WhAGOivUU_4HFzRJo1A8bpXka7jHwD8n9sbjgHNuciFrPXhwu-SrOdmpN3mM7LWVxFwVt1H6qT7zZBxs77P1R6oBZkuf5NwfuNCBQc66F5CMr2YfKSpU7gTQwJR30fn1Q4s0mzHRSkcQQoU--p8XSAZUJ_4VbGw7uQRhLJA2fSSM1_9pM63TbfOVYJg_f1mjSvgvJgtkgTx1ArC0twsU2ugvAebGDouNkMoSLWqqzcF9rl5OGeQF-tctG16PkkowF_45JLWI1Cn6_UzbZbUutVl1sLWFA6jX8UM0YF7WZHbUM7C4QfnbS1v7QHKnoTs22ZXw8NZ_6xQu5C1yLY5ruUP9zjIixgi8jlULlTbwi0pWk53jxi0DUQ2KY6kv0oDVGoW5fcwWtSOrj0bOZc7aUs14FtEIYAbmvg4PXrYfGKAKojd9FChu8SlgxwcgvsXwDyEvAlYC__zQpcuOyAoLSE3ZGRnTvqb_IpZ-JsnOJGsGo5FE-c1q0lv8HfmxbTuqhOccOJCysrNhQw1TWduax9rjddZneW2csIXh8TDteYVOXD87Ar5T64qSOAazB2EgY9Jhl2rKYk_9hFYLKefH5Y3mAMNkMamMLYZpqLiDFb8IS42if_mBjhV9YLliJyfCvsVco28Q2Ap_juXgvE7-A-KVRrGrjdwN3njKEkYJNt-3zcI6svhHq4I4aSofj2W2Dbo5VQ9vUGqdV2k7zMjFY9G-JUjzhd83YU9oMS9YoBV8wEui9KQfKIDLOSFnwOvffud3Hte30DsJE8uwnR7MnM2jqhaUBu0PaOlMxGQV_-3IL4CQiF-DqfBm-w4W84aHnW3dP9ri6eKnaKzsQOwwpFzgabYqzX81hKbjzgZ5NY2ev81ZsJGFcoFs3yOYtdiQys3MZJKYZJYc2NUwT75MFliSwfMEVkfHops54zhc8aGkDMlryiHusc8isWzUen-z6zZW9_FtvQVgX9hHNeDFrhM6W8jN0YLJzw7-VWtTtBSDm6mDOXTGyy-Twg6IUsOTZaZjKzu0djMwE1ZBaGcBqKIZmY1u2epi-hgedunHpP41X089ATDlLrbgTjWxrxwuIB5F26GER2jOzVcNwm6-TrjqMg2MPomlLEZ8X3n_IJnVNVWDfH9fBvQfEho6DA7eVBcFKFJQ6IYs9-E_WK3oN5NxY72B0QX8O2h0FJpGmolSdbbLgUyUEjydLlAx3fa3qnZZoAA-cqX6z-b3hDCj_MHgYml3_qIlrS3dqw36r-3I62hUQp3L_5KigsIuk3MXV3rLYOjq0AsMQKHx19qdzE32TXlwveF0dsYzm5vGg93nMbl0DYndQ693mwxNlRnlDBMueBmkPgR1VjYYqWycAP_9II4hjxRlXD1LUdJp2Pt6Aue4POc7HSuTg7Jk0UOBt-RSdY84pcw0_hgZ_lKqMKRMY-hMgHviwOea9vZvYbXVE2HhLyVGgWFr6lCEEv2IfGjB1EYfyHQeawM08Q1gPfcxwsnb-LX9Jg6anDbsAtsx_n9rIZDb_BwtmP680Fs7ohT7_8ST_YBbOjuo7KZt72_RvlWNvIJl23N1r6Q3dfsoWqMx4VBXI7-xrwxaWndaWGK8Of5qAuhGGzcyD1X3XymdR8mZY3Y0jFqOx7fWyDxA1xlJhxqZmVaZ9N9EkQXcxQ2TEOctlKTtsOZeMnaHeLrVwnoxxWFhL2CCuOD-gXsKgcbxKFEFm74y-rvHNGYjwDjg-ZOLTu2vJ4kZlT1lTjjVOESIuQXpJcOhLusEPsrVebp32gP_MQKptsIK7gEwD0E9x-j8ETEV7LHly9yrMXCu4LcJR_m4vt-prEs9ZSKN3vEbTImoIugDoKVgfENtt4jJYcHL7eAZcl8e4msRN-Z4H6zsurfFlug5XJig4tx6ckPx2E-BOwi9t_noWAlIjYDD5Tv59BH1pBdDeBhrKp58YR1gRrnA0CePT4_IEUAd8ZeTAU7EkzNxtAT2FTk3Z8HSbz_S-30AyP80JVNtN9d5W6Q-caqDNdUA7y97dovkmh62PZMvvYo9uzqs3cfKf5A83_aR1g6GIITFNpATOzXMSvwSkoNCIZvX61kpGI2HVaKRPBfZuUj6knijgCnavHfvdplP8-azB4tftXBI7Ide_kiMrW8n3adfHGDfTNVmTNsk21s9l25U5hc1BPofXlPxf_BGny9oeRw5LLDwL6WG7YRauWTlleMXYEF7TD0s7Efee4xRsOr0toQYtqE9_luomM3Vn_JGPJH6B0Q0eLa7h6qwG3yWiRGVxfzmivoBEZ7BgFQjB_xQgsi0_xZdceqH-rmCk3EBwE9OFRR3xMJzfXbE6zZov",
+        "id": "rs_0309920e19b7731f016b0df985d80087d290e18dc9f322a408",
+        "summary": [],
+        "type": "reasoning"
+      },
+      {
+        "content": [
+          {
+            "annotations": [],
+            "logprobs": [],
+            "text": "{\n  \"paper_id\": \"P06\",\n  \"datasets\": {\n    \"recommendations\": [\n      \"Use a versioned collection of small tabular regression datasets from UCI or OpenML, including candidates such as Concrete Compressive Strength, Energy Efficiency, Yacht Hydrodynamics, and California Housing.\",\n      \"Include datasets spanning different sample sizes, feature counts, and target distributions; record dataset versions and apply prespecified inclusion criteria.\"\n    ],\n    \"justification\": \"These are candidate benchmarks for tabular regression, with several relatively small datasets suited to testing prediction from limited labeled examples. A collection rather than a single dataset makes results less dependent on one task. Their suitability and exact sizes should be verified against the chosen versions; these are recommendations, not asserted choices from the paper.\"\n  },\n  \"baselines\": {\n    \"recommendations\": [\n      \"Regularized linear regression, such as ridge regression, and a small multilayer perceptron.\",\n      \"Random Forest or Extra Trees.\",\n      \"Gradient-boosted trees, using a prespecified implementation such as XGBoost, LightGBM, or CatBoost.\",\n      \"A Gaussian process regressor where dataset size and computational budget permit.\",\n      \"A simple mean-prediction baseline.\",\n      \"The proposed pretrained Transformer, evaluated with the same available labeled training examples as the baselines.\"\n    ],\n    \"justification\": \"The set covers simple, neural, tree-ensemble, and probabilistic approaches commonly relevant to tabular regression, while the mean baseline checks basic predictive skill. Compare methods under clearly stated and reasonably comparable tuning and compute budgets; distinguish pretrained inference cost from any training or adaptation cost.\"\n  },\n  \"metrics\": {\n    \"recommendations\": [\n      \"Root mean squared error (RMSE) in the target's original units.\",\n      \"Mean absolute error (MAE) in the target's original units.\",\n      \"R-squared, reported alongside error metrics rather than as the sole measure.\",\n      \"Per-dataset normalized RMSE or a relative error against a prespecified training-only reference, for cross-dataset aggregation.\",\n      \"Inference time and peak memory, measured under a specified hardware and batching setup.\"\n    ],\n    \"justification\": \"RMSE emphasizes large errors, whereas MAE is more robust to outliers; original-unit values remain interpretable. R-squared provides a familiar variance-relative summary but can be unstable on small test sets. A prespecified normalized measure supports aggregation across different target scales. Runtime and memory address the efficiency objective and should be reported separately from predictive accuracy.\"\n  },\n  \"data_splitting\": {\n    \"recommendations\": [\n      \"Use repeated train/test partitions, with split seeds fixed and published; use grouped or temporal splits instead when observations have known group or time dependencies.\",\n      \"Within each outer training partition, perform hyperparameter selection using only inner validation data. Do not use the outer test partition for model selection, preprocessing choices, or early stopping.\",\n      \"Fit imputation, encoding, scaling, feature selection, and any target transformation using training data only; apply the fitted transformations to validation and test data.\",\n      \"For the Transformer, define labeled support examples and query examples within each outer training partition. Evaluate queries only on the held-out outer test partition, and never include their targets in context.\",\n      \"If labeled-context size is a study factor, prespecify several sizes and sample context examples only from the outer training partition.\"\n    ],\n    \"justification\": \"Nested selection and train-only preprocessing prevent test leakage and give a fair estimate after tuning. Explicit support/query separation matches the method's in-context prediction setting. Repeated partitions help characterize sensitivity to small-sample splits; the split strategy should respect any dependence structure in a dataset.\"\n  },\n  \"statistical_methods\": {\n    \"recommendations\": [\n      \"Report per-dataset results and paired differences between the proposed method and each baseline on identical outer splits.\",\n      \"Summarize across datasets with a macro-average of prespecified per-dataset scores, and report the distribution of dataset-level results rather than relying only on a pooled observation-level score.\",\n      \"Provide confidence intervals using a hierarchical bootstrap that resamples datasets and then outer splits, or clearly label intervals that quantify only split variability.\",\n      \"Use a paired nonparametric comparison, such as Wilcoxon signed-rank on dataset-level paired scores, with a stated multiple-comparison correction when testing several baselines.\",\n      \"Repeat stochastic training or inference runs with multiple declared seeds where applicable; report the number of runs and separate seed variability from split variability.\"\n    ],\n    \"justification\": \"Paired evaluation controls for differences in test examples, while dataset-level summaries avoid allowing larger datasets to dominate. Resampling at both dataset and split levels reflects two sources of uncertainty, though estimates remain limited by the number and selection of datasets. Statistical tests should complement effect sizes and intervals, not replace them.\"\n  },\n  \"reproducibility\": {\n    \"recommendations\": [\n      \"Publish dataset names, versions, sources, licenses where applicable, inclusion and exclusion rules, and preprocessing code.\",\n      \"Record all split indices, random seeds, software and library versions, hardware, and numerical precision.\",\n      \"Document model configurations, pretrained checkpoint provenance, tuning search spaces, stopping rules, and compute budgets for every method.\",\n      \"Report the exact context construction and prediction protocol, including labeled-context sizes and query batching.\",\n      \"Release evaluation code and, where redistribution is permitted, trained checkpoints or instructions to obtain them.\"\n    ],\n    \"justification\": \"These details are needed to reproduce both small-data splits and in-context evaluation, and to interpret efficiency measurements. The context does not specify checkpoint availability or licensing, so release plans must be stated conditionally.\"\n  },\n  \"assumptions\": [\n    \"The goal is supervised continuous-target regression on small tabular datasets, with prediction accuracy and inference efficiency both of interest.\",\n    \"The proposed dataset names are candidates only; the supplied context does not identify the paper's actual datasets, baselines, metrics, or split protocol.\",\n    \"A pretrained checkpoint or a reproducible way to construct the pretrained model is available for evaluation; if not, the experiment must separately describe and measure pretraining.\",\n    \"Dataset-specific dependence, missingness, and target characteristics will be inspected before finalizing split and preprocessing choices.\"\n  ],\n  \"risks\": [\n    \"Benchmark conclusions may depend strongly on which small datasets and dataset versions are selected.\",\n    \"Repeated random splits can overstate generalization when observations are grouped, spatially related, or temporally ordered.\",\n    \"Unequal tuning effort or compute budgets can bias comparisons, especially between pretrained models and models trained from scratch.\",\n    \"Small test partitions produce noisy metrics and can make rankings or significance tests unstable.\",\n    \"Pretraining data overlap with benchmark datasets, or use of test information during preprocessing or context construction, could cause leakage; provenance and access must be checked where possible.\",\n    \"Runtime comparisons may not transfer across hardware, software implementations, batching choices, or whether preprocessing and model loading are included.\"\n  ]\n}",
+            "type": "output_text"
+          }
+        ],
+        "id": "msg_0309920e19b7731f016b0df985f24887d29e9bb45bdf0e76a1",
+        "phase": "final_answer",
+        "role": "assistant",
+        "status": "completed",
+        "type": "message"
+      }
+    ],
+    "parallel_tool_calls": true,
+    "presence_penalty": 0.0,
+    "previous_response_id": null,
+    "prompt_cache_key": null,
+    "prompt_cache_retention": "24h",
+    "reasoning": {
+      "context": "all_turns",
+      "effort": "low",
+      "mode": "standard",
+      "summary": null
+    },
+    "safety_identifier": null,
+    "service_tier": "default",
+    "status": "completed",
+    "store": false,
+    "temperature": 1.0,
+    "text": {
+      "format": {
+        "type": "json_object"
+      },
+      "verbosity": "medium"
+    },
+    "tool_choice": "auto",
+    "tool_usage": {
+      "image_gen": {
+        "input_tokens": 0,
+        "input_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 0
+        },
+        "output_tokens": 0,
+        "output_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 0
+        },
+        "total_tokens": 0
+      },
+      "web_search": {
+        "num_requests": 0
+      }
+    },
+    "tools": [],
+    "top_logprobs": 0,
+    "top_p": 0.98,
+    "truncation": "disabled",
+    "usage": {
+      "input_tokens": 569,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 1626,
+      "output_tokens_details": {
+        "reasoning_tokens": 178
+      },
+      "total_tokens": 2195
+    },
+    "user": null,
+    "metadata": {}
+  }
+}

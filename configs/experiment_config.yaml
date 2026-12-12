@@ -1,0 +1,58 @@
+{
+  "study_id": "cs5063_llm_experimental_design_v2",
+  "input_file": "data/paper_inputs.json",
+  "output_dir": "results/raw",
+  "manifest_file": "results/manifest.csv",
+  "prompt_conditions": [
+    "basic",
+    "structured"
+  ],
+  "repetitions": 3,
+  "pilot": {
+    "paper_ids": [
+      "P01",
+      "P05"
+    ],
+    "repetitions": 1
+  },
+  "generation": {
+    "temperature": null,
+    "response_format": "json_object",
+    "max_output_tokens": 1800,
+    "timeout_seconds": 120,
+    "max_retries": 2
+  },
+  "models": [
+    {
+      "name": "openai_gpt_6_2_sol",
+      "provider": "openai",
+      "model_id": "gpt-6.2-sol",
+      "api_key_env": "OPENAI_API_KEY",
+      "base_url": "https://api.openai.com/v1/responses",
+      "transport": "curl",
+      "reasoning_effort": "low",
+      "accessed_via": "OpenAI Responses API",
+      "pricing_usd_per_million_tokens": {
+        "input": 2.0,
+        "output": 10.0
+      },
+      "pricing_checked_on": "2026-11-30"
+    },
+    {
+      "name": "openai_gpt_6_luna",
+      "provider": "openai",
+      "model_id": "gpt-6-luna",
+      "api_key_env": "OPENAI_API_KEY",
+      "base_url": "https://api.openai.com/v1/responses",
+      "transport": "curl",
+      "reasoning_effort": "low",
+      "accessed_via": "OpenAI Responses API",
+      "pricing_usd_per_million_tokens": {
+        "input": 0.1,
+        "output": 0.5
+      },
+      "pricing_checked_on": "2026-11-30"
+    }
+  ]
+}
+

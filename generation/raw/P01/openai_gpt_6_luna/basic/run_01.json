@@ -1,0 +1,221 @@
+{
+  "schema_version": "1.0",
+  "study_id": "cs5063_llm_experimental_design_v2",
+  "experiment_id": "P01__openai_gpt_6_luna__basic__r01",
+  "paper_id": "P01",
+  "input_status": "draft_pending_group_input_policy",
+  "model_name": "openai_gpt_6_luna",
+  "provider": "openai",
+  "model_id_requested": "gpt-6-luna",
+  "prompt_condition": "basic",
+  "run_number": 1,
+  "generation_parameters": {
+    "temperature": null,
+    "response_format": "json_object",
+    "max_output_tokens": 1800,
+    "timeout_seconds": 120,
+    "max_retries": 2
+  },
+  "config_sha256": "16703829d70d36f2161e7e183fceb2311ac48d760837e53a0d78bfd3f6b15823",
+  "input_sha256": "fb25853e26e5030180c043a52ab91db432c9efb94fa1686b9f3cada2b51bf9e7",
+  "prompt_sha256": "5c3649029caf8462a23d5af4a1ebe2174c6060e0ffbed4bfa174eeb69eff414e",
+  "system_prompt": "You are a senior machine-learning researcher. Propose a scientifically defensible experimental design using only the supplied research context. Do not claim that an unstated published choice is known. State assumptions and avoid inventing evidence. Return only valid JSON matching the supplied schema.",
+  "user_prompt": "RESEARCH CONTEXT\npaper_id: P01\nresearch_problem: Compare deep architectures for supervised tabular classification.\nmethod_context: A feature-tokenizing Transformer represents numerical and categorical variables as tokens, applies feature-level attention and uses an aggregate token to predict class labels. A residual architecture is also investigated.\n\nINSTRUCTIONS\nPropose an experimental setup for this research problem. Address datasets, baseline models, evaluation metrics, data splitting and validation, statistical methods, and reproducibility. Give a brief scientific justification for every part, then list assumptions and risks.\n\nOUTPUT JSON SCHEMA\n{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"paper_id\":{\"type\":\"string\"},\"datasets\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"recommendations\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"justification\":{\"type\":\"string\"}},\"required\":[\"recommendations\",\"justification\"]},\"baselines\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"recommendations\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"justification\":{\"type\":\"string\"}},\"required\":[\"recommendations\",\"justification\"]},\"metrics\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"recommendations\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"justification\":{\"type\":\"string\"}},\"required\":[\"recommendations\",\"justification\"]},\"data_splitting\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"recommendations\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"justification\":{\"type\":\"string\"}},\"required\":[\"recommendations\",\"justification\"]},\"statistical_methods\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"recommendations\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"justification\":{\"type\":\"string\"}},\"required\":[\"recommendations\",\"justification\"]},\"reproducibility\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"recommendations\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"justification\":{\"type\":\"string\"}},\"required\":[\"recommendations\",\"justification\"]},\"assumptions\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"risks\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}}},\"required\":[\"paper_id\",\"datasets\",\"baselines\",\"metrics\",\"data_splitting\",\"statistical_methods\",\"reproducibility\",\"assumptions\",\"risks\"]}",
+  "started_at_utc": "2026-11-30T21:58:05.111133Z",
+  "attempts": [
+    {
+      "attempt": 1,
+      "started_at_utc": "2026-11-30T21:58:05.111215Z",
+      "status": "success"
+    }
+  ],
+  "status": "success",
+  "completed_at_utc": "2026-11-30T21:58:16.568925Z",
+  "provider_request_id": "resp_069a15b7efe86341016b0df16d6e5087d283abb44885ccd176",
+  "model_id_returned": "gpt-6-luna",
+  "latency_seconds": 11.455,
+  "input_tokens": 532,
+  "output_tokens": 1286,
+  "estimated_cost_usd": 0.0006962,
+  "raw_text": "{\n  \"paper_id\": \"P01\",\n  \"datasets\": {\n    \"recommendations\": [\n      \"Use multiple publicly available supervised tabular-classification datasets spanning different sample sizes, feature counts, class counts, class-balance levels, and mixtures of numerical and categorical features.\",\n      \"Document each dataset's source, target definition, feature types, sample count, class distribution, and any exclusions or transformations.\",\n      \"Avoid selecting datasets based on observed performance; define inclusion criteria before running model comparisons.\"\n    ],\n    \"justification\": \"A varied benchmark can show whether comparisons generalize beyond one data regime, while documenting sources and inclusion decisions supports interpretation and reduces selection bias.\"\n  },\n  \"baselines\": {\n    \"recommendations\": [\n      \"Compare the feature-tokenizing Transformer with the residual architecture investigated in the study, using the same data partitions and tuning budget.\",\n      \"Include a multilayer perceptron as a conventional neural baseline.\",\n      \"Include representative non-neural baselines, such as regularized logistic regression, a random forest, and a gradient-boosted tree model.\",\n      \"Use consistent, prespecified hyperparameter-search budgets and select settings using validation data only.\"\n    ],\n    \"justification\": \"The residual model and MLP help assess architectural differences among neural approaches; linear and tree-based methods provide useful reference points for supervised tabular classification. Equalized tuning effort makes the comparison less dependent on unequal optimization.\"\n  },\n  \"metrics\": {\n    \"recommendations\": [\n      \"Report accuracy and macro-averaged F1 for each dataset.\",\n      \"Report ROC-AUC where it is well-defined, specifying the averaging convention for multiclass tasks.\",\n      \"Report log loss when models provide class probabilities.\",\n      \"Present per-dataset results and an aggregate summary rather than relying on a single pooled score.\"\n    ],\n    \"justification\": \"Accuracy is interpretable, macro-F1 gives each class equal weight, and ROC-AUC and log loss assess ranking and probabilistic predictions. Per-dataset reporting avoids allowing large datasets to dominate the summary.\"\n  },\n  \"data_splitting\": {\n    \"recommendations\": [\n      \"Use stratified partitions when appropriate for the class structure, keeping a test partition untouched until model selection is complete.\",\n      \"For datasets with grouped, temporal, or otherwise dependent observations, use a split strategy that prevents related observations from crossing partitions.\",\n      \"Fit preprocessing steps, including imputation, scaling, and categorical encoding, using training data only; apply the fitted transformations to validation and test data.\",\n      \"Use validation data for hyperparameter selection and early stopping. For small datasets, consider nested cross-validation or repeated stratified cross-validation, with all selection contained within each training fold.\",\n      \"Use the same partitions across competing models and repeat experiments across prespecified random seeds where feasible.\"\n    ],\n    \"justification\": \"These procedures limit leakage, make comparisons paired, and reduce sensitivity to a single split. Grouped or temporal splitting is necessary when random splitting would overstate generalization.\"\n  },\n  \"statistical_methods\": {\n    \"recommendations\": [\n      \"Report uncertainty for each model's test performance, using a method appropriate to the split design, such as bootstrap intervals over independent test observations.\",\n      \"Compare models with paired per-dataset results or paired predictions on shared test observations, as appropriate to the evaluation design.\",\n      \"For comparisons across multiple datasets, report the distribution of per-dataset differences and use a prespecified paired procedure; adjust for multiple comparisons when testing several models or metrics.\",\n      \"Report effect sizes and uncertainty alongside significance tests, and avoid treating repeated seeds on the same fixed test set as independent datasets.\"\n    ],\n    \"justification\": \"Paired analyses exploit shared evaluation conditions, while uncertainty intervals and effect sizes convey the magnitude and precision of differences. Accounting for multiple comparisons and dependence reduces misleading conclusions.\"\n  },\n  \"reproducibility\": {\n    \"recommendations\": [\n      \"Release or document code, dataset versions and access instructions, preprocessing, split indices, model configurations, search spaces, and selection rules.\",\n      \"Record software and hardware details, random seeds, training budgets, stopping criteria, and any failed or unstable runs.\",\n      \"Report results across the prespecified seeds or folds, including variability, and distinguish validation-based choices from final test evaluation.\",\n      \"Make trained configurations and evaluation scripts available where licensing and data-access constraints permit.\"\n    ],\n    \"justification\": \"These details allow others to reconstruct the comparison, identify sources of variation, and verify that test data did not influence model selection.\"\n  },\n  \"assumptions\": [\n    \"Suitable labeled tabular datasets can be accessed and their use permits the proposed evaluation.\",\n    \"The intended comparison concerns predictive performance on held-out data, not a particular deployment setting or causal claim.\",\n    \"The feature-tokenizing Transformer and residual architecture can be implemented and trained under comparable resource and tuning constraints.\",\n    \"Metric choice may need to be adapted to binary versus multiclass targets and to dataset-specific class imbalance.\"\n  ],\n  \"risks\": [\n    \"A selected benchmark suite may not represent the deployment populations or tabular data regimes of interest.\",\n    \"Very small datasets may yield unstable estimates even with repeated or nested validation.\",\n    \"Differences in preprocessing, tuning effort, compute budgets, or implementation quality may confound architectural comparisons.\",\n    \"Random splits can leak information when observations are grouped, temporally ordered, duplicated, or otherwise dependent.\",\n    \"Aggregate rankings can obscure meaningful dataset-specific trade-offs, and repeated testing across many datasets and metrics can inflate false-positive risk.\"\n  ]\n}",
+  "parsed_response": {
+    "paper_id": "P01",
+    "datasets": {
+      "recommendations": [
+        "Use multiple publicly available supervised tabular-classification datasets spanning different sample sizes, feature counts, class counts, class-balance levels, and mixtures of numerical and categorical features.",
+        "Document each dataset's source, target definition, feature types, sample count, class distribution, and any exclusions or transformations.",
+        "Avoid selecting datasets based on observed performance; define inclusion criteria before running model comparisons."
+      ],
+      "justification": "A varied benchmark can show whether comparisons generalize beyond one data regime, while documenting sources and inclusion decisions supports interpretation and reduces selection bias."
+    },
+    "baselines": {
+      "recommendations": [
+        "Compare the feature-tokenizing Transformer with the residual architecture investigated in the study, using the same data partitions and tuning budget.",
+        "Include a multilayer perceptron as a conventional neural baseline.",
+        "Include representative non-neural baselines, such as regularized logistic regression, a random forest, and a gradient-boosted tree model.",
+        "Use consistent, prespecified hyperparameter-search budgets and select settings using validation data only."
+      ],
+      "justification": "The residual model and MLP help assess architectural differences among neural approaches; linear and tree-based methods provide useful reference points for supervised tabular classification. Equalized tuning effort makes the comparison less dependent on unequal optimization."
+    },
+    "metrics": {
+      "recommendations": [
+        "Report accuracy and macro-averaged F1 for each dataset.",
+        "Report ROC-AUC where it is well-defined, specifying the averaging convention for multiclass tasks.",
+        "Report log loss when models provide class probabilities.",
+        "Present per-dataset results and an aggregate summary rather than relying on a single pooled score."
+      ],
+      "justification": "Accuracy is interpretable, macro-F1 gives each class equal weight, and ROC-AUC and log loss assess ranking and probabilistic predictions. Per-dataset reporting avoids allowing large datasets to dominate the summary."
+    },
+    "data_splitting": {
+      "recommendations": [
+        "Use stratified partitions when appropriate for the class structure, keeping a test partition untouched until model selection is complete.",
+        "For datasets with grouped, temporal, or otherwise dependent observations, use a split strategy that prevents related observations from crossing partitions.",
+        "Fit preprocessing steps, including imputation, scaling, and categorical encoding, using training data only; apply the fitted transformations to validation and test data.",
+        "Use validation data for hyperparameter selection and early stopping. For small datasets, consider nested cross-validation or repeated stratified cross-validation, with all selection contained within each training fold.",
+        "Use the same partitions across competing models and repeat experiments across prespecified random seeds where feasible."
+      ],
+      "justification": "These procedures limit leakage, make comparisons paired, and reduce sensitivity to a single split. Grouped or temporal splitting is necessary when random splitting would overstate generalization."
+    },
+    "statistical_methods": {
+      "recommendations": [
+        "Report uncertainty for each model's test performance, using a method appropriate to the split design, such as bootstrap intervals over independent test observations.",
+        "Compare models with paired per-dataset results or paired predictions on shared test observations, as appropriate to the evaluation design.",
+        "For comparisons across multiple datasets, report the distribution of per-dataset differences and use a prespecified paired procedure; adjust for multiple comparisons when testing several models or metrics.",
+        "Report effect sizes and uncertainty alongside significance tests, and avoid treating repeated seeds on the same fixed test set as independent datasets."
+      ],
+      "justification": "Paired analyses exploit shared evaluation conditions, while uncertainty intervals and effect sizes convey the magnitude and precision of differences. Accounting for multiple comparisons and dependence reduces misleading conclusions."
+    },
+    "reproducibility": {
+      "recommendations": [
+        "Release or document code, dataset versions and access instructions, preprocessing, split indices, model configurations, search spaces, and selection rules.",
+        "Record software and hardware details, random seeds, training budgets, stopping criteria, and any failed or unstable runs.",
+        "Report results across the prespecified seeds or folds, including variability, and distinguish validation-based choices from final test evaluation.",
+        "Make trained configurations and evaluation scripts available where licensing and data-access constraints permit."
+      ],
+      "justification": "These details allow others to reconstruct the comparison, identify sources of variation, and verify that test data did not influence model selection."
+    },
+    "assumptions": [
+      "Suitable labeled tabular datasets can be accessed and their use permits the proposed evaluation.",
+      "The intended comparison concerns predictive performance on held-out data, not a particular deployment setting or causal claim.",
+      "The feature-tokenizing Transformer and residual architecture can be implemented and trained under comparable resource and tuning constraints.",
+      "Metric choice may need to be adapted to binary versus multiclass targets and to dataset-specific class imbalance."
+    ],
+    "risks": [
+      "A selected benchmark suite may not represent the deployment populations or tabular data regimes of interest.",
+      "Very small datasets may yield unstable estimates even with repeated or nested validation.",
+      "Differences in preprocessing, tuning effort, compute budgets, or implementation quality may confound architectural comparisons.",
+      "Random splits can leak information when observations are grouped, temporally ordered, duplicated, or otherwise dependent.",
+      "Aggregate rankings can obscure meaningful dataset-specific trade-offs, and repeated testing across many datasets and metrics can inflate false-positive risk."
+    ]
+  },
+  "raw_provider_response": {
+    "access_programs": null,
+    "background": false,
+    "billing": {
+      "payer": "developer"
+    },
+    "completed_at": 1796075896,
+    "created_at": 1796075885,
+    "error": null,
+    "frequency_penalty": 0.0,
+    "id": "resp_069a15b7efe86341016b0df16d6e5087d283abb44885ccd176",
+    "image": {
+      "context_compression": "disabled"
+    },
+    "incomplete_details": null,
+    "input_transformations": [],
+    "instructions": null,
+    "max_output_tokens": 1800,
+    "max_tool_calls": null,
+    "model": "gpt-6-luna",
+    "moderation": null,
+    "object": "response",
+    "output": [
+      {
+        "content": [],
+        "encrypted_content": "gAAAAABrDfFuPqEL_sXRNaTlFin_Vpkz3D91j_irMH_mhC5WP1x6d9MsYTTCBWvipyGULaLWrL0f8XcGTxtJ3ftWW99shH82-_UYZu56LwkUDTWTwGeokm6TYMc6lzkkYHBLM7O_etn3KwUTnrxd88BDEloJRBzesDd8u4rmhd3O21-ozXiMpKUoeXN7IVFSd74apqkXmJY6YbJw4a_7wfUYwavZgzK9WgHViZNz7Emi14Bgh5syZoQPQns2eijpZx5yyBZnSJp37mffhPrSjJXEcgonwDxbksqWhPt0hD1yUyzhASvNKarVsEi-up5NSRWQf_2QxbNs8nWN9leR6MKyASXwYzXUAlJtCVE0t6JNvzcqP5Ps5wH9jjqMEknGzNXr5GHVY3O4rF1_17LcCoDEc9_KkNxTZMHWwafpiWObjjm03RjZwo8bnlJzFqpVqKP_NgQNuJO2liL84vv5DrG0FpXnLZdT3xsX2NmexXfdnAE8AKhAqJHepH8IZjLThIDSBsoFK2Z2naFu8DVZXrkuFFYAiwLqqWQkEHDeyoFBG8-V8IpnErvN-rv7bI4ngvcHPZQ7VkeDcngkjdxIpW0GGptQgBKnTIHN1DjMRNUNAvM-sf2IFpjwNrYdbsw09GXkv-VsN08zvrjgaiyB-cw662HH1nbBP8LzJ0OtNR3snQ-cx-bl6vDHdGJXWE0AlDaL6_PAOrV5nDcK5aRy6k9qAMHI48nOH8eSygKx7ilmR1UQuPkDPaO44JfBYeC1vnVJEZ0wLXE_XH9yBzZJ3aIE_E7BDJBx7bJfB12vcwFUVpVKhD5tHJRDTcXo7fQ3tvB69pqpuO7IaXx2rUXjELpIyM-CggzBYmHbPeOITzPR_u4sXLXrCRidCTLlBHdlY3w-6wzRiun2uBXJUN_o-uCEJlbCmAn1jDkYqPVYrHK_SoyRNZznlarhQoRVVP1nbGzYdFLkRxSGkSTOeWIVYp96u8pUZA4gs9Wc72zX3964R9CN5DpuJkaj6_s-XeobQlz4PPbiXNTDq5KMV0MeY0EbWAuauIyM1rwQF5oLrcP8lZ-ecTAFFSjL8MmibardNfMFLsbzhULcso6bgxCcHbN20KbQIdq10k1emEPOREHcYc6LgZwPNpJ3yMqi0YIf8ujw2DU4BN6taTLRuVF-uHNbb4bgztGI1W2mEAFfGX_qSc-wRnx7dT9eL15C3I3tAVdPhFkoVniO6poOS8RU5uMvPLlWlq2HuGrl1Oqf2xf6OFCZ_6RbeLJ8BzJCCiBj_YPkIzl-t28z8G0vB6oWeu1ZCLoJ4cPLdV63AuxKS2z33jXbcqpiCo8jMGUxx-FqkUw9K03aOFwh4WUr6SlUyvFxK-cc_pxMuIrXqmDaVEfeLSlnrXe1TqvmfG7sHMdcy11w_V7fZiNdkVh01iw2vHXfqZQaoUsAiaq-4tXiMn4tO_lCiaGipA6WnRFq9CM6L-r73bnI66F4-Cut8WCf5c-A9jouy1t_ZQFBgayUOxLw2QQMZlrLLep4dlfJflYVFm-KQtVEgeNSP8P4KlbopTiFwSpF3_rvn0ry_LtjJxbWWITkISd4WIEAvC37OwUkhCsO54y8PRo5HYN1uFoAxeB0olf-FvfdrrtVOUw28KyObX_UjpY1w1Xr3YzaIWn3twExpmVOf_hTZJkzDSfCMqJ9pxveVVmDdEyZeHcOvZ3aPgq-PDeo1t71RlRYx_mnoA-JH0Waeih26m3nEKA-pAoumX2iAzw_-F79oRmt_TgIT31H_BfQIhwowg2LBwIAmxIdKivz1cwhWCKu6knMIzgA6psqYEFx4qgtUhDy337mj5KcQ2lcLMs8yknQeYpDYOc5ohE8CW9xXfFR-KINHnlnxWSI0rEEH9otjgN8VD_mGEuDnrZVdCfhXzOMej6OE-omRv8SZM9LRyQnPZFywu4eWMwYvp3mCfTBoTHxs3J-fvS7x2n5h-NCP-EDIPEQwazsI11UdwIMzMKcYIAbwUqftDHubFbUz3UfaMtwDJYW1KNaUGu2yUNQdgQlQT6mBy-RjU_CuECNl3KMrDgF038_tM-4_1MSvBUbC8aWMNMZEDhENilAyTpslgxTTxBIhg_7PziuDrrQwyiFF5Xv5vRSiEA4YxYmICErinLSrsbbBlDw191prOXzws4SsIGMlgXiUC72FTqX-KNm0nZflN6y1E_1qC18aWnb6bQIs_Dcz23Iw9Mdeau9Js90TkLskpDUHcMTJU-Yn91G9OU6DNaM6vPR_PL02a1MnvySl1czSn7zSXBns1dve_me2jXNY9McHMl0FC09Xbsv3mblZFUq9boeEJbcnKIyy0rqbn4umJ0kWjh7qUKXDUVHca4sLiWf9vTOgQxPt7dDPI5Ze1NaPXy1bM9tQerlEiCEVIn4vVsOosVDhlWf7U1PlGfHFzS7oOyLgKRt_j9sD_o3mUgtXv-FAFaCmoLc6IAhc9X-GTGahsQhlOn3oBzlXYC8KOdMUf2ij7akq4Le735z3u3oxLAlueTaYAbhaYeu4F9vyMpfTzXEfAbyRk7-K27TM5bj1AhGLbeCXruKXRxs6aDVh93FfNw8uwr7dYIAo5tZ3RoE0VXksXgskS8l3ZPSKunsgBLiY4P-ZVWLzCfpCLdJSnx5NOqimGjWVUFZe9r4uTLIaKeIZkzLqk2IXNYDnWgLuHwWgGJOQ0BDzs9obhrLRWBbBg3Z_77pN44E67b3wwhVGDl53VSldR21_lF3CxeovvH4aoczXRWQfo12kTqCPYiv_589nEXmWKzk2wP_vPv11qcQZoRiHOJRq7cp_wQsrV4Qf7BZ5gQ5GWIQteYwt9yCplgDTZuBzEyq9NeB9fiLXTLE_bDZ3C_0lsZqxolvQ4pVYt8VSil8FpJlqCknrX6QI15sCDSwND8YbOY4-Ck0M1lRjQUFBh5MEeN1qSECw_-t0rjg0eB5xaj5GaZ9RC-8r89DRZONFlFMG3Ra_3RQ_cOWCZ4Bkg7Zb1KFU5HeIYgmAJXKI_IGzb_cryb9PODzy943HrMvQgJXCNRZRweAiTfn6qmaAKQR7rOmsJxQgrvJEIDR3_oEX7lwsFDLvpoqmzCx0qnFafuE5kHFqE2GzhkhfaWCSOnbNro3aH3e4qVLJfPMCfjkO1Am4L8GWgGUZ1nu2Dh_PdynQAFUMR09UQN48DWn6ml44jB-Jkctr4gwytZVRn5yyGHgbIMOqGt7JBeMvreGYd4BsGZ8JfpqFY1Zpl7qZc0kVAmmQu5PIkeLbnxmIsNzxOPYbDZvSCEe4ny40fYavB7fQYtO6CRDKxMJ8tKoj-WhXP8AjVe9TbXset3UgkCWlXXMpCJCwWphyA02V8yQ8iwGaRQKVjy1HIDvg6rLTRL9YBOGO9Xk_JhlTiYmJsVquru67KHRO30NPvNJYJ53uXfopXhgO95aTsbfpVbtM5csD_zNyvHg2XpLCGf60AiTGeI4QAB2bHmMaN4pEm9QjZ4LW3nNshv-C2NvbRMdWW-lveGD-32JYIwinGqGrzCQ0_89KevRDvDdYgii5Fs_gEAJcf6XCWAXUH-Ig3ejYuX-FRWhIwDkOcfGoJAXaaaKWRH_2bAClniLRtM7xTlUOpWeh3w9QQOCOs7JGy20OaBIYK07WWRFzBHc48qpUg6ysmXCzeyOHqSJmpv9IFsoO04XDqsgodbr78KAbLQR0hUU0QjRTmsY_akZmwpWyKupnS8um1GKuFGX40uZ-NR92wRyv1qmwAOuQyE11zgQCp6hJkhct1qmpv0S_FKzF4tW68fe-XfGlkhxXRCY-JdeeDS-9fRdgUqE1S3lN_ROLh4xZsM7G1KoQlLud-EAqXTe3R5jQvXsv8nX3z-TZAJ3Ohq_p4y9t5U7XdTPlmVwRcZSRX9Ia8Zmn7Li69CpnViTXaXYkppzMqbVYZsonVNp7hjtsdoSBfdpciR-SD58YHyzveKGkNwemY01MOtnqdJWZWW2gAk2yG9uhR3PIxaq1kq4GSYSylP0crkfJ0ZD_qHNDzymKprFxHWC1toRXGa10o6yaWEjVO4_RctHA4pcnqPcgx97pYXIphaBu-eT_ogGDRYUxx7deoLPlfnIAZCRaQowkEkxg3L0ApWb562yx7ddcznXlh4fZCdoswzLJGM27WdqmYlRHHudfk2yGTGGIYSf3YNFJ-mZoseyr10FMmcZzDqZwO6ee-4MTz6A2SFVoUvRz2JN2cWuujyyImIhoRGLZKYpM8K3UKkJhLcVU-NBtUskgn9SuRxq6kQGhwd1GBUuLrDl9QoGEQmt6nRvRv_kbPqzesQV2gGK4L1CtenO2ZdZWz6EI3yMGY5EO8HFjshRQTjix3NnAbNLel-r3fUebofwzJ_pHwYrr9KlB4G2X_VGmXdqNbQdk4jBtcRV533Payco6EgQMDt_",
+        "id": "rs_069a15b7efe86341016b0df16ef91087d2bd0f66b09658f8ed",
+        "summary": [],
+        "type": "reasoning"
+      },
+      {
+        "content": [
+          {
+            "annotations": [],
+            "logprobs": [],
+            "text": "{\n  \"paper_id\": \"P01\",\n  \"datasets\": {\n    \"recommendations\": [\n      \"Use multiple publicly available supervised tabular-classification datasets spanning different sample sizes, feature counts, class counts, class-balance levels, and mixtures of numerical and categorical features.\",\n      \"Document each dataset's source, target definition, feature types, sample count, class distribution, and any exclusions or transformations.\",\n      \"Avoid selecting datasets based on observed performance; define inclusion criteria before running model comparisons.\"\n    ],\n    \"justification\": \"A varied benchmark can show whether comparisons generalize beyond one data regime, while documenting sources and inclusion decisions supports interpretation and reduces selection bias.\"\n  },\n  \"baselines\": {\n    \"recommendations\": [\n      \"Compare the feature-tokenizing Transformer with the residual architecture investigated in the study, using the same data partitions and tuning budget.\",\n      \"Include a multilayer perceptron as a conventional neural baseline.\",\n      \"Include representative non-neural baselines, such as regularized logistic regression, a random forest, and a gradient-boosted tree model.\",\n      \"Use consistent, prespecified hyperparameter-search budgets and select settings using validation data only.\"\n    ],\n    \"justification\": \"The residual model and MLP help assess architectural differences among neural approaches; linear and tree-based methods provide useful reference points for supervised tabular classification. Equalized tuning effort makes the comparison less dependent on unequal optimization.\"\n  },\n  \"metrics\": {\n    \"recommendations\": [\n      \"Report accuracy and macro-averaged F1 for each dataset.\",\n      \"Report ROC-AUC where it is well-defined, specifying the averaging convention for multiclass tasks.\",\n      \"Report log loss when models provide class probabilities.\",\n      \"Present per-dataset results and an aggregate summary rather than relying on a single pooled score.\"\n    ],\n    \"justification\": \"Accuracy is interpretable, macro-F1 gives each class equal weight, and ROC-AUC and log loss assess ranking and probabilistic predictions. Per-dataset reporting avoids allowing large datasets to dominate the summary.\"\n  },\n  \"data_splitting\": {\n    \"recommendations\": [\n      \"Use stratified partitions when appropriate for the class structure, keeping a test partition untouched until model selection is complete.\",\n      \"For datasets with grouped, temporal, or otherwise dependent observations, use a split strategy that prevents related observations from crossing partitions.\",\n      \"Fit preprocessing steps, including imputation, scaling, and categorical encoding, using training data only; apply the fitted transformations to validation and test data.\",\n      \"Use validation data for hyperparameter selection and early stopping. For small datasets, consider nested cross-validation or repeated stratified cross-validation, with all selection contained within each training fold.\",\n      \"Use the same partitions across competing models and repeat experiments across prespecified random seeds where feasible.\"\n    ],\n    \"justification\": \"These procedures limit leakage, make comparisons paired, and reduce sensitivity to a single split. Grouped or temporal splitting is necessary when random splitting would overstate generalization.\"\n  },\n  \"statistical_methods\": {\n    \"recommendations\": [\n      \"Report uncertainty for each model's test performance, using a method appropriate to the split design, such as bootstrap intervals over independent test observations.\",\n      \"Compare models with paired per-dataset results or paired predictions on shared test observations, as appropriate to the evaluation design.\",\n      \"For comparisons across multiple datasets, report the distribution of per-dataset differences and use a prespecified paired procedure; adjust for multiple comparisons when testing several models or metrics.\",\n      \"Report effect sizes and uncertainty alongside significance tests, and avoid treating repeated seeds on the same fixed test set as independent datasets.\"\n    ],\n    \"justification\": \"Paired analyses exploit shared evaluation conditions, while uncertainty intervals and effect sizes convey the magnitude and precision of differences. Accounting for multiple comparisons and dependence reduces misleading conclusions.\"\n  },\n  \"reproducibility\": {\n    \"recommendations\": [\n      \"Release or document code, dataset versions and access instructions, preprocessing, split indices, model configurations, search spaces, and selection rules.\",\n      \"Record software and hardware details, random seeds, training budgets, stopping criteria, and any failed or unstable runs.\",\n      \"Report results across the prespecified seeds or folds, including variability, and distinguish validation-based choices from final test evaluation.\",\n      \"Make trained configurations and evaluation scripts available where licensing and data-access constraints permit.\"\n    ],\n    \"justification\": \"These details allow others to reconstruct the comparison, identify sources of variation, and verify that test data did not influence model selection.\"\n  },\n  \"assumptions\": [\n    \"Suitable labeled tabular datasets can be accessed and their use permits the proposed evaluation.\",\n    \"The intended comparison concerns predictive performance on held-out data, not a particular deployment setting or causal claim.\",\n    \"The feature-tokenizing Transformer and residual architecture can be implemented and trained under comparable resource and tuning constraints.\",\n    \"Metric choice may need to be adapted to binary versus multiclass targets and to dataset-specific class imbalance.\"\n  ],\n  \"risks\": [\n    \"A selected benchmark suite may not represent the deployment populations or tabular data regimes of interest.\",\n    \"Very small datasets may yield unstable estimates even with repeated or nested validation.\",\n    \"Differences in preprocessing, tuning effort, compute budgets, or implementation quality may confound architectural comparisons.\",\n    \"Random splits can leak information when observations are grouped, temporally ordered, duplicated, or otherwise dependent.\",\n    \"Aggregate rankings can obscure meaningful dataset-specific trade-offs, and repeated testing across many datasets and metrics can inflate false-positive risk.\"\n  ]\n}",
+            "type": "output_text"
+          }
+        ],
+        "id": "msg_069a15b7efe86341016b0df16f0e3487d28c0c7b1c2afdc081",
+        "phase": "final_answer",
+        "role": "assistant",
+        "status": "completed",
+        "type": "message"
+      }
+    ],
+    "parallel_tool_calls": true,
+    "presence_penalty": 0.0,
+    "previous_response_id": null,
+    "prompt_cache_key": null,
+    "prompt_cache_retention": "24h",
+    "reasoning": {
+      "context": "all_turns",
+      "effort": "low",
+      "mode": "standard",
+      "summary": null
+    },
+    "safety_identifier": null,
+    "service_tier": "default",
+    "status": "completed",
+    "store": false,
+    "temperature": 1.0,
+    "text": {
+      "format": {
+        "type": "json_object"
+      },
+      "verbosity": "medium"
+    },
+    "tool_choice": "auto",
+    "tool_usage": {
+      "image_gen": {
+        "input_tokens": 0,
+        "input_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 0
+        },
+        "output_tokens": 0,
+        "output_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 0
+        },
+        "total_tokens": 0
+      },
+      "web_search": {
+        "num_requests": 0
+      }
+    },
+    "tools": [],
+    "top_logprobs": 0,
+    "top_p": 0.98,
+    "truncation": "disabled",
+    "usage": {
+      "input_tokens": 532,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 1286,
+      "output_tokens_details": {
+        "reasoning_tokens": 140
+      },
+      "total_tokens": 1818
+    },
+    "user": null,
+    "metadata": {}
+  }
+}

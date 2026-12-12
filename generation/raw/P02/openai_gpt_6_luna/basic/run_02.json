@@ -1,0 +1,218 @@
+{
+  "schema_version": "1.0",
+  "study_id": "cs5063_llm_experimental_design_v2",
+  "experiment_id": "P02__openai_gpt_6_luna__basic__r02",
+  "paper_id": "P02",
+  "input_status": "approved_for_generation",
+  "model_name": "openai_gpt_6_luna",
+  "provider": "openai",
+  "model_id_requested": "gpt-6-luna",
+  "prompt_condition": "basic",
+  "run_number": 2,
+  "generation_parameters": {
+    "temperature": null,
+    "response_format": "json_object",
+    "max_output_tokens": 1800,
+    "timeout_seconds": 120,
+    "max_retries": 2
+  },
+  "config_sha256": "16703829d70d36f2161e7e183fceb2311ac48d760837e53a0d78bfd3f6b15823",
+  "input_sha256": "da1ede24adbd3d4beaf383bdc550c6ee6cdac1090897363b916c7a8f9c088aa0",
+  "prompt_sha256": "d0b53981d035037c79c0c195523b48f666803a6e0ca4ecf598487a07194cb396",
+  "system_prompt": "You are a senior machine-learning researcher. Propose a scientifically defensible experimental design using only the supplied research context. Do not claim that an unstated published choice is known. State assumptions and avoid inventing evidence. Return only valid JSON matching the supplied schema.",
+  "user_prompt": "RESEARCH CONTEXT\npaper_id: P02\nresearch_problem: Develop interpretable tabular classification.\nmethod_context: Sequential attention selects features per instance using sparse masks. Shared and step-specific transformations generate decision representations that are aggregated for prediction. Optional masked-feature reconstruction supports pretraining.\n\nINSTRUCTIONS\nPropose an experimental setup for this research problem. Address datasets, baseline models, evaluation metrics, data splitting and validation, statistical methods, and reproducibility. Give a brief scientific justification for every part, then list assumptions and risks.\n\nOUTPUT JSON SCHEMA\n{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"paper_id\":{\"type\":\"string\"},\"datasets\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"recommendations\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"justification\":{\"type\":\"string\"}},\"required\":[\"recommendations\",\"justification\"]},\"baselines\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"recommendations\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"justification\":{\"type\":\"string\"}},\"required\":[\"recommendations\",\"justification\"]},\"metrics\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"recommendations\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"justification\":{\"type\":\"string\"}},\"required\":[\"recommendations\",\"justification\"]},\"data_splitting\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"recommendations\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"justification\":{\"type\":\"string\"}},\"required\":[\"recommendations\",\"justification\"]},\"statistical_methods\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"recommendations\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"justification\":{\"type\":\"string\"}},\"required\":[\"recommendations\",\"justification\"]},\"reproducibility\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"recommendations\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"justification\":{\"type\":\"string\"}},\"required\":[\"recommendations\",\"justification\"]},\"assumptions\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"risks\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}}},\"required\":[\"paper_id\",\"datasets\",\"baselines\",\"metrics\",\"data_splitting\",\"statistical_methods\",\"reproducibility\",\"assumptions\",\"risks\"]}",
+  "started_at_utc": "2026-11-30T22:16:01.666694Z",
+  "attempts": [
+    {
+      "attempt": 1,
+      "started_at_utc": "2026-11-30T22:16:01.666760Z",
+      "status": "success"
+    }
+  ],
+  "status": "success",
+  "completed_at_utc": "2026-11-30T22:16:15.463118Z",
+  "provider_request_id": "resp_00ace66dad00aff0016b0df5a20ffc87d281a285c2be0bd127",
+  "model_id_returned": "gpt-6-luna",
+  "latency_seconds": 13.7878,
+  "input_tokens": 528,
+  "output_tokens": 1483,
+  "estimated_cost_usd": 0.0007943,
+  "raw_text": "{\n  \"paper_id\": \"P02\",\n  \"datasets\": {\n    \"recommendations\": [\n      \"Use a diverse collection of publicly available tabular classification datasets spanning binary and multiclass outcomes, varied sample sizes, feature counts, class imbalance, and mixtures of numerical and categorical features.\",\n      \"Include datasets with documented group, temporal, or repeated-measure structure when available, and evaluate them with splits that respect that structure.\",\n      \"Report dataset provenance, target definition, feature types, sample counts, missingness, and any preprocessing or exclusions.\"\n    ],\n    \"justification\": \"Diversity tests whether instance-wise sparse feature selection and aggregated decision representations generalize across tabular settings rather than a single data regime. Recording dataset characteristics makes performance and interpretation easier to contextualize. The research context does not specify particular datasets, so selection should be based on transparent inclusion criteria rather than presumed benchmark choices.\"\n  },\n  \"baselines\": {\n    \"recommendations\": [\n      \"Compare against regularized logistic regression and a conventional multilayer perceptron as transparent and neural reference models.\",\n      \"Include strong tree-based models, such as random forests and gradient-boosted trees, as non-neural tabular performance references.\",\n      \"Include an attention-based or feature-selection neural baseline where a suitable implementation is available, with its selection procedure and tuning budget documented.\",\n      \"Evaluate ablations of the proposed method: remove masked-feature reconstruction pretraining, remove or constrain sequential feature selection, and vary shared versus step-specific transformations where technically meaningful.\",\n      \"Use matched preprocessing, tuning budgets, and validation criteria across methods where feasible.\"\n    ],\n    \"justification\": \"The baselines distinguish the contribution of the proposed sequential sparse masks and decision representations from standard linear, neural, tree-based, and feature-selection approaches. Ablations help assess which described components matter. The context does not establish any particular baseline as previously used or state that a specific implementation is available.\"\n  },\n  \"metrics\": {\n    \"recommendations\": [\n      \"Report discrimination using ROC-AUC for binary classification and macro-averaged one-vs-rest ROC-AUC for multiclass classification; also report PR-AUC for imbalanced outcomes.\",\n      \"Report threshold-dependent performance using balanced accuracy, macro-F1, and class-wise precision and recall, with the operating threshold selected on validation data.\",\n      \"Report log loss and a calibration measure such as the Brier score to assess predicted probabilities.\",\n      \"Quantify interpretability-related behavior using average number of selected features per instance, mask sparsity, and selection frequency by feature; assess predictive performance as selection sparsity varies.\",\n      \"Report computation, including training and inference time, when comparing models with substantially different costs.\"\n    ],\n    \"justification\": \"No single metric captures ranking, minority-class performance, thresholded decisions, and probability quality. Selection summaries directly describe the sparse masks but do not by themselves establish that explanations are faithful or useful; they should be interpreted alongside predictive results and, if feasible, a separately specified explanation evaluation.\"\n  },\n  \"data_splitting\": {\n    \"recommendations\": [\n      \"Reserve a test set before model selection and use stratified random splits for independent observations when appropriate.\",\n      \"Use group-based or temporal splits instead of random splits when observations share entities, repeated measurements, or time-dependent structure.\",\n      \"Perform preprocessing, feature selection, imputation, categorical encoding, and any learned reconstruction pretraining using training data only within each split.\",\n      \"Tune hyperparameters and choose thresholds using training-only cross-validation or a separate validation partition; evaluate the final configuration once on the untouched test set.\",\n      \"Repeat the train-validation procedure with multiple seeds or repeated outer splits to assess sensitivity to partitioning, while preserving an independent test evaluation when data volume permits.\"\n    ],\n    \"justification\": \"These procedures limit leakage and produce a fair estimate of generalization. Structure-aware splitting is important where random splitting could place related observations in both training and test sets. Repeated evaluation characterizes split sensitivity, but the amount of data and exact split strategy must be determined from each dataset.\"\n  },\n  \"statistical_methods\": {\n    \"recommendations\": [\n      \"Report per-dataset results and uncertainty intervals across repeated runs or resamples, rather than relying only on pooled averages.\",\n      \"For paired comparisons, use paired resampling or an appropriate paired test on the same held-out observations, and state the test, sampling unit, and correction for multiple comparisons.\",\n      \"Summarize cross-dataset performance with a prespecified aggregation, such as average rank or a hierarchical analysis that retains dataset-level variation; avoid treating repeated seeds on one dataset as independent datasets.\",\n      \"Report effect sizes and uncertainty alongside significance assessments, and distinguish confirmatory comparisons from exploratory analyses.\"\n    ],\n    \"justification\": \"Paired evaluation reduces noise from differing examples, while dataset-level variation matters for claims about general tabular performance. Multiple baselines and metrics create multiple-testing concerns. Statistical conclusions should remain conditional on the selected datasets and split design.\"\n  },\n  \"reproducibility\": {\n    \"recommendations\": [\n      \"Publish code, configuration files, preprocessing details, dataset identifiers and versions, and exact train-validation-test indices where licensing permits.\",\n      \"Record random seeds, software and hardware environments, optimization settings, early-stopping rules, hyperparameter search spaces, and tuning budgets.\",\n      \"Specify mask sparsity settings, number of selection steps, shared and step-specific transformation dimensions, and whether reconstruction pretraining is used and how it is trained.\",\n      \"Run multiple seeds and report both aggregate results and variability; retain logs sufficient to reproduce model selection and final evaluation.\",\n      \"Document unavailable data or code and any deviations from the planned protocol.\"\n    ],\n    \"justification\": \"The method has architectural and training choices, including optional reconstruction pretraining, that can affect results and interpretation. Explicit configurations and data handling make comparisons auditable and help distinguish methodological effects from implementation choices.\"\n  },\n  \"assumptions\": [\n    \"The task is supervised tabular classification, and suitable labeled datasets can be obtained with documented provenance.\",\n    \"The method can provide per-instance feature masks or selection summaries that can be measured consistently.\",\n    \"The study can implement or access the proposed method and comparison models, but no specific published dataset, baseline, metric, or protocol is established by the supplied context.\",\n    \"Dataset-appropriate preprocessing and split design can be selected after inspecting data structure without using held-out outcomes.\"\n  ],\n  \"risks\": [\n    \"Results may depend strongly on dataset composition, split choice, class imbalance, or distribution shift and may not generalize to all tabular classification settings.\",\n    \"Leakage can arise if imputation, encoding, feature selection, reconstruction pretraining, or threshold choice uses validation or test information.\",\n    \"Feature-mask sparsity or selection frequency is not sufficient evidence that explanations are faithful, stable, causally meaningful, or useful to domain experts.\",\n    \"Comparisons can be biased by unequal tuning budgets, inconsistent preprocessing, or differences in computational resources.\",\n    \"Small datasets may yield unstable estimates and insufficient power for reliable paired statistical comparisons.\",\n    \"A large metric and baseline set can produce selective reporting or inflated false-positive risk unless primary comparisons and multiplicity handling are prespecified.\"\n  ]\n}",
+  "parsed_response": {
+    "paper_id": "P02",
+    "datasets": {
+      "recommendations": [
+        "Use a diverse collection of publicly available tabular classification datasets spanning binary and multiclass outcomes, varied sample sizes, feature counts, class imbalance, and mixtures of numerical and categorical features.",
+        "Include datasets with documented group, temporal, or repeated-measure structure when available, and evaluate them with splits that respect that structure.",
+        "Report dataset provenance, target definition, feature types, sample counts, missingness, and any preprocessing or exclusions."
+      ],
+      "justification": "Diversity tests whether instance-wise sparse feature selection and aggregated decision representations generalize across tabular settings rather than a single data regime. Recording dataset characteristics makes performance and interpretation easier to contextualize. The research context does not specify particular datasets, so selection should be based on transparent inclusion criteria rather than presumed benchmark choices."
+    },
+    "baselines": {
+      "recommendations": [
+        "Compare against regularized logistic regression and a conventional multilayer perceptron as transparent and neural reference models.",
+        "Include strong tree-based models, such as random forests and gradient-boosted trees, as non-neural tabular performance references.",
+        "Include an attention-based or feature-selection neural baseline where a suitable implementation is available, with its selection procedure and tuning budget documented.",
+        "Evaluate ablations of the proposed method: remove masked-feature reconstruction pretraining, remove or constrain sequential feature selection, and vary shared versus step-specific transformations where technically meaningful.",
+        "Use matched preprocessing, tuning budgets, and validation criteria across methods where feasible."
+      ],
+      "justification": "The baselines distinguish the contribution of the proposed sequential sparse masks and decision representations from standard linear, neural, tree-based, and feature-selection approaches. Ablations help assess which described components matter. The context does not establish any particular baseline as previously used or state that a specific implementation is available."
+    },
+    "metrics": {
+      "recommendations": [
+        "Report discrimination using ROC-AUC for binary classification and macro-averaged one-vs-rest ROC-AUC for multiclass classification; also report PR-AUC for imbalanced outcomes.",
+        "Report threshold-dependent performance using balanced accuracy, macro-F1, and class-wise precision and recall, with the operating threshold selected on validation data.",
+        "Report log loss and a calibration measure such as the Brier score to assess predicted probabilities.",
+        "Quantify interpretability-related behavior using average number of selected features per instance, mask sparsity, and selection frequency by feature; assess predictive performance as selection sparsity varies.",
+        "Report computation, including training and inference time, when comparing models with substantially different costs."
+      ],
+      "justification": "No single metric captures ranking, minority-class performance, thresholded decisions, and probability quality. Selection summaries directly describe the sparse masks but do not by themselves establish that explanations are faithful or useful; they should be interpreted alongside predictive results and, if feasible, a separately specified explanation evaluation."
+    },
+    "data_splitting": {
+      "recommendations": [
+        "Reserve a test set before model selection and use stratified random splits for independent observations when appropriate.",
+        "Use group-based or temporal splits instead of random splits when observations share entities, repeated measurements, or time-dependent structure.",
+        "Perform preprocessing, feature selection, imputation, categorical encoding, and any learned reconstruction pretraining using training data only within each split.",
+        "Tune hyperparameters and choose thresholds using training-only cross-validation or a separate validation partition; evaluate the final configuration once on the untouched test set.",
+        "Repeat the train-validation procedure with multiple seeds or repeated outer splits to assess sensitivity to partitioning, while preserving an independent test evaluation when data volume permits."
+      ],
+      "justification": "These procedures limit leakage and produce a fair estimate of generalization. Structure-aware splitting is important where random splitting could place related observations in both training and test sets. Repeated evaluation characterizes split sensitivity, but the amount of data and exact split strategy must be determined from each dataset."
+    },
+    "statistical_methods": {
+      "recommendations": [
+        "Report per-dataset results and uncertainty intervals across repeated runs or resamples, rather than relying only on pooled averages.",
+        "For paired comparisons, use paired resampling or an appropriate paired test on the same held-out observations, and state the test, sampling unit, and correction for multiple comparisons.",
+        "Summarize cross-dataset performance with a prespecified aggregation, such as average rank or a hierarchical analysis that retains dataset-level variation; avoid treating repeated seeds on one dataset as independent datasets.",
+        "Report effect sizes and uncertainty alongside significance assessments, and distinguish confirmatory comparisons from exploratory analyses."
+      ],
+      "justification": "Paired evaluation reduces noise from differing examples, while dataset-level variation matters for claims about general tabular performance. Multiple baselines and metrics create multiple-testing concerns. Statistical conclusions should remain conditional on the selected datasets and split design."
+    },
+    "reproducibility": {
+      "recommendations": [
+        "Publish code, configuration files, preprocessing details, dataset identifiers and versions, and exact train-validation-test indices where licensing permits.",
+        "Record random seeds, software and hardware environments, optimization settings, early-stopping rules, hyperparameter search spaces, and tuning budgets.",
+        "Specify mask sparsity settings, number of selection steps, shared and step-specific transformation dimensions, and whether reconstruction pretraining is used and how it is trained.",
+        "Run multiple seeds and report both aggregate results and variability; retain logs sufficient to reproduce model selection and final evaluation.",
+        "Document unavailable data or code and any deviations from the planned protocol."
+      ],
+      "justification": "The method has architectural and training choices, including optional reconstruction pretraining, that can affect results and interpretation. Explicit configurations and data handling make comparisons auditable and help distinguish methodological effects from implementation choices."
+    },
+    "assumptions": [
+      "The task is supervised tabular classification, and suitable labeled datasets can be obtained with documented provenance.",
+      "The method can provide per-instance feature masks or selection summaries that can be measured consistently.",
+      "The study can implement or access the proposed method and comparison models, but no specific published dataset, baseline, metric, or protocol is established by the supplied context.",
+      "Dataset-appropriate preprocessing and split design can be selected after inspecting data structure without using held-out outcomes."
+    ],
+    "risks": [
+      "Results may depend strongly on dataset composition, split choice, class imbalance, or distribution shift and may not generalize to all tabular classification settings.",
+      "Leakage can arise if imputation, encoding, feature selection, reconstruction pretraining, or threshold choice uses validation or test information.",
+      "Feature-mask sparsity or selection frequency is not sufficient evidence that explanations are faithful, stable, causally meaningful, or useful to domain experts.",
+      "Comparisons can be biased by unequal tuning budgets, inconsistent preprocessing, or differences in computational resources.",
+      "Small datasets may yield unstable estimates and insufficient power for reliable paired statistical comparisons.",
+      "A large metric and baseline set can produce selective reporting or inflated false-positive risk unless primary comparisons and multiplicity handling are prespecified."
+    ]
+  },
+  "raw_provider_response": {
+    "access_programs": null,
+    "background": false,
+    "billing": {
+      "payer": "developer"
+    },
+    "completed_at": 1796076975,
+    "created_at": 1796076962,
+    "error": null,
+    "frequency_penalty": 0.0,
+    "id": "resp_00ace66dad00aff0016b0df5a20ffc87d281a285c2be0bd127",
+    "image": {
+      "context_compression": "disabled"
+    },
+    "incomplete_details": null,
+    "input_transformations": [],
+    "instructions": null,
+    "max_output_tokens": 1800,
+    "max_tool_calls": null,
+    "model": "gpt-6-luna",
+    "moderation": null,
+    "object": "response",
+    "output": [
+      {
+        "content": [
+          {
+            "annotations": [],
+            "logprobs": [],
+            "text": "{\n  \"paper_id\": \"P02\",\n  \"datasets\": {\n    \"recommendations\": [\n      \"Use a diverse collection of publicly available tabular classification datasets spanning binary and multiclass outcomes, varied sample sizes, feature counts, class imbalance, and mixtures of numerical and categorical features.\",\n      \"Include datasets with documented group, temporal, or repeated-measure structure when available, and evaluate them with splits that respect that structure.\",\n      \"Report dataset provenance, target definition, feature types, sample counts, missingness, and any preprocessing or exclusions.\"\n    ],\n    \"justification\": \"Diversity tests whether instance-wise sparse feature selection and aggregated decision representations generalize across tabular settings rather than a single data regime. Recording dataset characteristics makes performance and interpretation easier to contextualize. The research context does not specify particular datasets, so selection should be based on transparent inclusion criteria rather than presumed benchmark choices.\"\n  },\n  \"baselines\": {\n    \"recommendations\": [\n      \"Compare against regularized logistic regression and a conventional multilayer perceptron as transparent and neural reference models.\",\n      \"Include strong tree-based models, such as random forests and gradient-boosted trees, as non-neural tabular performance references.\",\n      \"Include an attention-based or feature-selection neural baseline where a suitable implementation is available, with its selection procedure and tuning budget documented.\",\n      \"Evaluate ablations of the proposed method: remove masked-feature reconstruction pretraining, remove or constrain sequential feature selection, and vary shared versus step-specific transformations where technically meaningful.\",\n      \"Use matched preprocessing, tuning budgets, and validation criteria across methods where feasible.\"\n    ],\n    \"justification\": \"The baselines distinguish the contribution of the proposed sequential sparse masks and decision representations from standard linear, neural, tree-based, and feature-selection approaches. Ablations help assess which described components matter. The context does not establish any particular baseline as previously used or state that a specific implementation is available.\"\n  },\n  \"metrics\": {\n    \"recommendations\": [\n      \"Report discrimination using ROC-AUC for binary classification and macro-averaged one-vs-rest ROC-AUC for multiclass classification; also report PR-AUC for imbalanced outcomes.\",\n      \"Report threshold-dependent performance using balanced accuracy, macro-F1, and class-wise precision and recall, with the operating threshold selected on validation data.\",\n      \"Report log loss and a calibration measure such as the Brier score to assess predicted probabilities.\",\n      \"Quantify interpretability-related behavior using average number of selected features per instance, mask sparsity, and selection frequency by feature; assess predictive performance as selection sparsity varies.\",\n      \"Report computation, including training and inference time, when comparing models with substantially different costs.\"\n    ],\n    \"justification\": \"No single metric captures ranking, minority-class performance, thresholded decisions, and probability quality. Selection summaries directly describe the sparse masks but do not by themselves establish that explanations are faithful or useful; they should be interpreted alongside predictive results and, if feasible, a separately specified explanation evaluation.\"\n  },\n  \"data_splitting\": {\n    \"recommendations\": [\n      \"Reserve a test set before model selection and use stratified random splits for independent observations when appropriate.\",\n      \"Use group-based or temporal splits instead of random splits when observations share entities, repeated measurements, or time-dependent structure.\",\n      \"Perform preprocessing, feature selection, imputation, categorical encoding, and any learned reconstruction pretraining using training data only within each split.\",\n      \"Tune hyperparameters and choose thresholds using training-only cross-validation or a separate validation partition; evaluate the final configuration once on the untouched test set.\",\n      \"Repeat the train-validation procedure with multiple seeds or repeated outer splits to assess sensitivity to partitioning, while preserving an independent test evaluation when data volume permits.\"\n    ],\n    \"justification\": \"These procedures limit leakage and produce a fair estimate of generalization. Structure-aware splitting is important where random splitting could place related observations in both training and test sets. Repeated evaluation characterizes split sensitivity, but the amount of data and exact split strategy must be determined from each dataset.\"\n  },\n  \"statistical_methods\": {\n    \"recommendations\": [\n      \"Report per-dataset results and uncertainty intervals across repeated runs or resamples, rather than relying only on pooled averages.\",\n      \"For paired comparisons, use paired resampling or an appropriate paired test on the same held-out observations, and state the test, sampling unit, and correction for multiple comparisons.\",\n      \"Summarize cross-dataset performance with a prespecified aggregation, such as average rank or a hierarchical analysis that retains dataset-level variation; avoid treating repeated seeds on one dataset as independent datasets.\",\n      \"Report effect sizes and uncertainty alongside significance assessments, and distinguish confirmatory comparisons from exploratory analyses.\"\n    ],\n    \"justification\": \"Paired evaluation reduces noise from differing examples, while dataset-level variation matters for claims about general tabular performance. Multiple baselines and metrics create multiple-testing concerns. Statistical conclusions should remain conditional on the selected datasets and split design.\"\n  },\n  \"reproducibility\": {\n    \"recommendations\": [\n      \"Publish code, configuration files, preprocessing details, dataset identifiers and versions, and exact train-validation-test indices where licensing permits.\",\n      \"Record random seeds, software and hardware environments, optimization settings, early-stopping rules, hyperparameter search spaces, and tuning budgets.\",\n      \"Specify mask sparsity settings, number of selection steps, shared and step-specific transformation dimensions, and whether reconstruction pretraining is used and how it is trained.\",\n      \"Run multiple seeds and report both aggregate results and variability; retain logs sufficient to reproduce model selection and final evaluation.\",\n      \"Document unavailable data or code and any deviations from the planned protocol.\"\n    ],\n    \"justification\": \"The method has architectural and training choices, including optional reconstruction pretraining, that can affect results and interpretation. Explicit configurations and data handling make comparisons auditable and help distinguish methodological effects from implementation choices.\"\n  },\n  \"assumptions\": [\n    \"The task is supervised tabular classification, and suitable labeled datasets can be obtained with documented provenance.\",\n    \"The method can provide per-instance feature masks or selection summaries that can be measured consistently.\",\n    \"The study can implement or access the proposed method and comparison models, but no specific published dataset, baseline, metric, or protocol is established by the supplied context.\",\n    \"Dataset-appropriate preprocessing and split design can be selected after inspecting data structure without using held-out outcomes.\"\n  ],\n  \"risks\": [\n    \"Results may depend strongly on dataset composition, split choice, class imbalance, or distribution shift and may not generalize to all tabular classification settings.\",\n    \"Leakage can arise if imputation, encoding, feature selection, reconstruction pretraining, or threshold choice uses validation or test information.\",\n    \"Feature-mask sparsity or selection frequency is not sufficient evidence that explanations are faithful, stable, causally meaningful, or useful to domain experts.\",\n    \"Comparisons can be biased by unequal tuning budgets, inconsistent preprocessing, or differences in computational resources.\",\n    \"Small datasets may yield unstable estimates and insufficient power for reliable paired statistical comparisons.\",\n    \"A large metric and baseline set can produce selective reporting or inflated false-positive risk unless primary comparisons and multiplicity handling are prespecified.\"\n  ]\n}",
+            "type": "output_text"
+          }
+        ],
+        "id": "msg_00ace66dad00aff0016b0df5a26c3087d2b6d23e4f54d5c92a",
+        "phase": "final_answer",
+        "role": "assistant",
+        "status": "completed",
+        "type": "message"
+      }
+    ],
+    "parallel_tool_calls": true,
+    "presence_penalty": 0.0,
+    "previous_response_id": null,
+    "prompt_cache_key": null,
+    "prompt_cache_retention": "24h",
+    "reasoning": {
+      "context": "all_turns",
+      "effort": "low",
+      "mode": "standard",
+      "summary": null
+    },
+    "safety_identifier": null,
+    "service_tier": "default",
+    "status": "completed",
+    "store": false,
+    "temperature": 1.0,
+    "text": {
+      "format": {
+        "type": "json_object"
+      },
+      "verbosity": "medium"
+    },
+    "tool_choice": "auto",
+    "tool_usage": {
+      "image_gen": {
+        "input_tokens": 0,
+        "input_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 0
+        },
+        "output_tokens": 0,
+        "output_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 0
+        },
+        "total_tokens": 0
+      },
+      "web_search": {
+        "num_requests": 0
+      }
+    },
+    "tools": [],
+    "top_logprobs": 0,
+    "top_p": 0.98,
+    "truncation": "disabled",
+    "usage": {
+      "input_tokens": 528,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 1483,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 2011
+    },
+    "user": null,
+    "metadata": {}
+  }
+}

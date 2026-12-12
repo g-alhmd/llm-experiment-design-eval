@@ -1,0 +1,44 @@
+[
+  {
+    "paper_id": "P01",
+    "status": "approved_for_generation",
+    "research_problem": "Compare deep architectures for supervised tabular classification.",
+    "method_context": "A feature-tokenizing Transformer represents numerical and categorical variables as tokens, applies feature-level attention and uses an aggregate token to predict class labels. A residual architecture is also investigated.",
+    "context_type": "masked methodology paraphrase"
+  },
+  {
+    "paper_id": "P02",
+    "status": "approved_for_generation",
+    "research_problem": "Develop interpretable tabular classification.",
+    "method_context": "Sequential attention selects features per instance using sparse masks. Shared and step-specific transformations generate decision representations that are aggregated for prediction. Optional masked-feature reconstruction supports pretraining.",
+    "context_type": "masked methodology paraphrase"
+  },
+  {
+    "paper_id": "P03",
+    "status": "approved_for_generation",
+    "research_problem": "Investigate why tree-based learners and neural networks differ in tabular classification.",
+    "method_context": "Investigate sensitivity to target-function irregularity, irrelevant features and feature orientation through controlled transformations of tabular data.",
+    "context_type": "masked methodology paraphrase"
+  },
+  {
+    "paper_id": "P04",
+    "status": "approved_for_generation",
+    "research_problem": "Efficient classification of small tabular datasets.",
+    "method_context": "A prior-data fitted Transformer learns from synthetic tasks sampled from structural causal models and Bayesian neural networks. Labeled context and unlabeled query features are processed in a forward pass without task-specific gradient updates.",
+    "context_type": "masked methodology paraphrase"
+  },
+  {
+    "paper_id": "P05",
+    "status": "approved_for_generation",
+    "research_problem": "Improve accuracy and efficiency of tabular regression.",
+    "method_context": "An ensemble of feed-forward networks shares most weights while retaining member-specific parameters. Members are trained jointly and their continuous predictions are averaged.",
+    "context_type": "masked methodology paraphrase"
+  },
+  {
+    "paper_id": "P06",
+    "status": "approved_for_generation",
+    "research_problem": "Improve prediction accuracy and efficiency on small tabular regression datasets.",
+    "method_context": "A Transformer attends across features and samples and is pretrained on synthetic tasks generated from structural causal models. Masked target prediction enables in-context inference of continuous targets from labeled examples.",
+    "context_type": "masked methodology paraphrase"
+  }
+]

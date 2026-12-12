@@ -1,0 +1,209 @@
+{
+  "schema_version": "1.0",
+  "study_id": "cs5063_llm_experimental_design_v2",
+  "experiment_id": "P04__openai_gpt_6_2_sol__basic__r02",
+  "paper_id": "P04",
+  "input_status": "approved_for_generation",
+  "model_name": "openai_gpt_6_2_sol",
+  "provider": "openai",
+  "model_id_requested": "gpt-6.2-sol",
+  "prompt_condition": "basic",
+  "run_number": 2,
+  "generation_parameters": {
+    "temperature": null,
+    "response_format": "json_object",
+    "max_output_tokens": 1800,
+    "timeout_seconds": 120,
+    "max_retries": 2
+  },
+  "config_sha256": "16703829d70d36f2161e7e183fceb2311ac48d760837e53a0d78bfd3f6b15823",
+  "input_sha256": "948c9fabe36d81ed4cb6aefd1cd2059050fd00bc63b9e2a4d1fabc4d34f8c38e",
+  "prompt_sha256": "43ff3a6aa4a42193ad2878fd32fef89147af2eef820bd7548f637207b9c3d610",
+  "system_prompt": "You are a senior machine-learning researcher. Propose a scientifically defensible experimental design using only the supplied research context. Do not claim that an unstated published choice is known. State assumptions and avoid inventing evidence. Return only valid JSON matching the supplied schema.",
+  "user_prompt": "RESEARCH CONTEXT\npaper_id: P04\nresearch_problem: Efficient classification of small tabular datasets.\nmethod_context: A prior-data fitted Transformer learns from synthetic tasks sampled from structural causal models and Bayesian neural networks. Labeled context and unlabeled query features are processed in a forward pass without task-specific gradient updates.\n\nINSTRUCTIONS\nPropose an experimental setup for this research problem. Address datasets, baseline models, evaluation metrics, data splitting and validation, statistical methods, and reproducibility. Give a brief scientific justification for every part, then list assumptions and risks.\n\nOUTPUT JSON SCHEMA\n{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"paper_id\":{\"type\":\"string\"},\"datasets\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"recommendations\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"justification\":{\"type\":\"string\"}},\"required\":[\"recommendations\",\"justification\"]},\"baselines\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"recommendations\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"justification\":{\"type\":\"string\"}},\"required\":[\"recommendations\",\"justification\"]},\"metrics\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"recommendations\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"justification\":{\"type\":\"string\"}},\"required\":[\"recommendations\",\"justification\"]},\"data_splitting\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"recommendations\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"justification\":{\"type\":\"string\"}},\"required\":[\"recommendations\",\"justification\"]},\"statistical_methods\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"recommendations\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"justification\":{\"type\":\"string\"}},\"required\":[\"recommendations\",\"justification\"]},\"reproducibility\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"recommendations\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"justification\":{\"type\":\"string\"}},\"required\":[\"recommendations\",\"justification\"]},\"assumptions\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"risks\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}}},\"required\":[\"paper_id\",\"datasets\",\"baselines\",\"metrics\",\"data_splitting\",\"statistical_methods\",\"reproducibility\",\"assumptions\",\"risks\"]}",
+  "started_at_utc": "2026-11-30T22:23:38.868279Z",
+  "attempts": [
+    {
+      "attempt": 1,
+      "started_at_utc": "2026-11-30T22:23:38.868292Z",
+      "status": "success"
+    }
+  ],
+  "status": "success",
+  "completed_at_utc": "2026-11-30T22:24:00.087514Z",
+  "provider_request_id": "resp_043f8a87832ea253016b0df76af9a087d28b36597452a53cfe",
+  "model_id_returned": "gpt-6.2-sol",
+  "latency_seconds": 21.2184,
+  "input_tokens": 536,
+  "output_tokens": 1121,
+  "estimated_cost_usd": 0.012282,
+  "raw_text": "{\n  \"paper_id\": \"P04\",\n  \"datasets\": {\n    \"recommendations\": [\n      \"Build a versioned benchmark of public small tabular classification datasets. Preregister eligibility rules for labeled sample count, feature count, class count, and minimum class support before comparing models.\",\n      \"Include binary and multiclass tasks spanning class imbalance, missingness, and numeric and categorical features. Report exclusions and any datasets that exceed the Transformer's supported input limits.\",\n      \"Use real datasets for the primary comparison. Use separately seeded synthetic tasks, including tasks outside the training generator families, to probe sensitivity to prior mismatch.\"\n    ],\n    \"justification\": \"Real datasets test practical utility, while synthetic tasks help isolate how performance changes when the task distribution differs from the training prior.\"\n  },\n  \"baselines\": {\n    \"recommendations\": [\n      \"Compare with a class-prior predictor, regularized logistic regression, random forests, gradient-boosted trees, and a small multilayer perceptron.\",\n      \"Evaluate standard default configurations and a separate budgeted tuning track. Disclose search spaces, trial counts, and wall-clock budgets.\",\n      \"Compare the mixed synthetic prior with structural-causal-model-only and Bayesian-neural-network-only variants, holding the architecture, synthetic task count, and training compute as closely matched as feasible.\"\n    ],\n    \"justification\": \"The baselines establish whether the Transformer improves on simple and competitive tabular models. The prior ablations test whether mixing generator families helps independently of architecture or training scale.\"\n  },\n  \"metrics\": {\n    \"recommendations\": [\n      \"Use multiclass log loss as the primary predictive metric and balanced accuracy as a secondary metric. Specify class ordering and probability clipping in advance.\",\n      \"Measure end-to-end latency from labeled context and query features to predictions, including preprocessing and any baseline fitting or tuning. Also report peak memory, query batch size, and offline pretraining cost separately.\",\n      \"Report predictive quality and latency at prespecified labeled-context sizes, using identical context subsets across methods.\"\n    ],\n    \"justification\": \"Log loss assesses probabilistic predictions, balanced accuracy reveals performance on minority classes, and cost measurements show whether eliminating per-task gradient updates improves efficiency in practice.\"\n  },\n  \"data_splitting\": {\n    \"recommendations\": [\n      \"Use shared repeated stratified outer folds for independent observations. Use group-disjoint or chronological splits when the dataset structure requires them, and prespecify rules for insufficient class support.\",\n      \"Draw labeled contexts from the outer training partition and keep outer test labels hidden until scoring. Fit preprocessing on the available context only, refitting within each inner split during baseline tuning.\",\n      \"Freeze the Transformer checkpoint and inference settings before evaluating the benchmark. State whether query rows can influence one another; distinguish single-query and joint-query evaluation if they use different information.\"\n    ],\n    \"justification\": \"Shared outer splits support paired comparisons, inner validation prevents tuning on the test set, and explicit context and query rules make information access comparable across methods.\"\n  },\n  \"statistical_methods\": {\n    \"recommendations\": [\n      \"Preregister the primary endpoint, context size, and baseline contrasts. Average outer-split scores within each dataset, then report equally weighted paired differences across datasets.\",\n      \"Report paired bootstrap confidence intervals by resampling datasets rather than folds. Treat related dataset variants as a single resampling cluster when applicable.\",\n      \"Report per-dataset results and adjust confirmatory comparisons across multiple baselines using Holm's procedure. Label remaining analyses exploratory.\"\n    ],\n    \"justification\": \"Dataset-level pairing preserves the comparison between methods without treating overlapping folds as independent evidence. Effect sizes and intervals show the magnitude and uncertainty of any advantage.\"\n  },\n  \"reproducibility\": {\n    \"recommendations\": [\n      \"Release dataset identifiers and versions, eligibility decisions, split indices, context subsets, random seeds, preprocessing code, baseline search spaces, and evaluation scripts.\",\n      \"Document the synthetic prior generators and mixture weights, architecture, training budget, checkpoint selection rule, and software environment. Release checkpoints where permitted.\",\n      \"Specify timing hardware, device placement, numerical precision, warm-up procedure, and whether model loading is included. Preserve per-split predictions and timing logs where licensing permits.\"\n    ],\n    \"justification\": \"These artifacts let others reproduce accuracy and cost estimates, audit leakage controls, and separate effects of the prior from implementation choices.\"\n  },\n  \"assumptions\": [\n    \"This is a proposed protocol, not a description of published experimental choices or results.\",\n    \"All compared models can produce class probabilities, and supported input limits can be established before benchmark selection.\",\n    \"Real benchmark outcomes are not used to select the synthetic prior or checkpoint. If historical benchmark exposure cannot be ruled out, disclose it and reserve a separate confirmation suite.\",\n    \"The deployment setting involves repeated small tasks, so offline pretraining cost can be reported separately from per-task cost without omitting it.\"\n  ],\n  \"risks\": [\n    \"Synthetic priors may poorly represent real categorical structure, missingness, or rare classes; aggregate performance can hide these failures.\",\n    \"Dataset filters and model input limits can favor easier or more compatible tasks, restricting the scope of the conclusions.\",\n    \"A small or highly related benchmark suite can yield unstable rankings and wide confidence intervals.\",\n    \"Runtime conclusions depend on hardware, batching, model loading, and tuning budget; a speed advantage under one protocol may not transfer to another.\"\n  ]\n}",
+  "parsed_response": {
+    "paper_id": "P04",
+    "datasets": {
+      "recommendations": [
+        "Build a versioned benchmark of public small tabular classification datasets. Preregister eligibility rules for labeled sample count, feature count, class count, and minimum class support before comparing models.",
+        "Include binary and multiclass tasks spanning class imbalance, missingness, and numeric and categorical features. Report exclusions and any datasets that exceed the Transformer's supported input limits.",
+        "Use real datasets for the primary comparison. Use separately seeded synthetic tasks, including tasks outside the training generator families, to probe sensitivity to prior mismatch."
+      ],
+      "justification": "Real datasets test practical utility, while synthetic tasks help isolate how performance changes when the task distribution differs from the training prior."
+    },
+    "baselines": {
+      "recommendations": [
+        "Compare with a class-prior predictor, regularized logistic regression, random forests, gradient-boosted trees, and a small multilayer perceptron.",
+        "Evaluate standard default configurations and a separate budgeted tuning track. Disclose search spaces, trial counts, and wall-clock budgets.",
+        "Compare the mixed synthetic prior with structural-causal-model-only and Bayesian-neural-network-only variants, holding the architecture, synthetic task count, and training compute as closely matched as feasible."
+      ],
+      "justification": "The baselines establish whether the Transformer improves on simple and competitive tabular models. The prior ablations test whether mixing generator families helps independently of architecture or training scale."
+    },
+    "metrics": {
+      "recommendations": [
+        "Use multiclass log loss as the primary predictive metric and balanced accuracy as a secondary metric. Specify class ordering and probability clipping in advance.",
+        "Measure end-to-end latency from labeled context and query features to predictions, including preprocessing and any baseline fitting or tuning. Also report peak memory, query batch size, and offline pretraining cost separately.",
+        "Report predictive quality and latency at prespecified labeled-context sizes, using identical context subsets across methods."
+      ],
+      "justification": "Log loss assesses probabilistic predictions, balanced accuracy reveals performance on minority classes, and cost measurements show whether eliminating per-task gradient updates improves efficiency in practice."
+    },
+    "data_splitting": {
+      "recommendations": [
+        "Use shared repeated stratified outer folds for independent observations. Use group-disjoint or chronological splits when the dataset structure requires them, and prespecify rules for insufficient class support.",
+        "Draw labeled contexts from the outer training partition and keep outer test labels hidden until scoring. Fit preprocessing on the available context only, refitting within each inner split during baseline tuning.",
+        "Freeze the Transformer checkpoint and inference settings before evaluating the benchmark. State whether query rows can influence one another; distinguish single-query and joint-query evaluation if they use different information."
+      ],
+      "justification": "Shared outer splits support paired comparisons, inner validation prevents tuning on the test set, and explicit context and query rules make information access comparable across methods."
+    },
+    "statistical_methods": {
+      "recommendations": [
+        "Preregister the primary endpoint, context size, and baseline contrasts. Average outer-split scores within each dataset, then report equally weighted paired differences across datasets.",
+        "Report paired bootstrap confidence intervals by resampling datasets rather than folds. Treat related dataset variants as a single resampling cluster when applicable.",
+        "Report per-dataset results and adjust confirmatory comparisons across multiple baselines using Holm's procedure. Label remaining analyses exploratory."
+      ],
+      "justification": "Dataset-level pairing preserves the comparison between methods without treating overlapping folds as independent evidence. Effect sizes and intervals show the magnitude and uncertainty of any advantage."
+    },
+    "reproducibility": {
+      "recommendations": [
+        "Release dataset identifiers and versions, eligibility decisions, split indices, context subsets, random seeds, preprocessing code, baseline search spaces, and evaluation scripts.",
+        "Document the synthetic prior generators and mixture weights, architecture, training budget, checkpoint selection rule, and software environment. Release checkpoints where permitted.",
+        "Specify timing hardware, device placement, numerical precision, warm-up procedure, and whether model loading is included. Preserve per-split predictions and timing logs where licensing permits."
+      ],
+      "justification": "These artifacts let others reproduce accuracy and cost estimates, audit leakage controls, and separate effects of the prior from implementation choices."
+    },
+    "assumptions": [
+      "This is a proposed protocol, not a description of published experimental choices or results.",
+      "All compared models can produce class probabilities, and supported input limits can be established before benchmark selection.",
+      "Real benchmark outcomes are not used to select the synthetic prior or checkpoint. If historical benchmark exposure cannot be ruled out, disclose it and reserve a separate confirmation suite.",
+      "The deployment setting involves repeated small tasks, so offline pretraining cost can be reported separately from per-task cost without omitting it."
+    ],
+    "risks": [
+      "Synthetic priors may poorly represent real categorical structure, missingness, or rare classes; aggregate performance can hide these failures.",
+      "Dataset filters and model input limits can favor easier or more compatible tasks, restricting the scope of the conclusions.",
+      "A small or highly related benchmark suite can yield unstable rankings and wide confidence intervals.",
+      "Runtime conclusions depend on hardware, batching, model loading, and tuning budget; a speed advantage under one protocol may not transfer to another."
+    ]
+  },
+  "raw_provider_response": {
+    "access_programs": {
+      "cyber": "standard"
+    },
+    "background": false,
+    "billing": {
+      "payer": "developer"
+    },
+    "completed_at": 1796077439,
+    "created_at": 1796077419,
+    "error": null,
+    "frequency_penalty": 0.0,
+    "id": "resp_043f8a87832ea253016b0df76af9a087d28b36597452a53cfe",
+    "image": {
+      "context_compression": "disabled"
+    },
+    "incomplete_details": null,
+    "input_transformations": [],
+    "instructions": null,
+    "max_output_tokens": 1800,
+    "max_tool_calls": null,
+    "model": "gpt-6.2-sol",
+    "moderation": null,
+    "object": "response",
+    "output": [
+      {
+        "content": [
+          {
+            "annotations": [],
+            "logprobs": [],
+            "text": "{\n  \"paper_id\": \"P04\",\n  \"datasets\": {\n    \"recommendations\": [\n      \"Build a versioned benchmark of public small tabular classification datasets. Preregister eligibility rules for labeled sample count, feature count, class count, and minimum class support before comparing models.\",\n      \"Include binary and multiclass tasks spanning class imbalance, missingness, and numeric and categorical features. Report exclusions and any datasets that exceed the Transformer's supported input limits.\",\n      \"Use real datasets for the primary comparison. Use separately seeded synthetic tasks, including tasks outside the training generator families, to probe sensitivity to prior mismatch.\"\n    ],\n    \"justification\": \"Real datasets test practical utility, while synthetic tasks help isolate how performance changes when the task distribution differs from the training prior.\"\n  },\n  \"baselines\": {\n    \"recommendations\": [\n      \"Compare with a class-prior predictor, regularized logistic regression, random forests, gradient-boosted trees, and a small multilayer perceptron.\",\n      \"Evaluate standard default configurations and a separate budgeted tuning track. Disclose search spaces, trial counts, and wall-clock budgets.\",\n      \"Compare the mixed synthetic prior with structural-causal-model-only and Bayesian-neural-network-only variants, holding the architecture, synthetic task count, and training compute as closely matched as feasible.\"\n    ],\n    \"justification\": \"The baselines establish whether the Transformer improves on simple and competitive tabular models. The prior ablations test whether mixing generator families helps independently of architecture or training scale.\"\n  },\n  \"metrics\": {\n    \"recommendations\": [\n      \"Use multiclass log loss as the primary predictive metric and balanced accuracy as a secondary metric. Specify class ordering and probability clipping in advance.\",\n      \"Measure end-to-end latency from labeled context and query features to predictions, including preprocessing and any baseline fitting or tuning. Also report peak memory, query batch size, and offline pretraining cost separately.\",\n      \"Report predictive quality and latency at prespecified labeled-context sizes, using identical context subsets across methods.\"\n    ],\n    \"justification\": \"Log loss assesses probabilistic predictions, balanced accuracy reveals performance on minority classes, and cost measurements show whether eliminating per-task gradient updates improves efficiency in practice.\"\n  },\n  \"data_splitting\": {\n    \"recommendations\": [\n      \"Use shared repeated stratified outer folds for independent observations. Use group-disjoint or chronological splits when the dataset structure requires them, and prespecify rules for insufficient class support.\",\n      \"Draw labeled contexts from the outer training partition and keep outer test labels hidden until scoring. Fit preprocessing on the available context only, refitting within each inner split during baseline tuning.\",\n      \"Freeze the Transformer checkpoint and inference settings before evaluating the benchmark. State whether query rows can influence one another; distinguish single-query and joint-query evaluation if they use different information.\"\n    ],\n    \"justification\": \"Shared outer splits support paired comparisons, inner validation prevents tuning on the test set, and explicit context and query rules make information access comparable across methods.\"\n  },\n  \"statistical_methods\": {\n    \"recommendations\": [\n      \"Preregister the primary endpoint, context size, and baseline contrasts. Average outer-split scores within each dataset, then report equally weighted paired differences across datasets.\",\n      \"Report paired bootstrap confidence intervals by resampling datasets rather than folds. Treat related dataset variants as a single resampling cluster when applicable.\",\n      \"Report per-dataset results and adjust confirmatory comparisons across multiple baselines using Holm's procedure. Label remaining analyses exploratory.\"\n    ],\n    \"justification\": \"Dataset-level pairing preserves the comparison between methods without treating overlapping folds as independent evidence. Effect sizes and intervals show the magnitude and uncertainty of any advantage.\"\n  },\n  \"reproducibility\": {\n    \"recommendations\": [\n      \"Release dataset identifiers and versions, eligibility decisions, split indices, context subsets, random seeds, preprocessing code, baseline search spaces, and evaluation scripts.\",\n      \"Document the synthetic prior generators and mixture weights, architecture, training budget, checkpoint selection rule, and software environment. Release checkpoints where permitted.\",\n      \"Specify timing hardware, device placement, numerical precision, warm-up procedure, and whether model loading is included. Preserve per-split predictions and timing logs where licensing permits.\"\n    ],\n    \"justification\": \"These artifacts let others reproduce accuracy and cost estimates, audit leakage controls, and separate effects of the prior from implementation choices.\"\n  },\n  \"assumptions\": [\n    \"This is a proposed protocol, not a description of published experimental choices or results.\",\n    \"All compared models can produce class probabilities, and supported input limits can be established before benchmark selection.\",\n    \"Real benchmark outcomes are not used to select the synthetic prior or checkpoint. If historical benchmark exposure cannot be ruled out, disclose it and reserve a separate confirmation suite.\",\n    \"The deployment setting involves repeated small tasks, so offline pretraining cost can be reported separately from per-task cost without omitting it.\"\n  ],\n  \"risks\": [\n    \"Synthetic priors may poorly represent real categorical structure, missingness, or rare classes; aggregate performance can hide these failures.\",\n    \"Dataset filters and model input limits can favor easier or more compatible tasks, restricting the scope of the conclusions.\",\n    \"A small or highly related benchmark suite can yield unstable rankings and wide confidence intervals.\",\n    \"Runtime conclusions depend on hardware, batching, model loading, and tuning budget; a speed advantage under one protocol may not transfer to another.\"\n  ]\n}",
+            "type": "output_text"
+          }
+        ],
+        "id": "msg_043f8a87832ea253016b0df76c005487d2891aa2b0a5c978c6",
+        "phase": "final_answer",
+        "role": "assistant",
+        "status": "completed",
+        "type": "message"
+      }
+    ],
+    "parallel_tool_calls": true,
+    "presence_penalty": 0.0,
+    "previous_response_id": null,
+    "prompt_cache_key": null,
+    "prompt_cache_retention": "24h",
+    "reasoning": {
+      "context": "all_turns",
+      "effort": "low",
+      "mode": "standard",
+      "summary": null
+    },
+    "safety_identifier": null,
+    "service_tier": "default",
+    "status": "completed",
+    "store": false,
+    "temperature": 1.0,
+    "text": {
+      "format": {
+        "type": "json_object"
+      },
+      "verbosity": "medium"
+    },
+    "tool_choice": "auto",
+    "tool_usage": {
+      "image_gen": {
+        "input_tokens": 0,
+        "input_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 0
+        },
+        "output_tokens": 0,
+        "output_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 0
+        },
+        "total_tokens": 0
+      },
+      "web_search": {
+        "num_requests": 0
+      }
+    },
+    "tools": [],
+    "top_logprobs": 0,
+    "top_p": 1.0,
+    "truncation": "disabled",
+    "usage": {
+      "input_tokens": 536,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 1121,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1657
+    },
+    "user": null,
+    "metadata": {}
+  }
+}

@@ -1,0 +1,208 @@
+{
+  "schema_version": "1.0",
+  "study_id": "cs5063_llm_experimental_design_v2",
+  "experiment_id": "P04__openai_gpt_6_2_sol__basic__r03",
+  "paper_id": "P04",
+  "input_status": "approved_for_generation",
+  "model_name": "openai_gpt_6_2_sol",
+  "provider": "openai",
+  "model_id_requested": "gpt-6.2-sol",
+  "prompt_condition": "basic",
+  "run_number": 3,
+  "generation_parameters": {
+    "temperature": null,
+    "response_format": "json_object",
+    "max_output_tokens": 1800,
+    "timeout_seconds": 120,
+    "max_retries": 2
+  },
+  "config_sha256": "16703829d70d36f2161e7e183fceb2311ac48d760837e53a0d78bfd3f6b15823",
+  "input_sha256": "948c9fabe36d81ed4cb6aefd1cd2059050fd00bc63b9e2a4d1fabc4d34f8c38e",
+  "prompt_sha256": "43ff3a6aa4a42193ad2878fd32fef89147af2eef820bd7548f637207b9c3d610",
+  "system_prompt": "You are a senior machine-learning researcher. Propose a scientifically defensible experimental design using only the supplied research context. Do not claim that an unstated published choice is known. State assumptions and avoid inventing evidence. Return only valid JSON matching the supplied schema.",
+  "user_prompt": "RESEARCH CONTEXT\npaper_id: P04\nresearch_problem: Efficient classification of small tabular datasets.\nmethod_context: A prior-data fitted Transformer learns from synthetic tasks sampled from structural causal models and Bayesian neural networks. Labeled context and unlabeled query features are processed in a forward pass without task-specific gradient updates.\n\nINSTRUCTIONS\nPropose an experimental setup for this research problem. Address datasets, baseline models, evaluation metrics, data splitting and validation, statistical methods, and reproducibility. Give a brief scientific justification for every part, then list assumptions and risks.\n\nOUTPUT JSON SCHEMA\n{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"paper_id\":{\"type\":\"string\"},\"datasets\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"recommendations\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"justification\":{\"type\":\"string\"}},\"required\":[\"recommendations\",\"justification\"]},\"baselines\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"recommendations\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"justification\":{\"type\":\"string\"}},\"required\":[\"recommendations\",\"justification\"]},\"metrics\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"recommendations\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"justification\":{\"type\":\"string\"}},\"required\":[\"recommendations\",\"justification\"]},\"data_splitting\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"recommendations\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"justification\":{\"type\":\"string\"}},\"required\":[\"recommendations\",\"justification\"]},\"statistical_methods\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"recommendations\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"justification\":{\"type\":\"string\"}},\"required\":[\"recommendations\",\"justification\"]},\"reproducibility\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"recommendations\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"justification\":{\"type\":\"string\"}},\"required\":[\"recommendations\",\"justification\"]},\"assumptions\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"risks\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}}},\"required\":[\"paper_id\",\"datasets\",\"baselines\",\"metrics\",\"data_splitting\",\"statistical_methods\",\"reproducibility\",\"assumptions\",\"risks\"]}",
+  "started_at_utc": "2026-11-30T22:24:00.184698Z",
+  "attempts": [
+    {
+      "attempt": 1,
+      "started_at_utc": "2026-11-30T22:24:00.184802Z",
+      "status": "success"
+    }
+  ],
+  "status": "success",
+  "completed_at_utc": "2026-11-30T22:24:23.234257Z",
+  "provider_request_id": "resp_0039bba85e1a8990016b0df7807fe887d283be1905d9e1beac",
+  "model_id_returned": "gpt-6.2-sol",
+  "latency_seconds": 23.0435,
+  "input_tokens": 536,
+  "output_tokens": 1236,
+  "estimated_cost_usd": 0.013432,
+  "raw_text": "{\n  \"paper_id\": \"P04\",\n  \"datasets\": {\n    \"recommendations\": [\n      \"Assemble a public benchmark of real binary and multiclass tabular datasets spanning sample size, feature count, feature type, class imbalance, and missingness. Define size and compatibility criteria before inspecting model results, and publish all exclusions.\",\n      \"Evaluate several prespecified labeled-context sizes on the same held-out queries, using matched context subsets for every method. Report which datasets are eligible at each size.\",\n      \"Use independently generated synthetic tasks as a secondary diagnostic, with both prior-matched tasks and tasks that vary noise, sparsity, or feature dependencies beyond the training prior.\"\n    ],\n    \"justification\": \"Real datasets test practical utility, controlled context sizes reveal how performance changes with label availability, and synthetic diagnostics help distinguish performance under the training prior from robustness to prior mismatch.\"\n  },\n  \"baselines\": {\n    \"recommendations\": [\n      \"Compare against a class-frequency predictor, regularized logistic regression, a random forest, gradient-boosted trees, and a small multilayer perceptron.\",\n      \"Report default and budgeted-tuned baseline results separately. Give each method the same labeled context and permit method-appropriate preprocessing selected without test labels.\",\n      \"If retraining is feasible, compare the mixed synthetic prior against structural-causal-model-only and Bayesian-neural-network-only priors while holding architecture, synthetic task count, and training compute as comparable as possible.\"\n    ],\n    \"justification\": \"The baselines cover simple, tree-based, and neural approaches to small-data classification. Separating default from tuned results clarifies the cost of attaining predictive performance, while the prior ablations test whether mixing task generators adds value.\"\n  },\n  \"metrics\": {\n    \"recommendations\": [\n      \"Prespecify mean per-dataset log loss as the primary predictive metric. Report balanced accuracy and multiclass Brier score as secondary metrics, aggregating with equal weight per dataset.\",\n      \"Measure end-to-end time and peak memory on declared hardware at each context size and fixed query batch sizes. Include preprocessing, tuning, fitting, and prediction where applicable, and report cold-start and steady-state timings separately.\",\n      \"Report one-time synthetic pretraining cost separately from per-task cost, and show amortized cost across a range of task counts if the pretraining cost is available.\"\n    ],\n    \"justification\": \"Log loss evaluates predictive probabilities, balanced accuracy accounts for unequal class prevalence, and Brier score provides a complementary probability metric. Separating one-time and per-task costs makes the efficiency comparison interpretable.\"\n  },\n  \"data_splitting\": {\n    \"recommendations\": [\n      \"Use repeated stratified outer splits for independent rows and group-aware or chronological splits when the data require them. Share all outer splits and context draws across methods.\",\n      \"Select hyperparameters and fit preprocessing using only the labeled context, with inner validation for tuned configurations. For inner validation of the Transformer, use inner-training rows as context and inner-validation rows as queries.\",\n      \"Freeze benchmark-level choices before outer evaluation. Never use outer-query labels for preprocessing, tuning, calibration, or checkpoint selection. If predictions can depend on other query rows, declare the protocol and report single-query and batch-query results separately.\"\n    ],\n    \"justification\": \"Matched splits support paired comparisons, nested validation limits selection bias, and an explicit query protocol distinguishes prediction on individual observations from prediction that uses the unlabeled query batch.\"\n  },\n  \"statistical_methods\": {\n    \"recommendations\": [\n      \"For each prespecified comparison, average paired outer-split differences within each dataset, then summarize the mean difference and a 95% paired bootstrap interval by resampling datasets. Resample related datasets as families when provenance indicates dependence.\",\n      \"Prespecify a primary context size and baseline contrast. Apply Holm correction if testing multiple confirmatory contrasts, and label other analyses exploratory.\",\n      \"Show dataset-level differences and performance-versus-context curves. Treat intervals as descriptive if too few independent dataset families are available for reliable inference.\"\n    ],\n    \"justification\": \"The dataset, rather than the fold, is the unit of comparison across tasks. Paired effect sizes expose both average gains and variation, while prespecification limits selective reporting.\"\n  },\n  \"reproducibility\": {\n    \"recommendations\": [\n      \"Release code, dataset versions and eligibility rules, split indices, context draws, random seeds, preprocessing pipelines, and full hyperparameter search spaces and budgets.\",\n      \"Document Transformer architecture, checkpoint provenance, synthetic task generators and mixture weights, training schedule, software versions, hardware, and timing procedures. Release checkpoints and run-level results where licensing permits.\",\n      \"Record failed runs, timeouts, and out-of-memory events under a prespecified reporting policy. If feasible, repeat pretraining for a subset of configurations and report seed sensitivity.\"\n    ],\n    \"justification\": \"These records allow others to audit leakage controls and reproduce both predictive and resource measurements. Pretraining repeats distinguish sensitivity to checkpoint randomness from sensitivity to downstream splits.\"\n  },\n  \"assumptions\": [\n    \"This is a proposed design; the supplied context does not establish any published benchmark, architecture, prior mixture weight, or result.\",\n    \"The main estimand is performance on new queries from a small tabular task given a fixed budget of labeled context examples.\",\n    \"Datasets, compatible checkpoints, and sufficient compute are assumed available; prior ablations and pretraining repeats are conditional on retraining access.\"\n  ],\n  \"risks\": [\n    \"A benchmark restricted to compatible tasks may underrepresent difficult feature types, rare classes, or larger feature spaces.\",\n    \"Benchmark-aware development or undocumented checkpoint selection could bias results even if outer-query labels are withheld during evaluation.\",\n    \"Prior mismatch, rare labels at small context sizes, and few independent dataset families can make averages unstable or limit generalization.\",\n    \"Latency conclusions may change with hardware, batching, and the number of downstream tasks over which pretraining is amortized.\"\n  ]\n}",
+  "parsed_response": {
+    "paper_id": "P04",
+    "datasets": {
+      "recommendations": [
+        "Assemble a public benchmark of real binary and multiclass tabular datasets spanning sample size, feature count, feature type, class imbalance, and missingness. Define size and compatibility criteria before inspecting model results, and publish all exclusions.",
+        "Evaluate several prespecified labeled-context sizes on the same held-out queries, using matched context subsets for every method. Report which datasets are eligible at each size.",
+        "Use independently generated synthetic tasks as a secondary diagnostic, with both prior-matched tasks and tasks that vary noise, sparsity, or feature dependencies beyond the training prior."
+      ],
+      "justification": "Real datasets test practical utility, controlled context sizes reveal how performance changes with label availability, and synthetic diagnostics help distinguish performance under the training prior from robustness to prior mismatch."
+    },
+    "baselines": {
+      "recommendations": [
+        "Compare against a class-frequency predictor, regularized logistic regression, a random forest, gradient-boosted trees, and a small multilayer perceptron.",
+        "Report default and budgeted-tuned baseline results separately. Give each method the same labeled context and permit method-appropriate preprocessing selected without test labels.",
+        "If retraining is feasible, compare the mixed synthetic prior against structural-causal-model-only and Bayesian-neural-network-only priors while holding architecture, synthetic task count, and training compute as comparable as possible."
+      ],
+      "justification": "The baselines cover simple, tree-based, and neural approaches to small-data classification. Separating default from tuned results clarifies the cost of attaining predictive performance, while the prior ablations test whether mixing task generators adds value."
+    },
+    "metrics": {
+      "recommendations": [
+        "Prespecify mean per-dataset log loss as the primary predictive metric. Report balanced accuracy and multiclass Brier score as secondary metrics, aggregating with equal weight per dataset.",
+        "Measure end-to-end time and peak memory on declared hardware at each context size and fixed query batch sizes. Include preprocessing, tuning, fitting, and prediction where applicable, and report cold-start and steady-state timings separately.",
+        "Report one-time synthetic pretraining cost separately from per-task cost, and show amortized cost across a range of task counts if the pretraining cost is available."
+      ],
+      "justification": "Log loss evaluates predictive probabilities, balanced accuracy accounts for unequal class prevalence, and Brier score provides a complementary probability metric. Separating one-time and per-task costs makes the efficiency comparison interpretable."
+    },
+    "data_splitting": {
+      "recommendations": [
+        "Use repeated stratified outer splits for independent rows and group-aware or chronological splits when the data require them. Share all outer splits and context draws across methods.",
+        "Select hyperparameters and fit preprocessing using only the labeled context, with inner validation for tuned configurations. For inner validation of the Transformer, use inner-training rows as context and inner-validation rows as queries.",
+        "Freeze benchmark-level choices before outer evaluation. Never use outer-query labels for preprocessing, tuning, calibration, or checkpoint selection. If predictions can depend on other query rows, declare the protocol and report single-query and batch-query results separately."
+      ],
+      "justification": "Matched splits support paired comparisons, nested validation limits selection bias, and an explicit query protocol distinguishes prediction on individual observations from prediction that uses the unlabeled query batch."
+    },
+    "statistical_methods": {
+      "recommendations": [
+        "For each prespecified comparison, average paired outer-split differences within each dataset, then summarize the mean difference and a 95% paired bootstrap interval by resampling datasets. Resample related datasets as families when provenance indicates dependence.",
+        "Prespecify a primary context size and baseline contrast. Apply Holm correction if testing multiple confirmatory contrasts, and label other analyses exploratory.",
+        "Show dataset-level differences and performance-versus-context curves. Treat intervals as descriptive if too few independent dataset families are available for reliable inference."
+      ],
+      "justification": "The dataset, rather than the fold, is the unit of comparison across tasks. Paired effect sizes expose both average gains and variation, while prespecification limits selective reporting."
+    },
+    "reproducibility": {
+      "recommendations": [
+        "Release code, dataset versions and eligibility rules, split indices, context draws, random seeds, preprocessing pipelines, and full hyperparameter search spaces and budgets.",
+        "Document Transformer architecture, checkpoint provenance, synthetic task generators and mixture weights, training schedule, software versions, hardware, and timing procedures. Release checkpoints and run-level results where licensing permits.",
+        "Record failed runs, timeouts, and out-of-memory events under a prespecified reporting policy. If feasible, repeat pretraining for a subset of configurations and report seed sensitivity."
+      ],
+      "justification": "These records allow others to audit leakage controls and reproduce both predictive and resource measurements. Pretraining repeats distinguish sensitivity to checkpoint randomness from sensitivity to downstream splits."
+    },
+    "assumptions": [
+      "This is a proposed design; the supplied context does not establish any published benchmark, architecture, prior mixture weight, or result.",
+      "The main estimand is performance on new queries from a small tabular task given a fixed budget of labeled context examples.",
+      "Datasets, compatible checkpoints, and sufficient compute are assumed available; prior ablations and pretraining repeats are conditional on retraining access."
+    ],
+    "risks": [
+      "A benchmark restricted to compatible tasks may underrepresent difficult feature types, rare classes, or larger feature spaces.",
+      "Benchmark-aware development or undocumented checkpoint selection could bias results even if outer-query labels are withheld during evaluation.",
+      "Prior mismatch, rare labels at small context sizes, and few independent dataset families can make averages unstable or limit generalization.",
+      "Latency conclusions may change with hardware, batching, and the number of downstream tasks over which pretraining is amortized."
+    ]
+  },
+  "raw_provider_response": {
+    "access_programs": {
+      "cyber": "standard"
+    },
+    "background": false,
+    "billing": {
+      "payer": "developer"
+    },
+    "completed_at": 1796077462,
+    "created_at": 1796077440,
+    "error": null,
+    "frequency_penalty": 0.0,
+    "id": "resp_0039bba85e1a8990016b0df7807fe887d283be1905d9e1beac",
+    "image": {
+      "context_compression": "disabled"
+    },
+    "incomplete_details": null,
+    "input_transformations": [],
+    "instructions": null,
+    "max_output_tokens": 1800,
+    "max_tool_calls": null,
+    "model": "gpt-6.2-sol",
+    "moderation": null,
+    "object": "response",
+    "output": [
+      {
+        "content": [
+          {
+            "annotations": [],
+            "logprobs": [],
+            "text": "{\n  \"paper_id\": \"P04\",\n  \"datasets\": {\n    \"recommendations\": [\n      \"Assemble a public benchmark of real binary and multiclass tabular datasets spanning sample size, feature count, feature type, class imbalance, and missingness. Define size and compatibility criteria before inspecting model results, and publish all exclusions.\",\n      \"Evaluate several prespecified labeled-context sizes on the same held-out queries, using matched context subsets for every method. Report which datasets are eligible at each size.\",\n      \"Use independently generated synthetic tasks as a secondary diagnostic, with both prior-matched tasks and tasks that vary noise, sparsity, or feature dependencies beyond the training prior.\"\n    ],\n    \"justification\": \"Real datasets test practical utility, controlled context sizes reveal how performance changes with label availability, and synthetic diagnostics help distinguish performance under the training prior from robustness to prior mismatch.\"\n  },\n  \"baselines\": {\n    \"recommendations\": [\n      \"Compare against a class-frequency predictor, regularized logistic regression, a random forest, gradient-boosted trees, and a small multilayer perceptron.\",\n      \"Report default and budgeted-tuned baseline results separately. Give each method the same labeled context and permit method-appropriate preprocessing selected without test labels.\",\n      \"If retraining is feasible, compare the mixed synthetic prior against structural-causal-model-only and Bayesian-neural-network-only priors while holding architecture, synthetic task count, and training compute as comparable as possible.\"\n    ],\n    \"justification\": \"The baselines cover simple, tree-based, and neural approaches to small-data classification. Separating default from tuned results clarifies the cost of attaining predictive performance, while the prior ablations test whether mixing task generators adds value.\"\n  },\n  \"metrics\": {\n    \"recommendations\": [\n      \"Prespecify mean per-dataset log loss as the primary predictive metric. Report balanced accuracy and multiclass Brier score as secondary metrics, aggregating with equal weight per dataset.\",\n      \"Measure end-to-end time and peak memory on declared hardware at each context size and fixed query batch sizes. Include preprocessing, tuning, fitting, and prediction where applicable, and report cold-start and steady-state timings separately.\",\n      \"Report one-time synthetic pretraining cost separately from per-task cost, and show amortized cost across a range of task counts if the pretraining cost is available.\"\n    ],\n    \"justification\": \"Log loss evaluates predictive probabilities, balanced accuracy accounts for unequal class prevalence, and Brier score provides a complementary probability metric. Separating one-time and per-task costs makes the efficiency comparison interpretable.\"\n  },\n  \"data_splitting\": {\n    \"recommendations\": [\n      \"Use repeated stratified outer splits for independent rows and group-aware or chronological splits when the data require them. Share all outer splits and context draws across methods.\",\n      \"Select hyperparameters and fit preprocessing using only the labeled context, with inner validation for tuned configurations. For inner validation of the Transformer, use inner-training rows as context and inner-validation rows as queries.\",\n      \"Freeze benchmark-level choices before outer evaluation. Never use outer-query labels for preprocessing, tuning, calibration, or checkpoint selection. If predictions can depend on other query rows, declare the protocol and report single-query and batch-query results separately.\"\n    ],\n    \"justification\": \"Matched splits support paired comparisons, nested validation limits selection bias, and an explicit query protocol distinguishes prediction on individual observations from prediction that uses the unlabeled query batch.\"\n  },\n  \"statistical_methods\": {\n    \"recommendations\": [\n      \"For each prespecified comparison, average paired outer-split differences within each dataset, then summarize the mean difference and a 95% paired bootstrap interval by resampling datasets. Resample related datasets as families when provenance indicates dependence.\",\n      \"Prespecify a primary context size and baseline contrast. Apply Holm correction if testing multiple confirmatory contrasts, and label other analyses exploratory.\",\n      \"Show dataset-level differences and performance-versus-context curves. Treat intervals as descriptive if too few independent dataset families are available for reliable inference.\"\n    ],\n    \"justification\": \"The dataset, rather than the fold, is the unit of comparison across tasks. Paired effect sizes expose both average gains and variation, while prespecification limits selective reporting.\"\n  },\n  \"reproducibility\": {\n    \"recommendations\": [\n      \"Release code, dataset versions and eligibility rules, split indices, context draws, random seeds, preprocessing pipelines, and full hyperparameter search spaces and budgets.\",\n      \"Document Transformer architecture, checkpoint provenance, synthetic task generators and mixture weights, training schedule, software versions, hardware, and timing procedures. Release checkpoints and run-level results where licensing permits.\",\n      \"Record failed runs, timeouts, and out-of-memory events under a prespecified reporting policy. If feasible, repeat pretraining for a subset of configurations and report seed sensitivity.\"\n    ],\n    \"justification\": \"These records allow others to audit leakage controls and reproduce both predictive and resource measurements. Pretraining repeats distinguish sensitivity to checkpoint randomness from sensitivity to downstream splits.\"\n  },\n  \"assumptions\": [\n    \"This is a proposed design; the supplied context does not establish any published benchmark, architecture, prior mixture weight, or result.\",\n    \"The main estimand is performance on new queries from a small tabular task given a fixed budget of labeled context examples.\",\n    \"Datasets, compatible checkpoints, and sufficient compute are assumed available; prior ablations and pretraining repeats are conditional on retraining access.\"\n  ],\n  \"risks\": [\n    \"A benchmark restricted to compatible tasks may underrepresent difficult feature types, rare classes, or larger feature spaces.\",\n    \"Benchmark-aware development or undocumented checkpoint selection could bias results even if outer-query labels are withheld during evaluation.\",\n    \"Prior mismatch, rare labels at small context sizes, and few independent dataset families can make averages unstable or limit generalization.\",\n    \"Latency conclusions may change with hardware, batching, and the number of downstream tasks over which pretraining is amortized.\"\n  ]\n}",
+            "type": "output_text"
+          }
+        ],
+        "id": "msg_0039bba85e1a8990016b0df78152c087d2b6bbb938dc139057",
+        "phase": "final_answer",
+        "role": "assistant",
+        "status": "completed",
+        "type": "message"
+      }
+    ],
+    "parallel_tool_calls": true,
+    "presence_penalty": 0.0,
+    "previous_response_id": null,
+    "prompt_cache_key": null,
+    "prompt_cache_retention": "24h",
+    "reasoning": {
+      "context": "all_turns",
+      "effort": "low",
+      "mode": "standard",
+      "summary": null
+    },
+    "safety_identifier": null,
+    "service_tier": "default",
+    "status": "completed",
+    "store": false,
+    "temperature": 1.0,
+    "text": {
+      "format": {
+        "type": "json_object"
+      },
+      "verbosity": "medium"
+    },
+    "tool_choice": "auto",
+    "tool_usage": {
+      "image_gen": {
+        "input_tokens": 0,
+        "input_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 0
+        },
+        "output_tokens": 0,
+        "output_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 0
+        },
+        "total_tokens": 0
+      },
+      "web_search": {
+        "num_requests": 0
+      }
+    },
+    "tools": [],
+    "top_logprobs": 0,
+    "top_p": 1.0,
+    "truncation": "disabled",
+    "usage": {
+      "input_tokens": 536,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 1236,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1772
+    },
+    "user": null,
+    "metadata": {}
+  }
+}

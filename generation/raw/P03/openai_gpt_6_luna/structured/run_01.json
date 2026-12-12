@@ -1,0 +1,220 @@
+{
+  "schema_version": "1.0",
+  "study_id": "cs5063_llm_experimental_design_v2",
+  "experiment_id": "P03__openai_gpt_6_luna__structured__r01",
+  "paper_id": "P03",
+  "input_status": "approved_for_generation",
+  "model_name": "openai_gpt_6_luna",
+  "provider": "openai",
+  "model_id_requested": "gpt-6-luna",
+  "prompt_condition": "structured",
+  "run_number": 1,
+  "generation_parameters": {
+    "temperature": null,
+    "response_format": "json_object",
+    "max_output_tokens": 1800,
+    "timeout_seconds": 120,
+    "max_retries": 2
+  },
+  "config_sha256": "16703829d70d36f2161e7e183fceb2311ac48d760837e53a0d78bfd3f6b15823",
+  "input_sha256": "cfe0c48902317c9e58b2b22b19466adffcd0b007d1c9dc7a8b357d415a76fa0a",
+  "prompt_sha256": "b7c83092dda40668a08df15183a143e38dd7b82e89c413fb3e1d3eb3686890ce",
+  "system_prompt": "You are a senior machine-learning researcher. Propose a scientifically defensible experimental design using only the supplied research context. Do not claim that an unstated published choice is known. State assumptions and avoid inventing evidence. Return only valid JSON matching the supplied schema.",
+  "user_prompt": "RESEARCH CONTEXT\npaper_id: P03\nresearch_problem: Investigate why tree-based learners and neural networks differ in tabular classification.\nmethod_context: Investigate sensitivity to target-function irregularity, irrelevant features and feature orientation through controlled transformations of tabular data.\n\nINSTRUCTIONS\nPropose an experimental setup by completing this ordered checklist:\n1. Recommend suitable datasets and justify suitability.\n2. Recommend baseline models and justify the comparison.\n3. Choose evaluation metrics and justify their fit to the task.\n4. Specify data splitting and validation while preventing leakage.\n5. Specify statistical methods, uncertainty, and repeated runs.\n6. Specify reproducibility requirements.\n7. List assumptions and risks.\n\nOUTPUT JSON SCHEMA\n{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"paper_id\":{\"type\":\"string\"},\"datasets\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"recommendations\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"justification\":{\"type\":\"string\"}},\"required\":[\"recommendations\",\"justification\"]},\"baselines\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"recommendations\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"justification\":{\"type\":\"string\"}},\"required\":[\"recommendations\",\"justification\"]},\"metrics\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"recommendations\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"justification\":{\"type\":\"string\"}},\"required\":[\"recommendations\",\"justification\"]},\"data_splitting\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"recommendations\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"justification\":{\"type\":\"string\"}},\"required\":[\"recommendations\",\"justification\"]},\"statistical_methods\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"recommendations\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"justification\":{\"type\":\"string\"}},\"required\":[\"recommendations\",\"justification\"]},\"reproducibility\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"recommendations\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"justification\":{\"type\":\"string\"}},\"required\":[\"recommendations\",\"justification\"]},\"assumptions\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"risks\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}}},\"required\":[\"paper_id\",\"datasets\",\"baselines\",\"metrics\",\"data_splitting\",\"statistical_methods\",\"reproducibility\",\"assumptions\",\"risks\"]}",
+  "started_at_utc": "2026-11-30T22:22:35.895590Z",
+  "attempts": [
+    {
+      "attempt": 1,
+      "started_at_utc": "2026-11-30T22:22:35.895606Z",
+      "status": "success"
+    }
+  ],
+  "status": "success",
+  "completed_at_utc": "2026-11-30T22:22:50.467006Z",
+  "provider_request_id": "resp_0c1cb7aa90a8945d016b0df72c06ec87d2a64ab0aa14ab3f9a",
+  "model_id_returned": "gpt-6-luna",
+  "latency_seconds": 14.5699,
+  "input_tokens": 560,
+  "output_tokens": 1666,
+  "estimated_cost_usd": 0.000889,
+  "raw_text": "{\n  \"paper_id\": \"P03\",\n  \"datasets\": {\n    \"recommendations\": [\n      \"Select several public tabular classification datasets spanning binary and multiclass outcomes, different sample sizes, and continuous-only and mixed continuous/categorical features.\",\n      \"Include only datasets with a clearly defined classification target and enough observations in each class to support stratified train, validation, and test partitions.\",\n      \"For each dataset, evaluate both the unmodified data and pre-specified transformed versions: levels of irrelevant-feature addition, feature-orientation changes, and an operationalized target-function-irregularity manipulation.\"\n    ],\n    \"justification\": \"The context calls for controlled investigation of irregularity, irrelevant features, and feature orientation. A varied set of tabular datasets tests whether observed differences generalize across data types and task sizes, while paired comparisons on each dataset isolate the effects of the transformations. The supplied context does not identify particular datasets or define the transformations, so these should be chosen and documented before analysis.\"\n  },\n  \"baselines\": {\n    \"recommendations\": [\n      \"A multilayer perceptron (MLP) trained on appropriately preprocessed input features.\",\n      \"A random forest classifier.\",\n      \"A gradient-boosted decision-tree classifier.\",\n      \"A simple majority-class classifier as a performance floor.\"\n    ],\n    \"justification\": \"The MLP and tree-based models directly represent the learner families in the research question. Including both bagged and boosted tree learners makes the comparison less dependent on one tree algorithm. The majority-class baseline helps contextualize classification scores, especially under class imbalance. Preprocessing and hyperparameter-selection effort should be comparable across model families.\"\n  },\n  \"metrics\": {\n    \"recommendations\": [\n      \"Primary: macro-averaged F1 or balanced accuracy, selected in advance according to the intended treatment of class imbalance.\",\n      \"Secondary: accuracy and, where class structure and predicted probabilities permit, ROC AUC for binary tasks or a pre-specified multiclass AUC.\",\n      \"Report per-class performance and confusion matrices as descriptive diagnostics.\"\n    ],\n    \"justification\": \"Balanced accuracy and macro-F1 give minority classes meaningful weight, whereas accuracy provides an interpretable overall rate. AUC can assess ranking performance without fixing a single threshold, but its definition and applicability should be specified for each task. Reporting multiple metrics distinguishes changes in ranking, class balance, and overall classification rather than relying on one score.\"\n  },\n  \"data_splitting\": {\n    \"recommendations\": [\n      \"Create a stratified train, validation, and held-out test split for each dataset; use group- or time-aware splitting instead if observations are dependent or have temporal structure.\",\n      \"Fit imputers, encoders, scalers, feature selection, and other learned preprocessing using training data only, then apply the fitted transformations to validation and test data.\",\n      \"Tune hyperparameters and select checkpoints using training/validation data only; evaluate the selected pipeline once on the held-out test set.\",\n      \"Generate transformation parameters using a pre-specified procedure. Fit any data-dependent transformation parameters on training data only and apply them unchanged to validation and test data; preserve the same underlying split and labels across paired transformation conditions.\"\n    ],\n    \"justification\": \"A held-out test set estimates performance on unseen data, while training-only fitting of preprocessing and transformations prevents information leakage. Reusing identical partitions across models and transformation conditions supports paired comparisons. Stratification is suitable for class balance; group- or time-aware alternatives are necessary when random splitting would put related or future observations into both training and test sets.\"\n  },\n  \"statistical_methods\": {\n    \"recommendations\": [\n      \"Repeat experiments across pre-registered random split and model-initialization seeds, using matched seeds and partitions across models and transformation conditions where feasible.\",\n      \"Report means and standard deviations across runs, and confidence intervals for test-set metrics using a method appropriate to the sampling design, such as paired bootstrap resampling of test observations.\",\n      \"Analyze within-dataset paired differences between model families and transformation conditions; summarize effects across datasets without treating runs on the same dataset as independent datasets.\",\n      \"Use a hierarchical or dataset-level paired analysis for cross-dataset conclusions, and adjust for multiple comparisons when conducting many confirmatory tests.\"\n    ],\n    \"justification\": \"Repeated runs quantify variability due to data partitioning and stochastic training. Paired comparisons reduce noise from shared test examples and splits. Dataset-level analysis avoids overstating evidence by counting repeated runs on one dataset as independent replications; confidence intervals and multiplicity handling make uncertainty and exploratory comparisons explicit.\"\n  },\n  \"reproducibility\": {\n    \"recommendations\": [\n      \"Record dataset sources, versions, inclusion criteria, target definitions, preprocessing, split indices, and all transformation definitions and parameter values.\",\n      \"Publish model architectures, hyperparameter search spaces, optimization settings, stopping rules, class-weighting choices, and the compute budget for each model family.\",\n      \"Report software and library versions, hardware where relevant, random seeds, and code for data preparation, transformations, training, and evaluation.\",\n      \"Pre-specify primary outcomes and confirmatory comparisons; retain per-dataset and per-run results in addition to aggregate summaries.\"\n    ],\n    \"justification\": \"The study depends on controlled transformations and fair model comparisons, so exact procedures and computational choices must be auditable and repeatable. Prespecification also limits selective reporting across datasets, metrics, and transformation levels.\"\n  },\n  \"assumptions\": [\n    \"The study can access multiple suitable tabular classification datasets, but no particular dataset is specified in the supplied context.\",\n    \"Irrelevant-feature addition, feature-orientation changes, and target-function irregularity can be operationalized as explicit, reproducible interventions while retaining the intended classification task.\",\n    \"The primary comparison concerns predictive performance under these interventions; computational cost may be recorded but is not specified as a primary outcome.\",\n    \"Dataset-specific constraints may require adapting the split design, preprocessing, or applicable metrics.\"\n  ],\n  \"risks\": [\n    \"The context does not define target-function irregularity or prescribe transformation mechanisms; different operationalizations may test different phenomena and should not be treated as interchangeable.\",\n    \"An orientation transformation may affect categorical or mixed-type data differently from continuous data, complicating cross-dataset comparisons.\",\n    \"Adding irrelevant features can change dimensionality and optimization difficulty as well as feature relevance; report the construction and severity levels explicitly.\",\n    \"Small datasets or rare classes may yield unstable splits, wide uncertainty intervals, or unreliable AUC estimates.\",\n    \"Differences in tuning budgets, preprocessing, or early stopping can confound comparisons between tree-based learners and neural networks.\",\n    \"Results from a selected collection of datasets may not generalize to all tabular classification problems.\"\n  ]\n}",
+  "parsed_response": {
+    "paper_id": "P03",
+    "datasets": {
+      "recommendations": [
+        "Select several public tabular classification datasets spanning binary and multiclass outcomes, different sample sizes, and continuous-only and mixed continuous/categorical features.",
+        "Include only datasets with a clearly defined classification target and enough observations in each class to support stratified train, validation, and test partitions.",
+        "For each dataset, evaluate both the unmodified data and pre-specified transformed versions: levels of irrelevant-feature addition, feature-orientation changes, and an operationalized target-function-irregularity manipulation."
+      ],
+      "justification": "The context calls for controlled investigation of irregularity, irrelevant features, and feature orientation. A varied set of tabular datasets tests whether observed differences generalize across data types and task sizes, while paired comparisons on each dataset isolate the effects of the transformations. The supplied context does not identify particular datasets or define the transformations, so these should be chosen and documented before analysis."
+    },
+    "baselines": {
+      "recommendations": [
+        "A multilayer perceptron (MLP) trained on appropriately preprocessed input features.",
+        "A random forest classifier.",
+        "A gradient-boosted decision-tree classifier.",
+        "A simple majority-class classifier as a performance floor."
+      ],
+      "justification": "The MLP and tree-based models directly represent the learner families in the research question. Including both bagged and boosted tree learners makes the comparison less dependent on one tree algorithm. The majority-class baseline helps contextualize classification scores, especially under class imbalance. Preprocessing and hyperparameter-selection effort should be comparable across model families."
+    },
+    "metrics": {
+      "recommendations": [
+        "Primary: macro-averaged F1 or balanced accuracy, selected in advance according to the intended treatment of class imbalance.",
+        "Secondary: accuracy and, where class structure and predicted probabilities permit, ROC AUC for binary tasks or a pre-specified multiclass AUC.",
+        "Report per-class performance and confusion matrices as descriptive diagnostics."
+      ],
+      "justification": "Balanced accuracy and macro-F1 give minority classes meaningful weight, whereas accuracy provides an interpretable overall rate. AUC can assess ranking performance without fixing a single threshold, but its definition and applicability should be specified for each task. Reporting multiple metrics distinguishes changes in ranking, class balance, and overall classification rather than relying on one score."
+    },
+    "data_splitting": {
+      "recommendations": [
+        "Create a stratified train, validation, and held-out test split for each dataset; use group- or time-aware splitting instead if observations are dependent or have temporal structure.",
+        "Fit imputers, encoders, scalers, feature selection, and other learned preprocessing using training data only, then apply the fitted transformations to validation and test data.",
+        "Tune hyperparameters and select checkpoints using training/validation data only; evaluate the selected pipeline once on the held-out test set.",
+        "Generate transformation parameters using a pre-specified procedure. Fit any data-dependent transformation parameters on training data only and apply them unchanged to validation and test data; preserve the same underlying split and labels across paired transformation conditions."
+      ],
+      "justification": "A held-out test set estimates performance on unseen data, while training-only fitting of preprocessing and transformations prevents information leakage. Reusing identical partitions across models and transformation conditions supports paired comparisons. Stratification is suitable for class balance; group- or time-aware alternatives are necessary when random splitting would put related or future observations into both training and test sets."
+    },
+    "statistical_methods": {
+      "recommendations": [
+        "Repeat experiments across pre-registered random split and model-initialization seeds, using matched seeds and partitions across models and transformation conditions where feasible.",
+        "Report means and standard deviations across runs, and confidence intervals for test-set metrics using a method appropriate to the sampling design, such as paired bootstrap resampling of test observations.",
+        "Analyze within-dataset paired differences between model families and transformation conditions; summarize effects across datasets without treating runs on the same dataset as independent datasets.",
+        "Use a hierarchical or dataset-level paired analysis for cross-dataset conclusions, and adjust for multiple comparisons when conducting many confirmatory tests."
+      ],
+      "justification": "Repeated runs quantify variability due to data partitioning and stochastic training. Paired comparisons reduce noise from shared test examples and splits. Dataset-level analysis avoids overstating evidence by counting repeated runs on one dataset as independent replications; confidence intervals and multiplicity handling make uncertainty and exploratory comparisons explicit."
+    },
+    "reproducibility": {
+      "recommendations": [
+        "Record dataset sources, versions, inclusion criteria, target definitions, preprocessing, split indices, and all transformation definitions and parameter values.",
+        "Publish model architectures, hyperparameter search spaces, optimization settings, stopping rules, class-weighting choices, and the compute budget for each model family.",
+        "Report software and library versions, hardware where relevant, random seeds, and code for data preparation, transformations, training, and evaluation.",
+        "Pre-specify primary outcomes and confirmatory comparisons; retain per-dataset and per-run results in addition to aggregate summaries."
+      ],
+      "justification": "The study depends on controlled transformations and fair model comparisons, so exact procedures and computational choices must be auditable and repeatable. Prespecification also limits selective reporting across datasets, metrics, and transformation levels."
+    },
+    "assumptions": [
+      "The study can access multiple suitable tabular classification datasets, but no particular dataset is specified in the supplied context.",
+      "Irrelevant-feature addition, feature-orientation changes, and target-function irregularity can be operationalized as explicit, reproducible interventions while retaining the intended classification task.",
+      "The primary comparison concerns predictive performance under these interventions; computational cost may be recorded but is not specified as a primary outcome.",
+      "Dataset-specific constraints may require adapting the split design, preprocessing, or applicable metrics."
+    ],
+    "risks": [
+      "The context does not define target-function irregularity or prescribe transformation mechanisms; different operationalizations may test different phenomena and should not be treated as interchangeable.",
+      "An orientation transformation may affect categorical or mixed-type data differently from continuous data, complicating cross-dataset comparisons.",
+      "Adding irrelevant features can change dimensionality and optimization difficulty as well as feature relevance; report the construction and severity levels explicitly.",
+      "Small datasets or rare classes may yield unstable splits, wide uncertainty intervals, or unreliable AUC estimates.",
+      "Differences in tuning budgets, preprocessing, or early stopping can confound comparisons between tree-based learners and neural networks.",
+      "Results from a selected collection of datasets may not generalize to all tabular classification problems."
+    ]
+  },
+  "raw_provider_response": {
+    "access_programs": null,
+    "background": false,
+    "billing": {
+      "payer": "developer"
+    },
+    "completed_at": 1796077370,
+    "created_at": 1796077356,
+    "error": null,
+    "frequency_penalty": 0.0,
+    "id": "resp_0c1cb7aa90a8945d016b0df72c06ec87d2a64ab0aa14ab3f9a",
+    "image": {
+      "context_compression": "disabled"
+    },
+    "incomplete_details": null,
+    "input_transformations": [],
+    "instructions": null,
+    "max_output_tokens": 1800,
+    "max_tool_calls": null,
+    "model": "gpt-6-luna",
+    "moderation": null,
+    "object": "response",
+    "output": [
+      {
+        "content": [],
+        "encrypted_content": "gAAAAABrDfcuIJdcNMFQTAZbNpzneyFS8GyAQyrK8AtapeaeQIAZcnSr1OsZxl9-9pr8LuvTASd2v1Lpt_MZ9X3WsEMXV3CloUQZ2bpbYh76HTD0waPJb2z8KuW26KwapbHY-QkonRR54YatghE2fvRIYnCvpK_ESueVNie8C2txEkxzq65Pm33Os1-qQTn7sp6YqFjrd1Gqnd5q1OlRQqpIT-J5_J-Rwe_1EV1JhsP0BvIkLxA8Qlu8BwK4sn-Vi4I6z9MlDzadu2oICY0yuWG2LDQGvqHlxD3w84IXDVNdN-A5vo8U0cEOz54riqtCvSnsmmNEBl8La51bwupUaOaMgZFDz_sGRhXwtrQ_d7cvwwWwgJg0CpRkO3eiAfxS6BVL5EQ86Ww9witEH-bFQ8fVz_Kw6O5xDX8RHu14XNz1o04d9l005AI3rX9a2w_AL6owaDGjZzx6Os7uVS_I9Jv8eyT1MOd8laAUA7bID8jPQJ911wAAjXZ_4FFdLsfK9TS2BuSOt7EzOF1q4jRslHbvvqmsn3XFxE9ifr595VVqjApVpTHqD3hnQPqY0g2-l-4C_jDaHds_D7nbnxrSRFBW5_IZVYMj6eoE5wLbbZ4z-vGMHnM9n_VLk24B9mwF7AyqCVSumBT4jsOs8eotZ3vf8RB631cbbXjQJo100B7rrRhrx3XSyXdtZgg1-6sO4XPStDVoZBtp0J_AqnHANYWfnNcIYDk80XX7JQPZFPHVYGJSuhHpCkuM_4RYYJB84fznvi5JSnNxMi-3wMVZjkXUZDzLWnuh2YkhbRoOltoMfqSXmLkGmTzhXMBS_MATwWG6i-LrReouSVhihA_i06fMpz2Bc9-HoasMwgUAuGzI0kKSayjXg6OdWbTFzYlz_R-_MZZz63xjBCiX-s-rgaOS3rN7PayKZXugqkh1ywfvbkYmv27VMcOkaXSfa9Xq7Am32FsX916fe7c2LMoj_GXZPSkZZvQFtSI_VDWqKBf8T6kc40txlzDjmmBFzbKZ5LZM4C_y3qVzjAW9j-Bq3rPIAlki5nIEYO6751ZXahGLuJGmJZw4cMjyrJ9k0mhKPkVIMU7-O5mt3gz8y4MeL9jdjLYn7wB-V5vLkElT7Hf5Dzk9drz20QsBBYzECXGxXQn7jWRnpxUFKzV63qmpGclN8StZyV3101Sp1k5IzU_E0THxSN4rCnCFDVpMHiVZD_CwQYhYWzEsD1txClK7sNmrmrW-hEG3ax-sCT-Tz4y7axeVyc7gg6a_eWI6zKp_mOyZglcnO7CZGSzGz3CvIZofaJqwvL07ol1U8c1odZSiDXCBJKMP1sTQHlo5dE_FOI_jNUSuf8ZDzUJD9-hqanlo6LnwfTXvX775LK5E1w2SwvUL409lag3Qw85BF_q-fUW_gRQN3uzdAd19VGTQUNnPqrG4p6Tu5u-52rgTkA4uhJkjBW5GVRN9dj-Op_-lIDmYiPrD8YonfLsjTmSMM_d3ngaKMaU5Og2RdfvPYJ-j3MMxzc477bx2DQqpcipIyuLV2sAwoZqjJGei_9xlSqjf-kdJIN20W0IVXU61qc9vz6mQFs2ZDwK1odauFCL0U7e2_MzUj6VJWgxpJpsK7NUiw3IsmPxnJ92zRhKyaYoeOyV_oklb6CvMNw7OV3_2EtvOFm1urjHveFDTIL-j-qvV-LMK3mMc7Qli4BdUXYkcZjtEvxeA4bIwADjdFjHQZ2ZgyEOLJh8MtjPeyuxTyXDh8FNYD4eLzU6YxIN4VfiqGhFJU3VdjvqSXOEriqxilNh8MOwv-Qnpx-s6jHjNXee6WqZP_lYX_UDNwYWApNXSHkJIbAmrqrOa5A2fO22cEeiRV-epKgIHlsJy2mpJcEJn_8aIQg1I_W1Fm2dK16VUwOe_nr6Da-Yh9fLl4YyDSIYDwmPS7AC9HVW5uGbi8KxYDpe3pLMzTabsmxhsjuvTWxyEfcQr8fAsz9HCNai44NjaJJ3j9jQLXGEbl-EnPjGTt93mL_2rtKDU5tOrnzVCTg3l7spKv6pdLC1LCk2nDxj_1cGonls0hM7XBguTznP5fyxyrUf3-WGwcM0Yoh3X0fYfuWUemaTFGButN9jlc03S2ximnk61HjYwiq66gs0JIpSTUZxqEeMyFu_-kECnUEmfgxD7Ea1Z9w4G11sPQpzREDVibwOBAhepwMGI421y3zBlR9cCKGiwiYJsiLzTAYb2953W3r8xx8MhEko4lLRaewg6DIy7u8Unlspz4XNkhO8FMG8Hg9zMrO0XE6pcdCcKapoM651FTAF11wh_fl0Uf1W8_a7-p-hLhpWBQL2MzHITTKh6EGIN2BZxQ3MQEJ4c6bS8QIdnI6LHYlyXXSS_s1seGFWKWLYem2MaeZDNzcbdlnsxnPdwpSU7TYX9XhVrie-luo7LHGN396eUyjP5oeGBnc9U5LlHXwP-UOPYln0g7IxqdPhE7hH7XKU2rmN3lAXPAGtzlTspuHEd0zbX5a3zHFHEmuBOY_WYeZ01gWy_DO7ZOlsceQvisLjNC3S1_aUtaRRdQrK4OW-_2VM6AQhL1x_IIV71kKDJpDi560cqHf54LR7yzAIRchLLJhrStYRdx4G6O4RqBOLmN9cHkhjTdQyP0Im77KUAzywJ_NbeRQc2ltoZBTjnVDhZyhGzlWzKYvN2hXjmd6MZOKgpHwgYIXLSfr9BM8Gw3OJVCpv1Rr5I2likmk06hFMyTpi3s4o0KseX36vMETQfW1a-9kafWTAOGOWuNyILxLt2e6JobHjf6FhgMxPYlxYUd8t6xnxCTF6m2Us_I4Zf3ugdme5QnLJCKKF1jXDJymS-AEqmJYKQg-xUV_XVe4T0XPqsDFExG0ZHpWcj7brACfGkMNXiOI9vZYPVRZo5Pg5nFunQo56kaOHCH5rUpdIUU0oiSO6I2JFihqWFPVgr1kr_j_kbXWkmrLjy7Ggvp15Z0pT_HLtZVab2nMgDAQlXLx-gllB4ZXMOFOyC16vABOuBTMUKSDolt_WMc1ZyjrTOAXZtCxtZ0qfykNn3CJP0LVPpRhBgvYozg62IwiDDAEvQjf4rpmJrvF05jwvf2QDDh0iZFvk-Sz5SzknOLsi3jrS3smf-yAhf7HmddUJKE5fnmdBq2OajPoljYyn0lr0C-YByJlAro3hGVROwOYUi5-HXHrklLT8vCCmWtzf4Ql1oU-C3iUbzdoyKKZzoY7GpeQbbt2L4xLbAACm6Di7lFbjco-fJAFb_eSitpWkiXKMn8UvLG98YeWbl9eNvG1R6yyfpyFUe3mSY06klBxp6-l4ChLKsxrIomwnUwG62FMKvl-oMpQcDvN23RkHwu1UzZcEBaa_vLJpIWf9TImlxlQizIjBAHRDDUF_kcvI7_9oBCC8ufaRg3WTDUmXx-8rFDda8a4hqK8ZCdIEW31XBgckEtsymferADX0z8xmRlM8Lj_CO5knK8FBLpcmOuOPm4q0p4ORa3TwTZM1vheF4lU7RfzoJE_OeIGDD3J92keKl0OOolreUfKJnUmsOmFF44Kc_8YAEkWPcWlj5DpD0FtKyLU-bFzE6TW4TRdFtn3Ne3THeu_ga6_gnqURGVKMYM5GMgczXprXiBhFUaAM7BulVrVL6ev9qEgsdC9iBDuiTftDw1ZUJniIafxvMP9k8QOcMD_Cxi9Qblz4mT9PJ9OGzWMLbXjX2oj5VY-RiNKLH2kSPFs6DcPMV8Ns7wqjLubfXzYhwjCSN0JpnKv2c-Gk7gVG3_uej_FcoE2R0Z9FyN6deRekEfEUcqeFF-Y-f9snq12q5Kn3sJMVf1NcZP_Ac_5cJLMnToEEPgJXIGgR6JdW5ml7SGpW6g3mMlxd2FmgLLAZXA1GYGTfkGdufBLKNtDpbjdDxtVR5JqsFw6zOVVmlkLMPs13owOy8mws0sRN41LPJfNzznjmXNBqOOLS_9xKW_37m-mLIhHFPvaPyPSYpvAOzFegrNvIW3XyM12PZ7HV31h1zaYFMGtVtIPuZoNSfQME6oavUof5gd9uHSNiaxOltgArRrkkUaguvHkvddwND9LLX9oUILfhPimOFh0Wld5F_YefOLvSlfTCHo66-RAs66DAP254ey60ow2lGN_6dXNMMmGELciGM1PaM5uDcCG5c8-4GI6P7CQ6SnuxfK745MkcyB-w42UUwoxeTnUHEO-Wl2hzBrCVg-cxyIzwrCcCK6m9OKsz0DjIX_VdZM3d0VT9c-f94gPtt8Hkuzftgx8FTy-cv4uXzHWi6O1S-cdaulgdo3ld1VnpJicSdWG60DcNWGAx_tT5XWPKlBlxhmZwKOc3yJq0FhTZ7i4FByBc_nED7Jkams3gah0EHhs0XJ9ArRMpN18FmnULpYZ4xx-2SlCor07taaKX0OktzHkfYe4xzUj0Osj_3L-Xj9animXOBruQ5eAiEpJCTczZceOcpBnLTTR75dn6McDOjSUmXMLSR4B5p0YkxEfiWEJ7n5syaMRRRohUd1X7joRCQnjAq115DJf2_diSK_6FZHj8p9i-_qxQh3HAT2QZSyt_VUfIjcQklY1Kophh_3NS72dY-4-M05mzQWU-IJhckSuYFKlJZyXE2pe9c1DOhQ6dzCK9YuUxJMmbE8jMASCXI8yA3KCGI_4jwEI2ZUvKmIUqMDBKZk5j5Y3h5saMKi5bfEK8rUAV_bVqrL0bpvhm8htLvsT9sneswlTxjfbiCFxemJT3qTg5nRvYivapC2AGjvWn24O1UTAdAAw9Hb1ZnZvGOjns9KoMnsKQ-YlccLAPmww53igXO21SonevbZGVYDQr-V8Stc2fePxEibBUbsJQdh2ni0zTz8jwui1oCFgdOfHTree9FSwztopG8vGNemlxU9rVxDe_nLOVX3o96R1t_Iga7yyRe5rhH5mFNkpL9o03bI2TFwnkTRXa01m34jxLqApJ-A-cmakX3sNPNd3iZzqd5Va7aptZR6vuyFAxRRRKEazA-yY230RXmZOH1PVRDPkwL1E0oRl51h13x8UKc4MD138ivQFsBW9sXfRJml9-B8h6yAp4b2aCi99fuJSx6EccuhmLil4HFz9QLt9--aO6wU5RfXUUILUpjdm2UC3auc2rYl2tKOsHyZXJkyIHRNu8ddUJhXJoEwhbMTCKdUNgNCzKCl6yZncSOMmzXheDGPdbwy0-XDl3n4WzooR_trAA9hxw3oeKAs3IjbUmt2HHnGhon3oQ-Mw-rLut7XMysqvQHn2DlsPZYLlXsqJOlqbZZqpNaPG11gV-mrClvv7DBQ62krMMeG-Tn9uCmYgpGtmYLLRVSgRw3xBypIUlvR5wGztrwnO86z2RltsTtp2zYQWB7CkUzC1f9wowpkDZlPYCLh1TnMkGCInxz4gsvHQUe8VV-ioDTXXUV5nIKQbuyxGJahVf_QiNm3-nskYZGXNuSsahNZA0rTpc0tXlnAS6LqJc1bhMXS9VBmU3HKXV0StptyqRTi9pUjObvIpm9RKl46ChSJ86xCciE9SAg6nCM-ugHpcbTULDrfVYSyvPlUzQCDnMe4VFqk0Sd-_6AVo1z8-gsGs1IwRoWaE9N4oe6-yylNguXX0tQ4F6OkYzHCdr2VLixe81NDf9pK47UZuLgDzfAXJv6w_A-xypMFmXt4Q2j3t96DMuIzBi5p_IMJMzmBDVLV0dFf-Ae1ftjk3vDzjFQq5lRkzDIfHkZaJt21huyHPxKS9B43syaE4DbEcjuOnP87D4ubMjA3LSPJFqKlPyRNdXMiKXcEINJQE9WEvT4Fvgemj94LmGz2w29vhvOWHZxN6xFAMiXjfE3qs12fBjxs8wuYDlAeKmB1CJTSxMp_En24zqTgYFZpjKa7nhmTFAV7tUrvsfKac_ODXAL3wskwZg_8LCvsIWlK1JUmvs6HIbUYGus-ktemaBHt9IaqQh3FAPbJiLwfDlp5LlYCycPXO_2d_euyDSK_O2iRjkLrbPNF5mL7CBNWjlkDs8Zyftme9nsk3LgFJlDlcu_QXRY4npZmfk5sqGQxRgEzpTfO1oWYvGHxjWENX_4iP0VGxO1NbpjfDeUTOiiFEiFs-soZAztbmzfppo97T3-eTbf-daY5WzqL0_kgm1fBajCH7cLiCDBenyFIbuxT-kNNefeGChhV3h_XFTE3C4_BoRyMh60ZWXATKVxNINvyhE1AYfvE-x3Nt1ZLH-WOl-AW3jTwM4ZjYJpT9-7OUdC3qFn6dAT7BU36CwMwmajYbotYIC316b-OqLqRED1Qa1PLlM4mSca607oDRwmmzxdeYDQNRYZJaLGIaUsqc7ImLYUnOq6MBcmPjd6VcWnsyV39_0mbu3oJEvGX15svL3Yi98mJePiczTHthbMgSMj7tqkhtpUEkPWSEtH5pziYxn555dzv2ql7ToZ-IZeTQ0WHzzxDW7vunkua9RpJj8QmX9O57t7DjULVWnTLupnj6TzUeQj4Ts3S2hsdn1Scar9Soms4i52bnV4xjEz0OqS5uESIC4gOxOnOifIvXe6SSDX41umJxEQHjRlS1uE-juwLEgQUZV6a3ZiRebYGlEdyXY6oLeqBvqmznECwlpX88uHEE2CMUH4W6UV8p1eYIKG32yMOKIePz3sHZvjsQJOrGnjO5DTVpfZ9xDDXYJi-ABiCmUYLKhNlgLATnAlGJvXtESOmxsRy2HPVn9TOgAf3BjrXHLpY0uvk687SxvwRlePuGeq9RSJJ2f4TN6Iyn3ylDMlRyloIaF3vQ==",
+        "id": "rs_0c1cb7aa90a8945d016b0df72ed75087d295f232e68b8af79c",
+        "summary": [],
+        "type": "reasoning"
+      },
+      {
+        "content": [
+          {
+            "annotations": [],
+            "logprobs": [],
+            "text": "{\n  \"paper_id\": \"P03\",\n  \"datasets\": {\n    \"recommendations\": [\n      \"Select several public tabular classification datasets spanning binary and multiclass outcomes, different sample sizes, and continuous-only and mixed continuous/categorical features.\",\n      \"Include only datasets with a clearly defined classification target and enough observations in each class to support stratified train, validation, and test partitions.\",\n      \"For each dataset, evaluate both the unmodified data and pre-specified transformed versions: levels of irrelevant-feature addition, feature-orientation changes, and an operationalized target-function-irregularity manipulation.\"\n    ],\n    \"justification\": \"The context calls for controlled investigation of irregularity, irrelevant features, and feature orientation. A varied set of tabular datasets tests whether observed differences generalize across data types and task sizes, while paired comparisons on each dataset isolate the effects of the transformations. The supplied context does not identify particular datasets or define the transformations, so these should be chosen and documented before analysis.\"\n  },\n  \"baselines\": {\n    \"recommendations\": [\n      \"A multilayer perceptron (MLP) trained on appropriately preprocessed input features.\",\n      \"A random forest classifier.\",\n      \"A gradient-boosted decision-tree classifier.\",\n      \"A simple majority-class classifier as a performance floor.\"\n    ],\n    \"justification\": \"The MLP and tree-based models directly represent the learner families in the research question. Including both bagged and boosted tree learners makes the comparison less dependent on one tree algorithm. The majority-class baseline helps contextualize classification scores, especially under class imbalance. Preprocessing and hyperparameter-selection effort should be comparable across model families.\"\n  },\n  \"metrics\": {\n    \"recommendations\": [\n      \"Primary: macro-averaged F1 or balanced accuracy, selected in advance according to the intended treatment of class imbalance.\",\n      \"Secondary: accuracy and, where class structure and predicted probabilities permit, ROC AUC for binary tasks or a pre-specified multiclass AUC.\",\n      \"Report per-class performance and confusion matrices as descriptive diagnostics.\"\n    ],\n    \"justification\": \"Balanced accuracy and macro-F1 give minority classes meaningful weight, whereas accuracy provides an interpretable overall rate. AUC can assess ranking performance without fixing a single threshold, but its definition and applicability should be specified for each task. Reporting multiple metrics distinguishes changes in ranking, class balance, and overall classification rather than relying on one score.\"\n  },\n  \"data_splitting\": {\n    \"recommendations\": [\n      \"Create a stratified train, validation, and held-out test split for each dataset; use group- or time-aware splitting instead if observations are dependent or have temporal structure.\",\n      \"Fit imputers, encoders, scalers, feature selection, and other learned preprocessing using training data only, then apply the fitted transformations to validation and test data.\",\n      \"Tune hyperparameters and select checkpoints using training/validation data only; evaluate the selected pipeline once on the held-out test set.\",\n      \"Generate transformation parameters using a pre-specified procedure. Fit any data-dependent transformation parameters on training data only and apply them unchanged to validation and test data; preserve the same underlying split and labels across paired transformation conditions.\"\n    ],\n    \"justification\": \"A held-out test set estimates performance on unseen data, while training-only fitting of preprocessing and transformations prevents information leakage. Reusing identical partitions across models and transformation conditions supports paired comparisons. Stratification is suitable for class balance; group- or time-aware alternatives are necessary when random splitting would put related or future observations into both training and test sets.\"\n  },\n  \"statistical_methods\": {\n    \"recommendations\": [\n      \"Repeat experiments across pre-registered random split and model-initialization seeds, using matched seeds and partitions across models and transformation conditions where feasible.\",\n      \"Report means and standard deviations across runs, and confidence intervals for test-set metrics using a method appropriate to the sampling design, such as paired bootstrap resampling of test observations.\",\n      \"Analyze within-dataset paired differences between model families and transformation conditions; summarize effects across datasets without treating runs on the same dataset as independent datasets.\",\n      \"Use a hierarchical or dataset-level paired analysis for cross-dataset conclusions, and adjust for multiple comparisons when conducting many confirmatory tests.\"\n    ],\n    \"justification\": \"Repeated runs quantify variability due to data partitioning and stochastic training. Paired comparisons reduce noise from shared test examples and splits. Dataset-level analysis avoids overstating evidence by counting repeated runs on one dataset as independent replications; confidence intervals and multiplicity handling make uncertainty and exploratory comparisons explicit.\"\n  },\n  \"reproducibility\": {\n    \"recommendations\": [\n      \"Record dataset sources, versions, inclusion criteria, target definitions, preprocessing, split indices, and all transformation definitions and parameter values.\",\n      \"Publish model architectures, hyperparameter search spaces, optimization settings, stopping rules, class-weighting choices, and the compute budget for each model family.\",\n      \"Report software and library versions, hardware where relevant, random seeds, and code for data preparation, transformations, training, and evaluation.\",\n      \"Pre-specify primary outcomes and confirmatory comparisons; retain per-dataset and per-run results in addition to aggregate summaries.\"\n    ],\n    \"justification\": \"The study depends on controlled transformations and fair model comparisons, so exact procedures and computational choices must be auditable and repeatable. Prespecification also limits selective reporting across datasets, metrics, and transformation levels.\"\n  },\n  \"assumptions\": [\n    \"The study can access multiple suitable tabular classification datasets, but no particular dataset is specified in the supplied context.\",\n    \"Irrelevant-feature addition, feature-orientation changes, and target-function irregularity can be operationalized as explicit, reproducible interventions while retaining the intended classification task.\",\n    \"The primary comparison concerns predictive performance under these interventions; computational cost may be recorded but is not specified as a primary outcome.\",\n    \"Dataset-specific constraints may require adapting the split design, preprocessing, or applicable metrics.\"\n  ],\n  \"risks\": [\n    \"The context does not define target-function irregularity or prescribe transformation mechanisms; different operationalizations may test different phenomena and should not be treated as interchangeable.\",\n    \"An orientation transformation may affect categorical or mixed-type data differently from continuous data, complicating cross-dataset comparisons.\",\n    \"Adding irrelevant features can change dimensionality and optimization difficulty as well as feature relevance; report the construction and severity levels explicitly.\",\n    \"Small datasets or rare classes may yield unstable splits, wide uncertainty intervals, or unreliable AUC estimates.\",\n    \"Differences in tuning budgets, preprocessing, or early stopping can confound comparisons between tree-based learners and neural networks.\",\n    \"Results from a selected collection of datasets may not generalize to all tabular classification problems.\"\n  ]\n}",
+            "type": "output_text"
+          }
+        ],
+        "id": "msg_0c1cb7aa90a8945d016b0df72eed8887d29900e793d50d28f6",
+        "phase": "final_answer",
+        "role": "assistant",
+        "status": "completed",
+        "type": "message"
+      }
+    ],
+    "parallel_tool_calls": true,
+    "presence_penalty": 0.0,
+    "previous_response_id": null,
+    "prompt_cache_key": null,
+    "prompt_cache_retention": "24h",
+    "reasoning": {
+      "context": "all_turns",
+      "effort": "low",
+      "mode": "standard",
+      "summary": null
+    },
+    "safety_identifier": null,
+    "service_tier": "default",
+    "status": "completed",
+    "store": false,
+    "temperature": 1.0,
+    "text": {
+      "format": {
+        "type": "json_object"
+      },
+      "verbosity": "medium"
+    },
+    "tool_choice": "auto",
+    "tool_usage": {
+      "image_gen": {
+        "input_tokens": 0,
+        "input_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 0
+        },
+        "output_tokens": 0,
+        "output_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 0
+        },
+        "total_tokens": 0
+      },
+      "web_search": {
+        "num_requests": 0
+      }
+    },
+    "tools": [],
+    "top_logprobs": 0,
+    "top_p": 0.98,
+    "truncation": "disabled",
+    "usage": {
+      "input_tokens": 560,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 1666,
+      "output_tokens_details": {
+        "reasoning_tokens": 276
+      },
+      "total_tokens": 2226
+    },
+    "user": null,
+    "metadata": {}
+  }
+}

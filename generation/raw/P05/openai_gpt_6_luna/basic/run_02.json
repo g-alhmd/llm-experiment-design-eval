@@ -1,0 +1,224 @@
+{
+  "schema_version": "1.0",
+  "study_id": "cs5063_llm_experimental_design_v2",
+  "experiment_id": "P05__openai_gpt_6_luna__basic__r02",
+  "paper_id": "P05",
+  "input_status": "approved_for_generation",
+  "model_name": "openai_gpt_6_luna",
+  "provider": "openai",
+  "model_id_requested": "gpt-6-luna",
+  "prompt_condition": "basic",
+  "run_number": 2,
+  "generation_parameters": {
+    "temperature": null,
+    "response_format": "json_object",
+    "max_output_tokens": 1800,
+    "timeout_seconds": 120,
+    "max_retries": 2
+  },
+  "config_sha256": "16703829d70d36f2161e7e183fceb2311ac48d760837e53a0d78bfd3f6b15823",
+  "input_sha256": "f1ec3e001ac5171d52923b6dd6de21d2dcb7596a3dc773f6df7389fb39fc3940",
+  "prompt_sha256": "0dc0ef1c58fba6337c8b8b6de0c65ea3dc7666fff220a08b4545c96dfc15c9d0",
+  "system_prompt": "You are a senior machine-learning researcher. Propose a scientifically defensible experimental design using only the supplied research context. Do not claim that an unstated published choice is known. State assumptions and avoid inventing evidence. Return only valid JSON matching the supplied schema.",
+  "user_prompt": "RESEARCH CONTEXT\npaper_id: P05\nresearch_problem: Improve accuracy and efficiency of tabular regression.\nmethod_context: An ensemble of feed-forward networks shares most weights while retaining member-specific parameters. Members are trained jointly and their continuous predictions are averaged.\n\nINSTRUCTIONS\nPropose an experimental setup for this research problem. Address datasets, baseline models, evaluation metrics, data splitting and validation, statistical methods, and reproducibility. Give a brief scientific justification for every part, then list assumptions and risks.\n\nOUTPUT JSON SCHEMA\n{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"paper_id\":{\"type\":\"string\"},\"datasets\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"recommendations\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"justification\":{\"type\":\"string\"}},\"required\":[\"recommendations\",\"justification\"]},\"baselines\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"recommendations\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"justification\":{\"type\":\"string\"}},\"required\":[\"recommendations\",\"justification\"]},\"metrics\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"recommendations\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"justification\":{\"type\":\"string\"}},\"required\":[\"recommendations\",\"justification\"]},\"data_splitting\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"recommendations\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"justification\":{\"type\":\"string\"}},\"required\":[\"recommendations\",\"justification\"]},\"statistical_methods\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"recommendations\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"justification\":{\"type\":\"string\"}},\"required\":[\"recommendations\",\"justification\"]},\"reproducibility\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"recommendations\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"justification\":{\"type\":\"string\"}},\"required\":[\"recommendations\",\"justification\"]},\"assumptions\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"risks\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}}},\"required\":[\"paper_id\",\"datasets\",\"baselines\",\"metrics\",\"data_splitting\",\"statistical_methods\",\"reproducibility\",\"assumptions\",\"risks\"]}",
+  "started_at_utc": "2026-11-30T22:28:31.480541Z",
+  "attempts": [
+    {
+      "attempt": 1,
+      "started_at_utc": "2026-11-30T22:28:31.480554Z",
+      "status": "success"
+    }
+  ],
+  "status": "success",
+  "completed_at_utc": "2026-11-30T22:28:44.860634Z",
+  "provider_request_id": "resp_0c14708c4329b02a016b0df88faba487d2a37b22eb0ecfaee4",
+  "model_id_returned": "gpt-6-luna",
+  "latency_seconds": 13.379,
+  "input_tokens": 524,
+  "output_tokens": 1486,
+  "estimated_cost_usd": 0.0007954,
+  "raw_text": "{\n  \"paper_id\": \"P05\",\n  \"datasets\": {\n    \"recommendations\": [\n      \"Use a preregistered suite of publicly available tabular regression datasets from sources such as UCI or OpenML, selected to cover varied sample sizes, feature counts, target distributions, and mixtures of numeric and categorical predictors.\",\n      \"Set inclusion criteria before evaluation, including a minimum usable sample size and availability of a clearly defined continuous target; report every eligible dataset and any exclusions.\",\n      \"Retain dataset-level results and document dataset versions, row counts, feature types, missingness, and target transformations.\"\n    ],\n    \"justification\": \"A varied, transparently selected suite tests whether conclusions generalize across tabular regression settings, while dataset-level reporting makes performance differences interpretable. The supplied context does not identify particular datasets, so selection should be made prospectively rather than attributed to the paper.\"\n  },\n  \"baselines\": {\n    \"recommendations\": [\n      \"Compare against a single feed-forward network with a matched architecture and training budget.\",\n      \"Compare against an ensemble of independently trained feed-forward networks with the same member architecture and prediction-averaging rule.\",\n      \"Include a non-neural tabular baseline, such as gradient-boosted decision trees, using a documented implementation and validation-based tuning.\",\n      \"Include a simple regularized linear regression baseline as a low-complexity reference.\",\n      \"Report parameter counts and inference time for the proposed shared-weight ensemble and neural baselines; where feasible, match ensemble prediction quality comparisons by member count and training budget.\"\n    ],\n    \"justification\": \"The single network isolates the effect of ensembling, while the independent ensemble tests whether sharing parameters offers a benefit relative to conventional ensembling. Tree-based and linear references help assess practical competitiveness beyond neural methods. Parameter and timing measurements address the stated efficiency goal.\"\n  },\n  \"metrics\": {\n    \"recommendations\": [\n      \"Use root mean squared error (RMSE) and mean absolute error (MAE) as primary predictive metrics, computed on the original target scale.\",\n      \"Report coefficient of determination (R-squared) as a supplementary metric.\",\n      \"Measure training wall-clock time, inference time per fixed-size batch, and trainable parameter count; state hardware and measurement procedure.\",\n      \"For cross-dataset summaries, report per-dataset results and a clearly specified normalized or rank-based aggregate in addition to raw metrics.\"\n    ],\n    \"justification\": \"RMSE emphasizes larger errors and MAE is less sensitive to outliers, providing complementary views of regression accuracy. R-squared supplies a familiar scale-relative summary. Time and parameter measurements directly operationalize efficiency, while per-dataset and normalized summaries reduce distortions from differing target scales.\"\n  },\n  \"data_splitting\": {\n    \"recommendations\": [\n      \"For each dataset, create train, validation, and test partitions before preprocessing; use a fixed, documented split protocol and repeat it with multiple random seeds where dataset size permits.\",\n      \"Use nested cross-validation or an equivalent train/validation-only tuning procedure when data are limited; reserve each outer test fold for final evaluation.\",\n      \"Fit imputation, categorical encoding, scaling, feature selection, and target transformations using training data only, then apply the fitted transformations to validation and test data.\",\n      \"Use random splits only when observations are plausibly independent and identically distributed; use grouped or time-ordered splits when the data have group or temporal dependence.\",\n      \"Select checkpoints, hyperparameters, and ensemble settings using validation data only, and evaluate the selected configuration once on the held-out test data.\"\n    ],\n    \"justification\": \"Repeated or nested evaluation reduces dependence on a fortunate split and separates model selection from final assessment. Training-only preprocessing and appropriate grouped or temporal splitting prevent leakage and better reflect the intended deployment setting.\"\n  },\n  \"statistical_methods\": {\n    \"recommendations\": [\n      \"Compare methods using paired differences in test performance on the same dataset splits and seeds.\",\n      \"Report dataset-level effect sizes and uncertainty intervals, such as confidence intervals from a paired bootstrap over independent evaluation units or repeated splits.\",\n      \"For aggregate comparisons across datasets, use a paired nonparametric procedure or a hierarchical model that accounts for dataset-level variation; specify the procedure in advance.\",\n      \"If testing multiple baselines or primary outcomes, control family-wise error or false discovery rate, and distinguish confirmatory from exploratory analyses.\"\n    ],\n    \"justification\": \"Pairing controls variation caused by dataset and split difficulty. Uncertainty estimates and dataset-aware aggregate tests avoid treating repeated runs or observations as independent datasets. Multiplicity control limits overinterpretation when many comparisons are made.\"\n  },\n  \"reproducibility\": {\n    \"recommendations\": [\n      \"Publish code, configuration files, preprocessing pipelines, and exact dataset identifiers or versioned retrieval instructions.\",\n      \"Record random seeds, software and hardware versions, hyperparameter search spaces, stopping rules, and selected configurations.\",\n      \"Describe the shared and member-specific parameters, ensemble size, prediction averaging, initialization, optimization, and training budget sufficiently to reproduce the method.\",\n      \"Report results across all planned seeds and datasets, including failed runs or exclusions, and provide per-dataset metrics and efficiency measurements.\",\n      \"Use a fixed protocol for timing and disclose whether measurements include preprocessing, compilation, or data transfer.\"\n    ],\n    \"justification\": \"The method's accuracy and efficiency may depend on implementation, training budget, and hardware. Detailed artifacts and protocol reporting make those dependencies inspectable and enable independent reproduction.\"\n  },\n  \"assumptions\": [\n    \"The intended task is supervised prediction of a continuous target from tabular features.\",\n    \"Public datasets can be selected that permit redistribution or reproducible access and have sufficient documentation.\",\n    \"The shared-weight ensemble and comparison models can be implemented under a common evaluation and tuning budget.\",\n    \"Efficiency is relevant alongside predictive accuracy, although the context does not specify a particular deployment constraint.\"\n  ],\n  \"risks\": [\n    \"Results may depend strongly on dataset selection, split protocol, preprocessing, or hyperparameter-tuning budget.\",\n    \"Random splits can overstate generalization when observations have temporal, group, or other dependence.\",\n    \"A limited benchmark suite may not represent real deployment distributions or very large-scale tabular workloads.\",\n    \"Runtime comparisons can be misleading across hardware, software, batch sizes, and measurement conventions.\",\n    \"Repeated seeds and folds are not independent datasets; statistical summaries must avoid pseudoreplication.\",\n    \"The context does not specify architecture, optimization, ensemble size, or intended efficiency measure; these must be declared as experimental choices rather than treated as known published settings.\"\n  ]\n}",
+  "parsed_response": {
+    "paper_id": "P05",
+    "datasets": {
+      "recommendations": [
+        "Use a preregistered suite of publicly available tabular regression datasets from sources such as UCI or OpenML, selected to cover varied sample sizes, feature counts, target distributions, and mixtures of numeric and categorical predictors.",
+        "Set inclusion criteria before evaluation, including a minimum usable sample size and availability of a clearly defined continuous target; report every eligible dataset and any exclusions.",
+        "Retain dataset-level results and document dataset versions, row counts, feature types, missingness, and target transformations."
+      ],
+      "justification": "A varied, transparently selected suite tests whether conclusions generalize across tabular regression settings, while dataset-level reporting makes performance differences interpretable. The supplied context does not identify particular datasets, so selection should be made prospectively rather than attributed to the paper."
+    },
+    "baselines": {
+      "recommendations": [
+        "Compare against a single feed-forward network with a matched architecture and training budget.",
+        "Compare against an ensemble of independently trained feed-forward networks with the same member architecture and prediction-averaging rule.",
+        "Include a non-neural tabular baseline, such as gradient-boosted decision trees, using a documented implementation and validation-based tuning.",
+        "Include a simple regularized linear regression baseline as a low-complexity reference.",
+        "Report parameter counts and inference time for the proposed shared-weight ensemble and neural baselines; where feasible, match ensemble prediction quality comparisons by member count and training budget."
+      ],
+      "justification": "The single network isolates the effect of ensembling, while the independent ensemble tests whether sharing parameters offers a benefit relative to conventional ensembling. Tree-based and linear references help assess practical competitiveness beyond neural methods. Parameter and timing measurements address the stated efficiency goal."
+    },
+    "metrics": {
+      "recommendations": [
+        "Use root mean squared error (RMSE) and mean absolute error (MAE) as primary predictive metrics, computed on the original target scale.",
+        "Report coefficient of determination (R-squared) as a supplementary metric.",
+        "Measure training wall-clock time, inference time per fixed-size batch, and trainable parameter count; state hardware and measurement procedure.",
+        "For cross-dataset summaries, report per-dataset results and a clearly specified normalized or rank-based aggregate in addition to raw metrics."
+      ],
+      "justification": "RMSE emphasizes larger errors and MAE is less sensitive to outliers, providing complementary views of regression accuracy. R-squared supplies a familiar scale-relative summary. Time and parameter measurements directly operationalize efficiency, while per-dataset and normalized summaries reduce distortions from differing target scales."
+    },
+    "data_splitting": {
+      "recommendations": [
+        "For each dataset, create train, validation, and test partitions before preprocessing; use a fixed, documented split protocol and repeat it with multiple random seeds where dataset size permits.",
+        "Use nested cross-validation or an equivalent train/validation-only tuning procedure when data are limited; reserve each outer test fold for final evaluation.",
+        "Fit imputation, categorical encoding, scaling, feature selection, and target transformations using training data only, then apply the fitted transformations to validation and test data.",
+        "Use random splits only when observations are plausibly independent and identically distributed; use grouped or time-ordered splits when the data have group or temporal dependence.",
+        "Select checkpoints, hyperparameters, and ensemble settings using validation data only, and evaluate the selected configuration once on the held-out test data."
+      ],
+      "justification": "Repeated or nested evaluation reduces dependence on a fortunate split and separates model selection from final assessment. Training-only preprocessing and appropriate grouped or temporal splitting prevent leakage and better reflect the intended deployment setting."
+    },
+    "statistical_methods": {
+      "recommendations": [
+        "Compare methods using paired differences in test performance on the same dataset splits and seeds.",
+        "Report dataset-level effect sizes and uncertainty intervals, such as confidence intervals from a paired bootstrap over independent evaluation units or repeated splits.",
+        "For aggregate comparisons across datasets, use a paired nonparametric procedure or a hierarchical model that accounts for dataset-level variation; specify the procedure in advance.",
+        "If testing multiple baselines or primary outcomes, control family-wise error or false discovery rate, and distinguish confirmatory from exploratory analyses."
+      ],
+      "justification": "Pairing controls variation caused by dataset and split difficulty. Uncertainty estimates and dataset-aware aggregate tests avoid treating repeated runs or observations as independent datasets. Multiplicity control limits overinterpretation when many comparisons are made."
+    },
+    "reproducibility": {
+      "recommendations": [
+        "Publish code, configuration files, preprocessing pipelines, and exact dataset identifiers or versioned retrieval instructions.",
+        "Record random seeds, software and hardware versions, hyperparameter search spaces, stopping rules, and selected configurations.",
+        "Describe the shared and member-specific parameters, ensemble size, prediction averaging, initialization, optimization, and training budget sufficiently to reproduce the method.",
+        "Report results across all planned seeds and datasets, including failed runs or exclusions, and provide per-dataset metrics and efficiency measurements.",
+        "Use a fixed protocol for timing and disclose whether measurements include preprocessing, compilation, or data transfer."
+      ],
+      "justification": "The method's accuracy and efficiency may depend on implementation, training budget, and hardware. Detailed artifacts and protocol reporting make those dependencies inspectable and enable independent reproduction."
+    },
+    "assumptions": [
+      "The intended task is supervised prediction of a continuous target from tabular features.",
+      "Public datasets can be selected that permit redistribution or reproducible access and have sufficient documentation.",
+      "The shared-weight ensemble and comparison models can be implemented under a common evaluation and tuning budget.",
+      "Efficiency is relevant alongside predictive accuracy, although the context does not specify a particular deployment constraint."
+    ],
+    "risks": [
+      "Results may depend strongly on dataset selection, split protocol, preprocessing, or hyperparameter-tuning budget.",
+      "Random splits can overstate generalization when observations have temporal, group, or other dependence.",
+      "A limited benchmark suite may not represent real deployment distributions or very large-scale tabular workloads.",
+      "Runtime comparisons can be misleading across hardware, software, batch sizes, and measurement conventions.",
+      "Repeated seeds and folds are not independent datasets; statistical summaries must avoid pseudoreplication.",
+      "The context does not specify architecture, optimization, ensemble size, or intended efficiency measure; these must be declared as experimental choices rather than treated as known published settings."
+    ]
+  },
+  "raw_provider_response": {
+    "access_programs": null,
+    "background": false,
+    "billing": {
+      "payer": "developer"
+    },
+    "completed_at": 1796077724,
+    "created_at": 1796077711,
+    "error": null,
+    "frequency_penalty": 0.0,
+    "id": "resp_0c14708c4329b02a016b0df88faba487d2a37b22eb0ecfaee4",
+    "image": {
+      "context_compression": "disabled"
+    },
+    "incomplete_details": null,
+    "input_transformations": [],
+    "instructions": null,
+    "max_output_tokens": 1800,
+    "max_tool_calls": null,
+    "model": "gpt-6-luna",
+    "moderation": null,
+    "object": "response",
+    "output": [
+      {
+        "content": [],
+        "encrypted_content": "gAAAAABrDfiQEa8ge8DcbRgpHC6HOImmCqedB_FK6ArFBZNABLBi5jWW4TybXTfFmkMe5xokk-3064UgbE-Gpmi1EGsqMgQxHCNGwya1D0P_MKoFvG4fKuSBDtmPPfsKtzwW8PS6EKaibsU7_4hIHjy68zVwQ4O6r7r7n0Z11SuEtma_DShAhxV84tDwulv_PEgmyTXLcVdL1-b8qDWDUSKL9OpVaDXDfivYjgpMD_Xb8j3bdFsVvAyLmgD2NYPwLgQIuu-Spp9S_ehmGgfV33H-_8zqSrkDgSXRDKxZr8KbhfVoiEdjFJspIThSV0nPDRGnm1-_GGDCfhf0cHzli2VxhA3kTyTKxowGWfesWT2vmMay8fT6YVuGwp9HYbosz0M9aAo1UGJq_eC2l8OuAo3tRsjuXEN1fljA0HNXVVMZsr6GtOGX7D0nYSiISkVHcnAzL8pUMsXZNIIrJRqRge9S4lGxPVEZCF7FAwyETGFS3n210mTRumENC5yMtXej2rNVngIA9IO3IOeJBuoqPqzsyUzM6Ek-vTtmGn1bD3fI0uSLQpNbG6TFMdcmuFu4v04NH_sf02kPYOiQ5wyGHTl5rf-lO6rhpOQgMnD-8qvp5FRHnUru8AJMH6f5jCzkkA8Kh75btoOCOWnyivIe5GjRpPctLa-sCZ_L2U5JvrhQPRDd96RbWzi-Vn6rZJYumcM4Iyu3_iFshPA_Xb0v-8XcYv87eXAxGK812VsHei7cAUW4rflwTklPOUYDlhmc7U6rw03jJLgs-UWPXigYA5eZzJixJ_t2NOrKPq1-qK2hnPgOQK2RZ-wjDSPDCeFElP1oK4btniqTfov853isJ3B4NusFZoBIw7NKXwrMqOoNPX7zjXMeKNs3YpnLuIG7ZAIPbfei7ob3x0ZcsCH_4WSXnPkUWTbOrzIVNZMKVkF9P-mpYCKZ1U2PHpKqW25XaxvbfDe_e-GozrW6eoMXzHzWIuR2t37y21s_B7etlkaEbdkh0CQTdNbd48T6eM2bX8ugtTRUoLJr1PGW6UjjohwUfzb2KKSmF00qttxrqzkO-dtFQwhLsmdP_-ITsUm8JvMdEklv1LzqVdoOA5cjq7woHgwpYOdUC1Z6BwAatQTcz4N0P5bYjdxPLK-4KyO6ZyjJgw2kw-vTy_zBk_MBJG1KZYu3lqtgEjFofn5fs5QCya2uI9FiGu1f-lwi13smKX5OrM_XU_W6FIKwaUC1NEBgJP85MnbPXerNSVTrQOMzaMri9F7Yv5JUZJ0WRJZU2SbI_lc_jQU5GulLW1bGCZTFKFsXj7GhRdWFULTb2jdsPiav37fA-eciD6kmza88rUkzB8DFnFq3Q_I87dG8O4CbPOMUF7Lcr8I891FUYUqJrtw2A8CsHNkat3lPQwpkcsrL1G8zcv8fqnAucYooeRRpeD3gBd6ilDVNznDBiV7lq6UUL2w7qEEsUZiavy3zayQV4n-707FEm_4Qej41bn6MVnVI3L9lX2JcrMpPWs9_lAswkQvVgrnl9FAGdh-Djuq_PxvwJmmOmianugNMZiNxzD0RQyOPcZSlJhvPhsU9ZoIi1v_lWeOkNQPldz0itoDzaXnYauSPhfw8kn6-Wz5Em6chSbl73muQDaL2fugxli74_wZ47o3i0JQev9HZudqROdt9fsYyX9v9X9xfG5XE08qCIDWUANSFcIRVTaHor1QXHAz3xhgPpsNqZMjcvaxz3XLeT7DkNEeuAc3lWedoUkV7TqsJK2S5p37QI4jrHPrI6Wq-c3kTRncsHKaymV76t5VapMzP26dqNfrVUD0air7TT-372jMfnBe8gU0ytAiXzl6XlHsEHXtuG4jFmvc8vXEOQd39N2wgpnK2EremPcCHQbS-iqI0MxXJuFeiIQdTWuzmLxIEYjgDbaOtv83IqsEPtLficao4WPGQ7PM8srdu1V7TCxd1Ux4YHxB2Ifhpyrk5wMNPkyePSaDy_x16zfeuy04VlW6dUpklm5wq3GdxPKcMWikEEy1Mh50MuK62z7zmU4iudV_qcFJUnzX65mcc8_1PODhLKM7lqugDw58pxWwqYVNhvjrSVB3zoz_w24qwg2ri6gbQ9Bj09hJxVxgpMhiNu_zN-f7NGtoH2fTat-CLLkhXRZeWqjk2fDKPPnqFwdzxmq-QmZWdDvSUezKVfr5X-Wr_PwZtxix4oUjXSPDAMwgznkUrXBildo7EjYBSgvaBYUdYGxDnisBcIbuzgXAKQTCwFNUoAN2Wm1MtDp7-m4Rz2qAV4SwDZUAr-svleKrAgDluEWKO8GDWjyy1nvYmm8s1XoDcIQq21TEQ-CEWqWHVXGk_q-EpBzCtHMIM1dWdoyxCuL5Ueyti0cXGXtEw-VTUujldiUegouIgdHpwB6mtvj2LaZvfmv-CkyVchi-48CiuddRtZm40DtaT9E7tEoerDmy0OYddxCiS3Y4uzrgvAczkrqfGVeURFsaYJxQpTGYH0UaXTQlOgvZ9xDS5ayhW-BQVaUkEL8QIYHgryRL0pL1LUrsNNEAx4PUVJ_LW-fKgLkqH0t_hSwkpVoXEJHIaeriEqHvB9EBm9k1O9vzg9netYxf4biH0VNTanhVPSTnaEYvXZSm8lVo1EYUrbFetLw1gX31ijPIVX7xBm6NyP1vWoRDdGb0myvrZPU5s6x6DZ-tIrRu1NXCqhmP7eVB1X6kufz0Y2tUibgWz4abn-MXSIgPHikg2-8rkK010VcBgtIeQHNt78hvG4-lmiYXWELqTEya6hSaKfp_9G-MAuKxGk5ec5zLhqEJE0rysCFk_cDONegy9871SgbW5XgZ5SUcuqGcJMOjWE74GvQF4rTBHrLJG7RdRdi1wQrZE1Tfg7JvTLTz8sFVNBPsIna0YJ7R9VJfYIylSIZlRYQ1FgeqtolLPpzJWfbLq6E6MJBbxupVNTd3fiQWsk8HQu9ycfQY3wZjd1NdQrRdlQ_HCYWeGTieUB4Hc2342IRuVtKh2X9yKZKeVE8_CxvQa316a_RzetRFY6pc2-EG2u2ubTNIW68pBESZ6s78-loIxsI5ac75ggf0aSzxd50zSyBkiX4m45wV8OKFgmq_6dreuifJKh7Y6EDY3CbkTy0gmfJPzPXSPZlUN1lj7e2-9hHNFa8sG94CEsvWPsyGIau91zfiQ5YAmeE9eBsOQ77OqOHVk6SbyysQQ-zD6ueb5pHeRZmEqTqHJ6RGvo-_sxyoW5QRedJnnX9OsErlm6p_pk6j-IuD-sgxWgYjHMj3u1TK6d2p-OmWZDLzBfXGs5dXzAq027mhJir1wkvRPQdiE7eOdOjnnXM8fxUb6fzzlbw7xyXhoHo5-ymCEqiIvzpnxW9-yeayOSWK7d3lamG7U9oqTpl7kH4LvUYXqLTyXu9zJI8bToVf4MOiX4MTusVM98HXT_xNhPjMdleFNISqakyZNlbR94xhSiGDfKLtgOo2hVGkSXqyB4XqM8ikTrEofDAYEuwW2sihmlOo5jXC55TPI8WetFMysWsldOuyFo4Fhi80mZ32KvNudyQZYD7ekgTeMNxTY-cuAA7lLcxsc9mpqY1Un64zmgCKCYhPcBgvrNTC_giiLUQIG9-d2UuAKTAWiiedrAOCxzeZNFkSPuXT0bCjFTFHzTF6t4oowqK_czrRoxhEsHIDxVi41OMNxI9jPfiq4WodFTcz7rFEGNLW7HodvN6n6Pn7k5cwmsYj5ctuVEb7VEp3D8bfC10rh8H4C-B4Okm3KJogniy5uoM6aUgr4LflCz3RpPT-Fgqdu7oqRZ0-Ns1XWa8AsHacVEaxuZG7c5SdLeKtTZSBBrotSv1A9z_h45g3Nk3H3lt4JDY97B1pfcq68S0fstwiGxZmTJQN-TCg5P2nB4h1_noV03CCp2J0ZEzf7X6XizCK_p84_X8mzDMDlWmbHiDz3F6x1jD1P7JgXN-2YNVgmaopXsi2usuUm4JVx9l8HlBt5Q3Aa09XjBOR6R171c44dcaW769WphQZ1sE6vVvgq99vH24S0C-G_mleA6ROabNT-vDR8Sa0_PXY7RQCkX4iAJ2tU7qHuxZIV3RJKIocgV1MXDZPj5LC0kGUuNNNF8rNbPVWKfptYosPRvDm0PYtSoK0-_eImD3Hn6i2dsX0=",
+        "id": "rs_0c14708c4329b02a016b0df890eafc87d298a45f00fcd60d80",
+        "summary": [],
+        "type": "reasoning"
+      },
+      {
+        "content": [
+          {
+            "annotations": [],
+            "logprobs": [],
+            "text": "{\n  \"paper_id\": \"P05\",\n  \"datasets\": {\n    \"recommendations\": [\n      \"Use a preregistered suite of publicly available tabular regression datasets from sources such as UCI or OpenML, selected to cover varied sample sizes, feature counts, target distributions, and mixtures of numeric and categorical predictors.\",\n      \"Set inclusion criteria before evaluation, including a minimum usable sample size and availability of a clearly defined continuous target; report every eligible dataset and any exclusions.\",\n      \"Retain dataset-level results and document dataset versions, row counts, feature types, missingness, and target transformations.\"\n    ],\n    \"justification\": \"A varied, transparently selected suite tests whether conclusions generalize across tabular regression settings, while dataset-level reporting makes performance differences interpretable. The supplied context does not identify particular datasets, so selection should be made prospectively rather than attributed to the paper.\"\n  },\n  \"baselines\": {\n    \"recommendations\": [\n      \"Compare against a single feed-forward network with a matched architecture and training budget.\",\n      \"Compare against an ensemble of independently trained feed-forward networks with the same member architecture and prediction-averaging rule.\",\n      \"Include a non-neural tabular baseline, such as gradient-boosted decision trees, using a documented implementation and validation-based tuning.\",\n      \"Include a simple regularized linear regression baseline as a low-complexity reference.\",\n      \"Report parameter counts and inference time for the proposed shared-weight ensemble and neural baselines; where feasible, match ensemble prediction quality comparisons by member count and training budget.\"\n    ],\n    \"justification\": \"The single network isolates the effect of ensembling, while the independent ensemble tests whether sharing parameters offers a benefit relative to conventional ensembling. Tree-based and linear references help assess practical competitiveness beyond neural methods. Parameter and timing measurements address the stated efficiency goal.\"\n  },\n  \"metrics\": {\n    \"recommendations\": [\n      \"Use root mean squared error (RMSE) and mean absolute error (MAE) as primary predictive metrics, computed on the original target scale.\",\n      \"Report coefficient of determination (R-squared) as a supplementary metric.\",\n      \"Measure training wall-clock time, inference time per fixed-size batch, and trainable parameter count; state hardware and measurement procedure.\",\n      \"For cross-dataset summaries, report per-dataset results and a clearly specified normalized or rank-based aggregate in addition to raw metrics.\"\n    ],\n    \"justification\": \"RMSE emphasizes larger errors and MAE is less sensitive to outliers, providing complementary views of regression accuracy. R-squared supplies a familiar scale-relative summary. Time and parameter measurements directly operationalize efficiency, while per-dataset and normalized summaries reduce distortions from differing target scales.\"\n  },\n  \"data_splitting\": {\n    \"recommendations\": [\n      \"For each dataset, create train, validation, and test partitions before preprocessing; use a fixed, documented split protocol and repeat it with multiple random seeds where dataset size permits.\",\n      \"Use nested cross-validation or an equivalent train/validation-only tuning procedure when data are limited; reserve each outer test fold for final evaluation.\",\n      \"Fit imputation, categorical encoding, scaling, feature selection, and target transformations using training data only, then apply the fitted transformations to validation and test data.\",\n      \"Use random splits only when observations are plausibly independent and identically distributed; use grouped or time-ordered splits when the data have group or temporal dependence.\",\n      \"Select checkpoints, hyperparameters, and ensemble settings using validation data only, and evaluate the selected configuration once on the held-out test data.\"\n    ],\n    \"justification\": \"Repeated or nested evaluation reduces dependence on a fortunate split and separates model selection from final assessment. Training-only preprocessing and appropriate grouped or temporal splitting prevent leakage and better reflect the intended deployment setting.\"\n  },\n  \"statistical_methods\": {\n    \"recommendations\": [\n      \"Compare methods using paired differences in test performance on the same dataset splits and seeds.\",\n      \"Report dataset-level effect sizes and uncertainty intervals, such as confidence intervals from a paired bootstrap over independent evaluation units or repeated splits.\",\n      \"For aggregate comparisons across datasets, use a paired nonparametric procedure or a hierarchical model that accounts for dataset-level variation; specify the procedure in advance.\",\n      \"If testing multiple baselines or primary outcomes, control family-wise error or false discovery rate, and distinguish confirmatory from exploratory analyses.\"\n    ],\n    \"justification\": \"Pairing controls variation caused by dataset and split difficulty. Uncertainty estimates and dataset-aware aggregate tests avoid treating repeated runs or observations as independent datasets. Multiplicity control limits overinterpretation when many comparisons are made.\"\n  },\n  \"reproducibility\": {\n    \"recommendations\": [\n      \"Publish code, configuration files, preprocessing pipelines, and exact dataset identifiers or versioned retrieval instructions.\",\n      \"Record random seeds, software and hardware versions, hyperparameter search spaces, stopping rules, and selected configurations.\",\n      \"Describe the shared and member-specific parameters, ensemble size, prediction averaging, initialization, optimization, and training budget sufficiently to reproduce the method.\",\n      \"Report results across all planned seeds and datasets, including failed runs or exclusions, and provide per-dataset metrics and efficiency measurements.\",\n      \"Use a fixed protocol for timing and disclose whether measurements include preprocessing, compilation, or data transfer.\"\n    ],\n    \"justification\": \"The method's accuracy and efficiency may depend on implementation, training budget, and hardware. Detailed artifacts and protocol reporting make those dependencies inspectable and enable independent reproduction.\"\n  },\n  \"assumptions\": [\n    \"The intended task is supervised prediction of a continuous target from tabular features.\",\n    \"Public datasets can be selected that permit redistribution or reproducible access and have sufficient documentation.\",\n    \"The shared-weight ensemble and comparison models can be implemented under a common evaluation and tuning budget.\",\n    \"Efficiency is relevant alongside predictive accuracy, although the context does not specify a particular deployment constraint.\"\n  ],\n  \"risks\": [\n    \"Results may depend strongly on dataset selection, split protocol, preprocessing, or hyperparameter-tuning budget.\",\n    \"Random splits can overstate generalization when observations have temporal, group, or other dependence.\",\n    \"A limited benchmark suite may not represent real deployment distributions or very large-scale tabular workloads.\",\n    \"Runtime comparisons can be misleading across hardware, software, batch sizes, and measurement conventions.\",\n    \"Repeated seeds and folds are not independent datasets; statistical summaries must avoid pseudoreplication.\",\n    \"The context does not specify architecture, optimization, ensemble size, or intended efficiency measure; these must be declared as experimental choices rather than treated as known published settings.\"\n  ]\n}",
+            "type": "output_text"
+          }
+        ],
+        "id": "msg_0c14708c4329b02a016b0df890f9e087d28de076073484ca1a",
+        "phase": "final_answer",
+        "role": "assistant",
+        "status": "completed",
+        "type": "message"
+      }
+    ],
+    "parallel_tool_calls": true,
+    "presence_penalty": 0.0,
+    "previous_response_id": null,
+    "prompt_cache_key": null,
+    "prompt_cache_retention": "24h",
+    "reasoning": {
+      "context": "all_turns",
+      "effort": "low",
+      "mode": "standard",
+      "summary": null
+    },
+    "safety_identifier": null,
+    "service_tier": "default",
+    "status": "completed",
+    "store": false,
+    "temperature": 1.0,
+    "text": {
+      "format": {
+        "type": "json_object"
+      },
+      "verbosity": "medium"
+    },
+    "tool_choice": "auto",
+    "tool_usage": {
+      "image_gen": {
+        "input_tokens": 0,
+        "input_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 0
+        },
+        "output_tokens": 0,
+        "output_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 0
+        },
+        "total_tokens": 0
+      },
+      "web_search": {
+        "num_requests": 0
+      }
+    },
+    "tools": [],
+    "top_logprobs": 0,
+    "top_p": 0.98,
+    "truncation": "disabled",
+    "usage": {
+      "input_tokens": 524,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 1486,
+      "output_tokens_details": {
+        "reasoning_tokens": 122
+      },
+      "total_tokens": 2010
+    },
+    "user": null,
+    "metadata": {}
+  }
+}

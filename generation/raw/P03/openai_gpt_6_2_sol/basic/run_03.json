@@ -1,0 +1,204 @@
+{
+  "schema_version": "1.0",
+  "study_id": "cs5063_llm_experimental_design_v2",
+  "experiment_id": "P03__openai_gpt_6_2_sol__basic__r03",
+  "paper_id": "P03",
+  "input_status": "approved_for_generation",
+  "model_name": "openai_gpt_6_2_sol",
+  "provider": "openai",
+  "model_id_requested": "gpt-6.2-sol",
+  "prompt_condition": "basic",
+  "run_number": 3,
+  "generation_parameters": {
+    "temperature": null,
+    "response_format": "json_object",
+    "max_output_tokens": 1800,
+    "timeout_seconds": 120,
+    "max_retries": 2
+  },
+  "config_sha256": "16703829d70d36f2161e7e183fceb2311ac48d760837e53a0d78bfd3f6b15823",
+  "input_sha256": "cfe0c48902317c9e58b2b22b19466adffcd0b007d1c9dc7a8b357d415a76fa0a",
+  "prompt_sha256": "a4e66cbcad77fb46fcf5bf173f0998c926055a157beff01bee1374dbfd151f94",
+  "system_prompt": "You are a senior machine-learning researcher. Propose a scientifically defensible experimental design using only the supplied research context. Do not claim that an unstated published choice is known. State assumptions and avoid inventing evidence. Return only valid JSON matching the supplied schema.",
+  "user_prompt": "RESEARCH CONTEXT\npaper_id: P03\nresearch_problem: Investigate why tree-based learners and neural networks differ in tabular classification.\nmethod_context: Investigate sensitivity to target-function irregularity, irrelevant features and feature orientation through controlled transformations of tabular data.\n\nINSTRUCTIONS\nPropose an experimental setup for this research problem. Address datasets, baseline models, evaluation metrics, data splitting and validation, statistical methods, and reproducibility. Give a brief scientific justification for every part, then list assumptions and risks.\n\nOUTPUT JSON SCHEMA\n{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"paper_id\":{\"type\":\"string\"},\"datasets\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"recommendations\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"justification\":{\"type\":\"string\"}},\"required\":[\"recommendations\",\"justification\"]},\"baselines\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"recommendations\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"justification\":{\"type\":\"string\"}},\"required\":[\"recommendations\",\"justification\"]},\"metrics\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"recommendations\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"justification\":{\"type\":\"string\"}},\"required\":[\"recommendations\",\"justification\"]},\"data_splitting\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"recommendations\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"justification\":{\"type\":\"string\"}},\"required\":[\"recommendations\",\"justification\"]},\"statistical_methods\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"recommendations\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"justification\":{\"type\":\"string\"}},\"required\":[\"recommendations\",\"justification\"]},\"reproducibility\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"recommendations\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"justification\":{\"type\":\"string\"}},\"required\":[\"recommendations\",\"justification\"]},\"assumptions\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"risks\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}}},\"required\":[\"paper_id\",\"datasets\",\"baselines\",\"metrics\",\"data_splitting\",\"statistical_methods\",\"reproducibility\",\"assumptions\",\"risks\"]}",
+  "started_at_utc": "2026-11-30T22:18:03.157888Z",
+  "attempts": [
+    {
+      "attempt": 1,
+      "started_at_utc": "2026-11-30T22:18:03.157918Z",
+      "status": "success"
+    }
+  ],
+  "status": "success",
+  "completed_at_utc": "2026-11-30T22:18:26.990358Z",
+  "provider_request_id": "resp_045e724a8015e0ea016b0df61b341887d29a2daf75b9cf7a00",
+  "model_id_returned": "gpt-6.2-sol",
+  "latency_seconds": 23.8305,
+  "input_tokens": 526,
+  "output_tokens": 1157,
+  "estimated_cost_usd": 0.012622,
+  "raw_text": "{\n  \"paper_id\": \"P03\",\n  \"datasets\": {\n    \"recommendations\": [\n      \"Use synthetic binary classification as the primary controlled experiment. Draw isotropic Gaussian inputs and vary the frequency of a sinusoidal score along one informative axis. Use a common symmetric link, fixed score amplitude, and shared label-sampling uniforms across conditions. Verify that class prevalence and Bayes error remain comparable across frequencies.\",\n      \"Cross target frequency with the number of appended independent noise features and the orientation of the informative axis. Compare identity with several seeded orthogonal rotations of the informative block, keeping labels and the number of noise features fixed. Treat rotation of the full feature vector as a separate condition because it can spread signal across otherwise irrelevant coordinates.\",\n      \"Use real tabular classification datasets spanning sample size, feature count, and class imbalance to check whether the noise and orientation effects generalize. Retain unmodified controls and restrict rotations to continuous feature blocks. Use simulated labels on real covariates only as a separate irregularity check, not as evidence about the unknown real target function.\"\n    ],\n    \"justification\": \"The synthetic factorial design isolates the three proposed mechanisms and tests their interactions. Real-data comparisons assess generalization without assuming that target irregularity can be measured or manipulated directly in observed labels.\"\n  },\n  \"baselines\": {\n    \"recommendations\": [\n      \"Compare random forests and gradient-boosted trees with a standard multilayer perceptron and a residual multilayer perceptron. Include regularized logistic regression and a class-prior predictor as reference points.\",\n      \"Give models the same underlying feature information, use fold-fitted preprocessing, and apply a prespecified tuning budget with comparable search effort. Report search spaces, trial counts, runtime, and any model-specific preprocessing.\"\n    ],\n    \"justification\": \"Multiple representatives reduce the chance that an implementation-specific result is mistaken for a family-level effect. Simple references help distinguish failure to learn nonlinear structure from failure to improve on class prevalence.\"\n  },\n  \"metrics\": {\n    \"recommendations\": [\n      \"Use held-out balanced accuracy as the primary metric and log loss as a secondary metric. Prespecify the prediction rule and select any tuned decision threshold using validation data only.\",\n      \"Report absolute performance and the paired change from each model's matched control, then compare those changes between tree and neural models.\"\n    ],\n    \"justification\": \"Balanced accuracy gives each class equal weight, while log loss captures probability quality. Comparing changes against matched controls measures sensitivity rather than conflating it with baseline performance.\"\n  },\n  \"data_splitting\": {\n    \"recommendations\": [\n      \"Use independent synthetic replicates with separate training, validation, and test draws. Within a replicate, reuse latent draws and partition membership across models and matched conditions.\",\n      \"For real data, use repeated nested stratified cross-validation when rows are exchangeable. Use grouped or chronological splits at both levels when the data structure requires them.\",\n      \"Fit imputation, scaling, and any other learned preprocessing within training folds only. Tune models and perform early stopping inside the outer training partition, then evaluate the selected pipeline on the untouched outer test fold.\"\n    ],\n    \"justification\": \"Matched partitions reduce noise in contrasts, nested validation separates model selection from evaluation, and structure-aware splitting reduces leakage between related observations.\"\n  },\n  \"statistical_methods\": {\n    \"recommendations\": [\n      \"Prespecify the primary contrasts as differences between tree and neural models in performance change under irregularity, noise, and rotation. Define model weights in advance for any family summary and report model-specific estimates alongside it.\",\n      \"Analyze synthetic runs and real datasets separately. Estimate uncertainty by resampling independent synthetic replicates or whole real datasets while preserving all within-unit pairings; do not treat folds, rotations, or model seeds as independent datasets.\",\n      \"Report effect sizes and confidence intervals, show per-dataset heterogeneity, and use a prespecified multiplicity correction if formally testing the three primary contrasts. Treat higher-order interactions as exploratory unless the design has adequate precision for them.\"\n    ],\n    \"justification\": \"Paired contrasts directly address differential sensitivity. Resampling at the independent-unit level avoids overstating precision from repeated evaluations on the same data.\"\n  },\n  \"reproducibility\": {\n    \"recommendations\": [\n      \"Freeze dataset inclusion rules, transformation levels, tuning budgets, and analysis choices before inspecting test outcomes.\",\n      \"Release dataset identifiers and versions, synthetic generators, split indices where permitted, seeds and rotation matrices, preprocessing and search configurations, environment specifications, and scripts that regenerate tables from run outputs.\"\n    ],\n    \"justification\": \"These artifacts make it possible to reproduce the interventions, audit the comparisons, and distinguish planned analyses from exploratory findings.\"\n  },\n  \"assumptions\": [\n    \"Frequency is an operational measure of irregularity for the proposed generator, not a universal measure of target complexity.\",\n    \"Independent appended features are irrelevant by construction in the population, although they may correlate with labels by chance in finite samples.\",\n    \"Family-level conclusions apply to the selected models, datasets, and tuning budgets rather than to all trees or neural networks.\"\n  ],\n  \"risks\": [\n    \"Finite samples may make high-frequency targets unlearnable for all models; include several training sizes and check for chance-level performance before interpreting small family differences.\",\n    \"Rotating real continuous features changes their marginal distributions and obscures feature semantics, so the synthetic experiment provides the cleaner test of orientation alone.\",\n    \"Limited tuning budgets or few independent real datasets can make estimated family differences unstable; report budget sensitivity where feasible and retain per-dataset results.\"\n  ]\n}",
+  "parsed_response": {
+    "paper_id": "P03",
+    "datasets": {
+      "recommendations": [
+        "Use synthetic binary classification as the primary controlled experiment. Draw isotropic Gaussian inputs and vary the frequency of a sinusoidal score along one informative axis. Use a common symmetric link, fixed score amplitude, and shared label-sampling uniforms across conditions. Verify that class prevalence and Bayes error remain comparable across frequencies.",
+        "Cross target frequency with the number of appended independent noise features and the orientation of the informative axis. Compare identity with several seeded orthogonal rotations of the informative block, keeping labels and the number of noise features fixed. Treat rotation of the full feature vector as a separate condition because it can spread signal across otherwise irrelevant coordinates.",
+        "Use real tabular classification datasets spanning sample size, feature count, and class imbalance to check whether the noise and orientation effects generalize. Retain unmodified controls and restrict rotations to continuous feature blocks. Use simulated labels on real covariates only as a separate irregularity check, not as evidence about the unknown real target function."
+      ],
+      "justification": "The synthetic factorial design isolates the three proposed mechanisms and tests their interactions. Real-data comparisons assess generalization without assuming that target irregularity can be measured or manipulated directly in observed labels."
+    },
+    "baselines": {
+      "recommendations": [
+        "Compare random forests and gradient-boosted trees with a standard multilayer perceptron and a residual multilayer perceptron. Include regularized logistic regression and a class-prior predictor as reference points.",
+        "Give models the same underlying feature information, use fold-fitted preprocessing, and apply a prespecified tuning budget with comparable search effort. Report search spaces, trial counts, runtime, and any model-specific preprocessing."
+      ],
+      "justification": "Multiple representatives reduce the chance that an implementation-specific result is mistaken for a family-level effect. Simple references help distinguish failure to learn nonlinear structure from failure to improve on class prevalence."
+    },
+    "metrics": {
+      "recommendations": [
+        "Use held-out balanced accuracy as the primary metric and log loss as a secondary metric. Prespecify the prediction rule and select any tuned decision threshold using validation data only.",
+        "Report absolute performance and the paired change from each model's matched control, then compare those changes between tree and neural models."
+      ],
+      "justification": "Balanced accuracy gives each class equal weight, while log loss captures probability quality. Comparing changes against matched controls measures sensitivity rather than conflating it with baseline performance."
+    },
+    "data_splitting": {
+      "recommendations": [
+        "Use independent synthetic replicates with separate training, validation, and test draws. Within a replicate, reuse latent draws and partition membership across models and matched conditions.",
+        "For real data, use repeated nested stratified cross-validation when rows are exchangeable. Use grouped or chronological splits at both levels when the data structure requires them.",
+        "Fit imputation, scaling, and any other learned preprocessing within training folds only. Tune models and perform early stopping inside the outer training partition, then evaluate the selected pipeline on the untouched outer test fold."
+      ],
+      "justification": "Matched partitions reduce noise in contrasts, nested validation separates model selection from evaluation, and structure-aware splitting reduces leakage between related observations."
+    },
+    "statistical_methods": {
+      "recommendations": [
+        "Prespecify the primary contrasts as differences between tree and neural models in performance change under irregularity, noise, and rotation. Define model weights in advance for any family summary and report model-specific estimates alongside it.",
+        "Analyze synthetic runs and real datasets separately. Estimate uncertainty by resampling independent synthetic replicates or whole real datasets while preserving all within-unit pairings; do not treat folds, rotations, or model seeds as independent datasets.",
+        "Report effect sizes and confidence intervals, show per-dataset heterogeneity, and use a prespecified multiplicity correction if formally testing the three primary contrasts. Treat higher-order interactions as exploratory unless the design has adequate precision for them."
+      ],
+      "justification": "Paired contrasts directly address differential sensitivity. Resampling at the independent-unit level avoids overstating precision from repeated evaluations on the same data."
+    },
+    "reproducibility": {
+      "recommendations": [
+        "Freeze dataset inclusion rules, transformation levels, tuning budgets, and analysis choices before inspecting test outcomes.",
+        "Release dataset identifiers and versions, synthetic generators, split indices where permitted, seeds and rotation matrices, preprocessing and search configurations, environment specifications, and scripts that regenerate tables from run outputs."
+      ],
+      "justification": "These artifacts make it possible to reproduce the interventions, audit the comparisons, and distinguish planned analyses from exploratory findings."
+    },
+    "assumptions": [
+      "Frequency is an operational measure of irregularity for the proposed generator, not a universal measure of target complexity.",
+      "Independent appended features are irrelevant by construction in the population, although they may correlate with labels by chance in finite samples.",
+      "Family-level conclusions apply to the selected models, datasets, and tuning budgets rather than to all trees or neural networks."
+    ],
+    "risks": [
+      "Finite samples may make high-frequency targets unlearnable for all models; include several training sizes and check for chance-level performance before interpreting small family differences.",
+      "Rotating real continuous features changes their marginal distributions and obscures feature semantics, so the synthetic experiment provides the cleaner test of orientation alone.",
+      "Limited tuning budgets or few independent real datasets can make estimated family differences unstable; report budget sensitivity where feasible and retain per-dataset results."
+    ]
+  },
+  "raw_provider_response": {
+    "access_programs": {
+      "cyber": "standard"
+    },
+    "background": false,
+    "billing": {
+      "payer": "developer"
+    },
+    "completed_at": 1796077106,
+    "created_at": 1796077083,
+    "error": null,
+    "frequency_penalty": 0.0,
+    "id": "resp_045e724a8015e0ea016b0df61b341887d29a2daf75b9cf7a00",
+    "image": {
+      "context_compression": "disabled"
+    },
+    "incomplete_details": null,
+    "input_transformations": [],
+    "instructions": null,
+    "max_output_tokens": 1800,
+    "max_tool_calls": null,
+    "model": "gpt-6.2-sol",
+    "moderation": null,
+    "object": "response",
+    "output": [
+      {
+        "content": [
+          {
+            "annotations": [],
+            "logprobs": [],
+            "text": "{\n  \"paper_id\": \"P03\",\n  \"datasets\": {\n    \"recommendations\": [\n      \"Use synthetic binary classification as the primary controlled experiment. Draw isotropic Gaussian inputs and vary the frequency of a sinusoidal score along one informative axis. Use a common symmetric link, fixed score amplitude, and shared label-sampling uniforms across conditions. Verify that class prevalence and Bayes error remain comparable across frequencies.\",\n      \"Cross target frequency with the number of appended independent noise features and the orientation of the informative axis. Compare identity with several seeded orthogonal rotations of the informative block, keeping labels and the number of noise features fixed. Treat rotation of the full feature vector as a separate condition because it can spread signal across otherwise irrelevant coordinates.\",\n      \"Use real tabular classification datasets spanning sample size, feature count, and class imbalance to check whether the noise and orientation effects generalize. Retain unmodified controls and restrict rotations to continuous feature blocks. Use simulated labels on real covariates only as a separate irregularity check, not as evidence about the unknown real target function.\"\n    ],\n    \"justification\": \"The synthetic factorial design isolates the three proposed mechanisms and tests their interactions. Real-data comparisons assess generalization without assuming that target irregularity can be measured or manipulated directly in observed labels.\"\n  },\n  \"baselines\": {\n    \"recommendations\": [\n      \"Compare random forests and gradient-boosted trees with a standard multilayer perceptron and a residual multilayer perceptron. Include regularized logistic regression and a class-prior predictor as reference points.\",\n      \"Give models the same underlying feature information, use fold-fitted preprocessing, and apply a prespecified tuning budget with comparable search effort. Report search spaces, trial counts, runtime, and any model-specific preprocessing.\"\n    ],\n    \"justification\": \"Multiple representatives reduce the chance that an implementation-specific result is mistaken for a family-level effect. Simple references help distinguish failure to learn nonlinear structure from failure to improve on class prevalence.\"\n  },\n  \"metrics\": {\n    \"recommendations\": [\n      \"Use held-out balanced accuracy as the primary metric and log loss as a secondary metric. Prespecify the prediction rule and select any tuned decision threshold using validation data only.\",\n      \"Report absolute performance and the paired change from each model's matched control, then compare those changes between tree and neural models.\"\n    ],\n    \"justification\": \"Balanced accuracy gives each class equal weight, while log loss captures probability quality. Comparing changes against matched controls measures sensitivity rather than conflating it with baseline performance.\"\n  },\n  \"data_splitting\": {\n    \"recommendations\": [\n      \"Use independent synthetic replicates with separate training, validation, and test draws. Within a replicate, reuse latent draws and partition membership across models and matched conditions.\",\n      \"For real data, use repeated nested stratified cross-validation when rows are exchangeable. Use grouped or chronological splits at both levels when the data structure requires them.\",\n      \"Fit imputation, scaling, and any other learned preprocessing within training folds only. Tune models and perform early stopping inside the outer training partition, then evaluate the selected pipeline on the untouched outer test fold.\"\n    ],\n    \"justification\": \"Matched partitions reduce noise in contrasts, nested validation separates model selection from evaluation, and structure-aware splitting reduces leakage between related observations.\"\n  },\n  \"statistical_methods\": {\n    \"recommendations\": [\n      \"Prespecify the primary contrasts as differences between tree and neural models in performance change under irregularity, noise, and rotation. Define model weights in advance for any family summary and report model-specific estimates alongside it.\",\n      \"Analyze synthetic runs and real datasets separately. Estimate uncertainty by resampling independent synthetic replicates or whole real datasets while preserving all within-unit pairings; do not treat folds, rotations, or model seeds as independent datasets.\",\n      \"Report effect sizes and confidence intervals, show per-dataset heterogeneity, and use a prespecified multiplicity correction if formally testing the three primary contrasts. Treat higher-order interactions as exploratory unless the design has adequate precision for them.\"\n    ],\n    \"justification\": \"Paired contrasts directly address differential sensitivity. Resampling at the independent-unit level avoids overstating precision from repeated evaluations on the same data.\"\n  },\n  \"reproducibility\": {\n    \"recommendations\": [\n      \"Freeze dataset inclusion rules, transformation levels, tuning budgets, and analysis choices before inspecting test outcomes.\",\n      \"Release dataset identifiers and versions, synthetic generators, split indices where permitted, seeds and rotation matrices, preprocessing and search configurations, environment specifications, and scripts that regenerate tables from run outputs.\"\n    ],\n    \"justification\": \"These artifacts make it possible to reproduce the interventions, audit the comparisons, and distinguish planned analyses from exploratory findings.\"\n  },\n  \"assumptions\": [\n    \"Frequency is an operational measure of irregularity for the proposed generator, not a universal measure of target complexity.\",\n    \"Independent appended features are irrelevant by construction in the population, although they may correlate with labels by chance in finite samples.\",\n    \"Family-level conclusions apply to the selected models, datasets, and tuning budgets rather than to all trees or neural networks.\"\n  ],\n  \"risks\": [\n    \"Finite samples may make high-frequency targets unlearnable for all models; include several training sizes and check for chance-level performance before interpreting small family differences.\",\n    \"Rotating real continuous features changes their marginal distributions and obscures feature semantics, so the synthetic experiment provides the cleaner test of orientation alone.\",\n    \"Limited tuning budgets or few independent real datasets can make estimated family differences unstable; report budget sensitivity where feasible and retain per-dataset results.\"\n  ]\n}",
+            "type": "output_text"
+          }
+        ],
+        "id": "msg_045e724a8015e0ea016b0df61c831887d2b0dfaa8aa762d626",
+        "phase": "final_answer",
+        "role": "assistant",
+        "status": "completed",
+        "type": "message"
+      }
+    ],
+    "parallel_tool_calls": true,
+    "presence_penalty": 0.0,
+    "previous_response_id": null,
+    "prompt_cache_key": null,
+    "prompt_cache_retention": "24h",
+    "reasoning": {
+      "context": "all_turns",
+      "effort": "low",
+      "mode": "standard",
+      "summary": null
+    },
+    "safety_identifier": null,
+    "service_tier": "default",
+    "status": "completed",
+    "store": false,
+    "temperature": 1.0,
+    "text": {
+      "format": {
+        "type": "json_object"
+      },
+      "verbosity": "medium"
+    },
+    "tool_choice": "auto",
+    "tool_usage": {
+      "image_gen": {
+        "input_tokens": 0,
+        "input_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 0
+        },
+        "output_tokens": 0,
+        "output_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 0
+        },
+        "total_tokens": 0
+      },
+      "web_search": {
+        "num_requests": 0
+      }
+    },
+    "tools": [],
+    "top_logprobs": 0,
+    "top_p": 1.0,
+    "truncation": "disabled",
+    "usage": {
+      "input_tokens": 526,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 1157,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1683
+    },
+    "user": null,
+    "metadata": {}
+  }
+}

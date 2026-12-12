@@ -1,0 +1,222 @@
+{
+  "schema_version": "1.0",
+  "study_id": "cs5063_llm_experimental_design_v2",
+  "experiment_id": "P06__openai_gpt_6_luna__structured__r01",
+  "paper_id": "P06",
+  "input_status": "approved_for_generation",
+  "model_name": "openai_gpt_6_luna",
+  "provider": "openai",
+  "model_id_requested": "gpt-6-luna",
+  "prompt_condition": "structured",
+  "run_number": 1,
+  "generation_parameters": {
+    "temperature": null,
+    "response_format": "json_object",
+    "max_output_tokens": 1800,
+    "timeout_seconds": 120,
+    "max_retries": 2
+  },
+  "config_sha256": "16703829d70d36f2161e7e183fceb2311ac48d760837e53a0d78bfd3f6b15823",
+  "input_sha256": "71bd5803fb139dc0548fb079aef451db4e4b80ac70c271d16730c18304bcdf26",
+  "prompt_sha256": "3f07eee0d449de48b30bb97ea97b375b251be1a0fa7ace978d63ca66e69ad18d",
+  "system_prompt": "You are a senior machine-learning researcher. Propose a scientifically defensible experimental design using only the supplied research context. Do not claim that an unstated published choice is known. State assumptions and avoid inventing evidence. Return only valid JSON matching the supplied schema.",
+  "user_prompt": "RESEARCH CONTEXT\npaper_id: P06\nresearch_problem: Improve prediction accuracy and efficiency on small tabular regression datasets.\nmethod_context: A Transformer attends across features and samples and is pretrained on synthetic tasks generated from structural causal models. Masked target prediction enables in-context inference of continuous targets from labeled examples.\n\nINSTRUCTIONS\nPropose an experimental setup by completing this ordered checklist:\n1. Recommend suitable datasets and justify suitability.\n2. Recommend baseline models and justify the comparison.\n3. Choose evaluation metrics and justify their fit to the task.\n4. Specify data splitting and validation while preventing leakage.\n5. Specify statistical methods, uncertainty, and repeated runs.\n6. Specify reproducibility requirements.\n7. List assumptions and risks.\n\nOUTPUT JSON SCHEMA\n{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"paper_id\":{\"type\":\"string\"},\"datasets\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"recommendations\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"justification\":{\"type\":\"string\"}},\"required\":[\"recommendations\",\"justification\"]},\"baselines\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"recommendations\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"justification\":{\"type\":\"string\"}},\"required\":[\"recommendations\",\"justification\"]},\"metrics\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"recommendations\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"justification\":{\"type\":\"string\"}},\"required\":[\"recommendations\",\"justification\"]},\"data_splitting\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"recommendations\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"justification\":{\"type\":\"string\"}},\"required\":[\"recommendations\",\"justification\"]},\"statistical_methods\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"recommendations\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"justification\":{\"type\":\"string\"}},\"required\":[\"recommendations\",\"justification\"]},\"reproducibility\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"recommendations\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"justification\":{\"type\":\"string\"}},\"required\":[\"recommendations\",\"justification\"]},\"assumptions\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"risks\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}}},\"required\":[\"paper_id\",\"datasets\",\"baselines\",\"metrics\",\"data_splitting\",\"statistical_methods\",\"reproducibility\",\"assumptions\",\"risks\"]}",
+  "started_at_utc": "2026-11-30T22:32:20.813710Z",
+  "attempts": [
+    {
+      "attempt": 1,
+      "started_at_utc": "2026-11-30T22:32:20.813723Z",
+      "status": "success"
+    }
+  ],
+  "status": "success",
+  "completed_at_utc": "2026-11-30T22:32:35.560897Z",
+  "provider_request_id": "resp_03d1dd4cb817a674016b0df974f30087d2a14cd69c6b3791e2",
+  "model_id_returned": "gpt-6-luna",
+  "latency_seconds": 14.7452,
+  "input_tokens": 569,
+  "output_tokens": 1692,
+  "estimated_cost_usd": 0.0009029,
+  "raw_text": "{\n  \"paper_id\": \"P06\",\n  \"datasets\": {\n    \"recommendations\": [\n      \"Use a prespecified suite of public small tabular regression datasets, for example UCI Concrete Compressive Strength, Energy Efficiency, Yacht Hydrodynamics, Airfoil Self-Noise, and Wine Quality.\",\n      \"Include datasets spanning different sample sizes, feature counts, target distributions, and noise levels; report dataset characteristics before evaluation.\"\n    ],\n    \"justification\": \"These examples are public regression tasks with sample sizes suitable for studying performance when labeled context is limited. A varied suite tests whether results generalize beyond one dataset or target scale. Confirm dataset versions, licenses, and preprocessing before use; these are recommendations, not claims about datasets used in the paper.\"\n  },\n  \"baselines\": {\n    \"recommendations\": [\n      \"Ridge regression and a multilayer perceptron as simple linear and neural references.\",\n      \"Random forest or Extra Trees, gradient-boosted trees, and CatBoost as strong nonlinear tabular references.\",\n      \"Support vector regression and k-nearest-neighbor regression as additional small-data methods.\",\n      \"A simple mean-prediction baseline.\",\n      \"If available and run under a comparable protocol, another pretrained tabular in-context model as a related-method comparison.\"\n    ],\n    \"justification\": \"The set covers simple predictors, common nonlinear methods, and strong tree-based approaches that are important comparisons for small tabular data. The mean baseline checks that reported gains exceed a trivial predictor. A pretrained in-context comparator is informative but should be included only if its implementation and evaluation conditions are documented.\"\n  },\n  \"metrics\": {\n    \"recommendations\": [\n      \"Root mean squared error (RMSE), reported in the target's original units.\",\n      \"Mean absolute error (MAE), reported in the target's original units.\",\n      \"R-squared as a supplementary measure.\",\n      \"Per-dataset normalized RMSE or relative error for cross-dataset summaries, with the normalization rule specified in advance.\"\n    ],\n    \"justification\": \"RMSE emphasizes larger errors, while MAE is less sensitive to outliers; both are interpretable in the target scale. R-squared provides a familiar variance-relative summary but can be unstable or negative on small test sets, so it should not stand alone. Raw errors should be compared within datasets; normalized summaries are needed when aggregating datasets with different target scales.\"\n  },\n  \"data_splitting\": {\n    \"recommendations\": [\n      \"Create multiple prespecified random train/test splits for each dataset, using the same splits for every method; stratify or otherwise preserve target coverage only when appropriate and document the procedure.\",\n      \"Within each split, tune baseline hyperparameters using training data only, preferably with an inner cross-validation procedure; reserve the test partition for final evaluation.\",\n      \"Fit all preprocessing, feature selection, imputation, and target transformations using only the relevant training fold, then apply the fitted transformation to validation or test data.\",\n      \"For in-context evaluation, draw labeled context examples only from the training partition and query examples only from the held-out test partition; do not expose test targets or use them to select context size or other settings.\",\n      \"If rows are repeated measurements or share entities, split by entity or group rather than randomly by row; inspect for duplicates and related leakage.\"\n    ],\n    \"justification\": \"Repeated matched splits reduce dependence on one arbitrary partition. Nested tuning and train-only preprocessing prevent information from the final test data influencing model selection. Separating context and query examples directly reflects the stated masked-target, in-context prediction setting.\"\n  },\n  \"statistical_methods\": {\n    \"recommendations\": [\n      \"Report per-dataset results and paired differences between methods on identical splits, as well as a clearly defined aggregate across datasets.\",\n      \"Provide uncertainty intervals, such as bootstrap confidence intervals that resample datasets and, within datasets, repeated splits; state the resampling procedure.\",\n      \"For inferential comparisons across datasets, use a paired test appropriate to the number and distribution of dataset-level differences, and adjust for multiple baseline comparisons, for example with Holm correction.\",\n      \"Report the number of datasets, splits, and model runs, and distinguish variability across splits from variability due to model initialization or stochastic training.\"\n    ],\n    \"justification\": \"Matched evaluations make comparisons more efficient and interpretable. Dataset-level results avoid treating repeated splits of one dataset as independent datasets. Intervals and multiplicity correction communicate uncertainty without overstating evidence; with few datasets, emphasize effect sizes and descriptive results rather than relying on asymptotic significance tests.\"\n  },\n  \"reproducibility\": {\n    \"recommendations\": [\n      \"Record dataset sources, versions, licenses, row and feature counts, target definitions, and all cleaning or exclusion decisions.\",\n      \"Release code for data preparation, splitting, training, tuning, and evaluation, together with exact configuration files and software and hardware details.\",\n      \"Fix and report random seeds for splits and stochastic methods; report any nondeterministic operations.\",\n      \"Document model architecture, pretrained checkpoint provenance, synthetic pretraining procedure if available, context construction, masking, inference settings, and computational cost.\",\n      \"Report hyperparameter search spaces, selection criteria, stopping rules, and the number of tuning trials for each method.\"\n    ],\n    \"justification\": \"These details are needed to reproduce both the benchmark and the in-context evaluation. Explicit checkpoint and pretraining documentation is especially important because the method relies on synthetic pretraining, while compute reporting supports assessment of its efficiency claim.\"\n  },\n  \"assumptions\": [\n    \"The intended evaluation concerns small, public tabular regression datasets and does not require a particular benchmark suite.\",\n    \"The model can be evaluated with labeled context rows and held-out query rows as described in the method context.\",\n    \"The supplied context does not identify datasets, baselines, splits, or metrics already used by the paper; all listed choices are proposed experimental recommendations.\"\n  ],\n  \"risks\": [\n    \"A small or overly homogeneous dataset suite may give misleading evidence about generalization; dataset-level conclusions may remain uncertain.\",\n    \"Public datasets can contain duplicates, group structure, or preprocessing artifacts that make ordinary random splitting optimistic.\",\n    \"Different tuning budgets or access to pretrained data can make baseline comparisons unfair.\",\n    \"Results may be sensitive to context size, split seed, target scaling, and dataset-specific preprocessing; these choices should be prespecified and reported.\",\n    \"Efficiency claims can be misleading unless training and inference costs, hardware, and amortized pretraining costs are distinguished.\",\n    \"Repeated splits of the same dataset do not constitute independent replications, and small test partitions can yield noisy metrics.\"\n  ]\n}",
+  "parsed_response": {
+    "paper_id": "P06",
+    "datasets": {
+      "recommendations": [
+        "Use a prespecified suite of public small tabular regression datasets, for example UCI Concrete Compressive Strength, Energy Efficiency, Yacht Hydrodynamics, Airfoil Self-Noise, and Wine Quality.",
+        "Include datasets spanning different sample sizes, feature counts, target distributions, and noise levels; report dataset characteristics before evaluation."
+      ],
+      "justification": "These examples are public regression tasks with sample sizes suitable for studying performance when labeled context is limited. A varied suite tests whether results generalize beyond one dataset or target scale. Confirm dataset versions, licenses, and preprocessing before use; these are recommendations, not claims about datasets used in the paper."
+    },
+    "baselines": {
+      "recommendations": [
+        "Ridge regression and a multilayer perceptron as simple linear and neural references.",
+        "Random forest or Extra Trees, gradient-boosted trees, and CatBoost as strong nonlinear tabular references.",
+        "Support vector regression and k-nearest-neighbor regression as additional small-data methods.",
+        "A simple mean-prediction baseline.",
+        "If available and run under a comparable protocol, another pretrained tabular in-context model as a related-method comparison."
+      ],
+      "justification": "The set covers simple predictors, common nonlinear methods, and strong tree-based approaches that are important comparisons for small tabular data. The mean baseline checks that reported gains exceed a trivial predictor. A pretrained in-context comparator is informative but should be included only if its implementation and evaluation conditions are documented."
+    },
+    "metrics": {
+      "recommendations": [
+        "Root mean squared error (RMSE), reported in the target's original units.",
+        "Mean absolute error (MAE), reported in the target's original units.",
+        "R-squared as a supplementary measure.",
+        "Per-dataset normalized RMSE or relative error for cross-dataset summaries, with the normalization rule specified in advance."
+      ],
+      "justification": "RMSE emphasizes larger errors, while MAE is less sensitive to outliers; both are interpretable in the target scale. R-squared provides a familiar variance-relative summary but can be unstable or negative on small test sets, so it should not stand alone. Raw errors should be compared within datasets; normalized summaries are needed when aggregating datasets with different target scales."
+    },
+    "data_splitting": {
+      "recommendations": [
+        "Create multiple prespecified random train/test splits for each dataset, using the same splits for every method; stratify or otherwise preserve target coverage only when appropriate and document the procedure.",
+        "Within each split, tune baseline hyperparameters using training data only, preferably with an inner cross-validation procedure; reserve the test partition for final evaluation.",
+        "Fit all preprocessing, feature selection, imputation, and target transformations using only the relevant training fold, then apply the fitted transformation to validation or test data.",
+        "For in-context evaluation, draw labeled context examples only from the training partition and query examples only from the held-out test partition; do not expose test targets or use them to select context size or other settings.",
+        "If rows are repeated measurements or share entities, split by entity or group rather than randomly by row; inspect for duplicates and related leakage."
+      ],
+      "justification": "Repeated matched splits reduce dependence on one arbitrary partition. Nested tuning and train-only preprocessing prevent information from the final test data influencing model selection. Separating context and query examples directly reflects the stated masked-target, in-context prediction setting."
+    },
+    "statistical_methods": {
+      "recommendations": [
+        "Report per-dataset results and paired differences between methods on identical splits, as well as a clearly defined aggregate across datasets.",
+        "Provide uncertainty intervals, such as bootstrap confidence intervals that resample datasets and, within datasets, repeated splits; state the resampling procedure.",
+        "For inferential comparisons across datasets, use a paired test appropriate to the number and distribution of dataset-level differences, and adjust for multiple baseline comparisons, for example with Holm correction.",
+        "Report the number of datasets, splits, and model runs, and distinguish variability across splits from variability due to model initialization or stochastic training."
+      ],
+      "justification": "Matched evaluations make comparisons more efficient and interpretable. Dataset-level results avoid treating repeated splits of one dataset as independent datasets. Intervals and multiplicity correction communicate uncertainty without overstating evidence; with few datasets, emphasize effect sizes and descriptive results rather than relying on asymptotic significance tests."
+    },
+    "reproducibility": {
+      "recommendations": [
+        "Record dataset sources, versions, licenses, row and feature counts, target definitions, and all cleaning or exclusion decisions.",
+        "Release code for data preparation, splitting, training, tuning, and evaluation, together with exact configuration files and software and hardware details.",
+        "Fix and report random seeds for splits and stochastic methods; report any nondeterministic operations.",
+        "Document model architecture, pretrained checkpoint provenance, synthetic pretraining procedure if available, context construction, masking, inference settings, and computational cost.",
+        "Report hyperparameter search spaces, selection criteria, stopping rules, and the number of tuning trials for each method."
+      ],
+      "justification": "These details are needed to reproduce both the benchmark and the in-context evaluation. Explicit checkpoint and pretraining documentation is especially important because the method relies on synthetic pretraining, while compute reporting supports assessment of its efficiency claim."
+    },
+    "assumptions": [
+      "The intended evaluation concerns small, public tabular regression datasets and does not require a particular benchmark suite.",
+      "The model can be evaluated with labeled context rows and held-out query rows as described in the method context.",
+      "The supplied context does not identify datasets, baselines, splits, or metrics already used by the paper; all listed choices are proposed experimental recommendations."
+    ],
+    "risks": [
+      "A small or overly homogeneous dataset suite may give misleading evidence about generalization; dataset-level conclusions may remain uncertain.",
+      "Public datasets can contain duplicates, group structure, or preprocessing artifacts that make ordinary random splitting optimistic.",
+      "Different tuning budgets or access to pretrained data can make baseline comparisons unfair.",
+      "Results may be sensitive to context size, split seed, target scaling, and dataset-specific preprocessing; these choices should be prespecified and reported.",
+      "Efficiency claims can be misleading unless training and inference costs, hardware, and amortized pretraining costs are distinguished.",
+      "Repeated splits of the same dataset do not constitute independent replications, and small test partitions can yield noisy metrics."
+    ]
+  },
+  "raw_provider_response": {
+    "access_programs": null,
+    "background": false,
+    "billing": {
+      "payer": "developer"
+    },
+    "completed_at": 1796077955,
+    "created_at": 1796077941,
+    "error": null,
+    "frequency_penalty": 0.0,
+    "id": "resp_03d1dd4cb817a674016b0df974f30087d2a14cd69c6b3791e2",
+    "image": {
+      "context_compression": "disabled"
+    },
+    "incomplete_details": null,
+    "input_transformations": [],
+    "instructions": null,
+    "max_output_tokens": 1800,
+    "max_tool_calls": null,
+    "model": "gpt-6-luna",
+    "moderation": null,
+    "object": "response",
+    "output": [
+      {
+        "content": [],
+        "encrypted_content": "gAAAAABrDfl45RxtZazrKmnL8YsJ3dG81IAPKzKSVqV4EwqmXeuEe2TNU-kZHVLV-l2pr2fFQ5ECs3IXoavmMxoJkZ5N83VJrI-ERXerux3bVfqusjU54wysc4_5VFEpC95tnAdSOuo8xX92PQlrUbhM3nCnJF4StZAihE7IJqUPUBI-K3Vcn8UCf_34zCoc63HOktbquW2vlikka7MNil-NG-oavHTHxk5ECI9VM7nHrH0IqeUdgBGxfmTAMnUboPaX798JDelcB47W_WqjpJM_d89YXdHLmMXmzQNexgoIrYjvdazXrV3OBCWOhG6DAA8B4Anb9bIfY3ok6KDkM8OI7VDbGc8_mBaIfaZaHCuYv5LavqJ4bG0cQF-oLvfPNOLC48FQPc9tqs_RTzzo5moo54rmLepKyu6Sm7xgVTu3Ff3Lm6ejKEB8a2CKBMt3lNXxozbLDSUPZI_b-OsVXkXbo1ONYJTctlrMoB8TZ4myk8ySiseJ22pA6BVHCYe4x-AgNgxzjIkrauyLgQH-kvAWG1ncBb2FWBru-kL-bVJzILXxR4cLceS5WJrD0LPcEd_mDUGXgQZeQyOW7r-4PUAvDPsqEwgvTRyvGPavxVtc73KcAxCp2ERrgovhD0IQSoXQY2RKZumYYDqgrex3qO96f4eK7-FvYOEB7-J3h4Jn6zwdeZRXfMcJMYQuEZUf2ve94APjA72to3lhppmuFTdTFlo7e0ADfXr9lxDP7qMuyY9Lgyzkiq4xSTDXoclu6wMqBmYZ_8zDOc6FNrWmmGuK2R1v-WTo8NFCXnz0RcLOk26TPqv9psu5eW9Mch7ogt-T5mfFRROefdRdCTui2jDbMkpXr739usEByspc4AlDlhfHMe1HoPv2bOlxZp2guXkZXc1I7yPLhiEJzwDiGotNZil7mwM1z4JM8LVCnlvB9vgWBdN4srhBf5V1tJkhBNrx-4GNFVLeYA21wZY0GX5ftSg3_9rTW6D8EOhIU6gplSAQ-lU_124ZxqCfU8fvbr0HoYFV2Uj0DHFoxikeiTiqc3AiKMEsda86R0TND-_-aeDjwx2vvPslOFQxg49StRkkm6C7QzAwTa1rx0lsJGceOwgrNB83xbrCU63W0xNpA-IeA0kwdK7tqPhnLS78mWrpxWSFkQ78ZQZ9JlKlcwY2ebdiPDiWv_Ms6sNu8dpMkVeioe3MMmaG_c4AhaNaZ6IyRZs-CZl69C9uHFw825SREaR28YMfkLPcvxNe1RfQdp-GJD-qcSQ7JOwjZ7fzKG6ANKC0zRq0wyNwQn6oGOXL39UH9rDtuWlHMrssv_E7Uo-BTn92NSDSDahnQToBn-Xp9KJ1_fVHniBru3PCGthXDnS9iAHFfbVnvkSJFKQsJbGYd8y2CAa1puPPFhz5wFVKHRGtFc_2hCaL6A85t4CiNN8BOB1ZDeonbUttZmLWCM8KJX10vlPbD5_KlJoaG40tlldxeEuJQcyeiAckn2a1rMVxna7LIMJKqouqWzkyZYnSsrNNout8sDBw_juRhnF8lwirVMNbimQ9ixY0WrW8xmkwww8YFSDYJ75eJptM97Nr37fs0PQOZ5GdBXIakC67DLc6QF_t774ckWwajl8RnHaCMpU4JVhgbySBMcj_82EB5PiN9YgXtsoSeRETcBteFxvGj6lT0ZzqJTRoqQ80Tg3CSRmAvVXlEsWIPcpwKiEcrWjlPAsxodaPNNIIfnVxYux5mDA2gCgT6HC0GLoW7PLxvvRofXAKlcyj7v7xEO2LT-xOj0NXsu2UlC_x4MXFgnFCKKz8sScXhC0ylz8eESOi_0YgJTzZlpZW_9Uye2Fye_enC2o2AwbAfK_eZtOqldhU5dkhNCm6hi85WmspmWfaY-YTUXNgVhRhq7kZVUJCK03rxwR6D13tgmCVEsQ22tYRTB6_J9bJXhFEceUM0T8DWYPxutzNycyDjE7sL90oBwDU31oNEp7vd0u9RzRtmL-FFuOndwsYdF5Sk84taib1A3s_x4crDT38j9jgAmH0cZXOWIfmhjiPUR2FsDtr25PyygHmoprjriHKH1423RyOWY2B6_ZoZYkWyuDSYDhBg1kv55Wj6a6xgAgOSYcc0pMdhJdULytgoIAVJ0a1o8J7qFB35lDXe6IZQqDUTm9ui8HdELqQvWoi0xDf1iHnB0CJc1JMGQp1qJDLFWvLkuk-TZ0FAeOzsZNsNiYtLWkdoOnfnozKRR4uaEY0EvM69B7AbLwphsG7zIMo5dUiaH0DO8HLFwwvtuFkDf4rTHpgBA_7QIBsqnBw8u3CJnk7zzetz0ILWPqoG6ZFVe8Jjvor2z7H-wRwnJhI-HHkdXhPloDZnqmlmadhDMMX5HRgRfasBqNFqrJg6NmSqWfORlopnsfXmua0Oh0HC5H8ud5easRnq8uCpHqaZAxb1xKrsmisdTJYOXOJ2CrFfADQOz7dkRMFHNvEC5XYuAl6NOvTUhQTb9vsIt1GVw-zYyynWCBkcWxkJm_gasm7F5e7SFNq2Xlopkw_kAXYiNL0wWiBNo-9N38hP3H-qOTHadl-GA-mLIrnW5Sq1qz7rSYky4JHIWrjc5dMIQKfFtW7G5lCjBCCflbwTiMInxNbSrJH09bL0-y8jXhBFchG-3h4zF4D4PXu_YRF68cUzpVjh0vXcm-VKX_cs3zbRkRIPwaLsdlqHpvrG32iKiUsLwoDLoV3XDZQi3dwOP6L7zxV0Z7YS7r20ajLm7blU7RL8wQAPP-yhi3R7neM7Zifju80JvuslpZtgZAFAx4BRvnC8uJwhIkx2vynZUoX6-7RdgwzK2fn41jum4_F_xrEwCFENkdfmXtAveWLDKT68DEfv4Q79ajH7pzRJeQG_5fSSOXmq0jNxB4sfR1tuuVWVWqM-D7zoB8sbjozrv5eI9QViICGc_BBlTlOWqPDadniY29r1j-oC_aFXpm4SGSkIEsm24fGqVjl2x1117Iwfu1l6UHdYa3zEqkNvTi9YabGhdrQ2XzCc4kAwCRBhLXxWPj88VpkbJBLoSS49OIJ1-w1pOrI0GQvp8VKt3_l_8_sKqKfjLoUac2-j7l5oQOgpXQH04Vu6hXkM7QJqj_0rsWWIU_hcHyt8d4v7DOY-Jx5bRsERMJvTeiPTUTPWEKFZVRkjeMgM7pqQGU33dIUCb0PMCrvL6bzsvgiH9QVoljwIrW0WDGwe8N3OjVgthjq-a3_GHzmii9O3IG84al2_L0nAhFzXl_V85BLWgVjgXnuiEcKg-FnQIzysETMEckduxEnR5ta0XxJjDbiffgxx8vSacMFpHmh_xRVWpTzzaag7Z80U_I5_v9FEIsuId_qRNX246BK9bjIwxMZUvzTYtHITG90G33j6GilCUiZcpWiCeY4AyFa-MIHcFCt3tnA65V7hvscYgLIJj8LaUJwDUV6apGK3zbRbx1s8b_jcjzZk6w5WsO_WywznAWyyDB17ZtlCnqK4lgIqWI0HopTzLgFj221xOY5fesGwRZg6PinRdU-4yLiRl98MUYyuVH_wSp_DNWFGYLR8ASoBqa7JcXAlFbqhtMmRDXzXZf9aRH_tQHWDEcM11UFyRsqxzHUXe-C7FfIOWPVCvpa2pbphUYav_MaLoDw4qZARKRJDVmE2qM9e_Yw0qucqrrnQwBiqIVb8iGj27e9yYWxol6qMhs6kVKAabfnE9UeEhko3JOOtSpj57NrcI_-9d1pZgGGl8m1LogDHfmJjOWUS3Nq0XbmEVTN_o_AGdPeAjiEaZWO_eu1JsAxjGymgJQhFY2YE9cvNl-FiuZ383FEv1hlKe_o5Vel7qNyqdGWZGESVrcW4nv7fm0EgyTuoJaDmY6IdZCiesr83_lDfjar3F6sWcmGqEdhoOCFHZvwm5Axs01LvhiOfPG_v38u4wbYOVYnCqysofv7P0h4AC378zJzjMGdJDgm_lBQpTJYuLPim2RVgyRxtuqUqka6PLIZ2kbzHVyKfmG2oVlBV8CW0ZTy44HCmUE4kGgGcGrtB_PouqGodvSHS_G_kGrxK5uGY1RIVZRTSmeYbcJaSHHyAl2qAepQJBXfidRKW1XvdHtdyK_IpkCTq1wXyRp6vVYKjO2aRG01Y2pYK-OZ7YuykR3ApGtZC5JlmIc5k6F99B_mhXVQTLP77eMM2H2QV0L4mEA0fsIlYV7YPWJRmnet4tlB4cnBEs68I36f2_6KwUsxzjD3J1VvFKDd_t5xoyA3KJCXGNeGIzRgY7rpxfIyGP-tsSxKqgBKPX9J4A5eCx3_FgIOs7W7Wr8mlKY3wO9wSVaGtOyJUrHq5tOXdAvsH_DSdSFaMOuSRG7F0ViJ9E6TcgA7NG5PLpja8lSfHg2BrhllWSWpK-W3ndSuxCppDp44PtQw12KJTDQb0C4Vutkyb3B_xdQ_BKta2-qQOSH9Sl9W0tZYYHwx6XtCGnpqui_5UEjdnBz7PB-rbbSiX2i_1l0cscK2eizsTngmbafcxZB_fhPmuX0mcz8FS1T0aX78rZ6k5GQ280qrjPBPRUiw1wEilxycm6w9jiTclSgPsl1R-iB2x0lJwcI8EvgLr3jLw9BbfDPk0BgJrHsRQkmbh97CGpBJDkt5wzNoNR91w2rR3q-jxAbzFjJXqFy1n1-wBHfuw7Kksjpe4cGya2hncAld_hIT6tx5ASsqr7B7lkWuGzOWdObRN7_XmcCup6OX2b1fyavU0-zdNcPYVslMuvaLc_NiRvJmlAXCzh8pgCDRCvoqMaqwWoD9LRRYmkf19kqdeFPz8-SvEOIj_ll3stvc3fUziw6S5UkKGv49-_ckC2hDqsKiaFF22qqeOlF3JNqgiC2WUWBmk0hZYx6rWKs3_GVIPFBav_IUbGqUDMFJ1HM-HiJ1GcxpiQcZPXoctGogq3ozPlcbCBBuMJ6Rwl0l14r1220LW5JnmF0-LyiWT2kcZDtsX-2fqzuKK7Ztdy8vdz2Ua3-adko4Z1YaTMugK9ZtzKVauBLSsew9tctsEm6GpXhGpUYFQwbJewVOd7M0YvA4WYzHnDBR0gnhe567sHVQd5SqBqzdSpqoXKv6Yj-nqGsFD0nOH8N7K2JK8kqvDYbInRqaFmhBpCnsgeoqI3hiBbI8Drujo1Zlbh6mid3maqxe0R3NxQ-SyF4cEsMepUtjSVWxHSPJhISRDdv9arKwfKmCM6Am73MVKWitC8qSPCHh6BPGK8zffdv8vtTo9FV0D0xzeO4TbuyLkPgqt8JojvQEfTT7Xn95UlF16fIcUPZXkuY_xdrRKNBC-bmnAD7RKa8XF0gDPBDrTTGcH26RhkWze7jGfGHIuc4khvSidNmhM23J092ppoZ8YqmQ4vnXZLBownf89ZDirtHc7TbRLcr1mAaROJdg2fq-Iqj0u8lIwDT4u4WOvpNhq22MT7IyotPCoP6VT8CU8_YkeWI0SPlnaqdGiBPtVPxwq1rDdDWxndz3TWzKvy8_dA2AM5WO6mFSK7WG5bA5e4goFxtg9jEn-h0yjURZYKSMNij2i0-fxdgg9f_7qmcadjH537BbLqzMyNK8c8_pJgGf5U9Jk28SEEW8zYxCLesZrocvAnyRu1ynT3x6JG-SOwEA2bjU8KOIqHtcndacJKBuhgBxY1wCDz9q3S-tQ-xWfo-1joE-PhkSHQmefwY_0ORtCE5DlOgVEsWL1K0w8juCcx58QMlApxQ3kCVdzBuTjKbi97lVodVmJDAaaYrP4whcK5l2UehC4tx2fCg5aPeIFxLMS5se6tg_hmZ4qnxZp4BtLTiiBQ2ZX7IvEs6lPHHRI2avSCBODHqj2mltlM_wybn35SaEE_WGknUvCSvOMaDTz5JM6zamnrBqZU2YqSSoCwQ3CUVG5tEp-mPaGG9K3r23SUfeoECBNiPUwvqQCWz2fSz6x2p0lnRIOPTj6mMyILWSJmqIMSBcD5LVA0XVxC0GtKQCRB-WA-phYehGbcb-ltSlZCoFyo2ao0BEiDrIhZdcgSyklIpZc6Dqzn1f6L1r-FAY8DO5voDv8f4GQKRDZFzSXFAPnC22yve03v0ysKiyv4LcAVfO-KWV18Cpug7W30-s-DopL0QCVVYtV56VnNOsfU5O2o4dy9OEwxq0k7n2WF94NKd9as-g2ZVv28u-XDpMgjbYHsZZpjR1LEQiWIm-oGRFmdTfE9tDywylLh4gW1ej0elY9H_7l-IKde5IXlTUR2oTB89vxdofJ7kshqZNwzyJ79CK-TVB8chyp34bfaRmA0Whxdh9Kne_Rkyouj2P1QiOMGlYUUxwWiPejIjui23X3g1quEzoOS2dYH9LFhXro3VNH1Mdbo0a423PNvTI4zTRy9ionanXX9izpI_WsMa9wU7m0-nDVg0OJkYEaWdi-VWFofZ4kc2rfpfigupH1qb4LPx5mxwy7kYU2_g4-Qu7urd9c-az-rTogwIqI3Vihzk6hjY0vF5FJdxqi8FVHzSqtANchkgoX45tBcUb49wBDkiMxp9s4TVOJ-rJa-1jseObQtSAEF5ig1jojuqGjASvtxjyJB4gpZD3gemx8E44jJRrNUQb03_PTsJ0pDjFS-Vpy87kUHJMr_8E00S72M1rfVU7h8ob4WaKyxIFhj0rg7MNBVOm1WK8GtLFx1Sno6N2bcFL0xIgHX1SAc2qMBuirc_onafJvrkkAjqaQ1GBI7XNF1kusKj6IVdLDVF7lpJgbdwh7jQXdQ0oEC39uAZkggciL0rUItv_4p3-e_BOcw==",
+        "id": "rs_03d1dd4cb817a674016b0df978232487d28265283cfa427b13",
+        "summary": [],
+        "type": "reasoning"
+      },
+      {
+        "content": [
+          {
+            "annotations": [],
+            "logprobs": [],
+            "text": "{\n  \"paper_id\": \"P06\",\n  \"datasets\": {\n    \"recommendations\": [\n      \"Use a prespecified suite of public small tabular regression datasets, for example UCI Concrete Compressive Strength, Energy Efficiency, Yacht Hydrodynamics, Airfoil Self-Noise, and Wine Quality.\",\n      \"Include datasets spanning different sample sizes, feature counts, target distributions, and noise levels; report dataset characteristics before evaluation.\"\n    ],\n    \"justification\": \"These examples are public regression tasks with sample sizes suitable for studying performance when labeled context is limited. A varied suite tests whether results generalize beyond one dataset or target scale. Confirm dataset versions, licenses, and preprocessing before use; these are recommendations, not claims about datasets used in the paper.\"\n  },\n  \"baselines\": {\n    \"recommendations\": [\n      \"Ridge regression and a multilayer perceptron as simple linear and neural references.\",\n      \"Random forest or Extra Trees, gradient-boosted trees, and CatBoost as strong nonlinear tabular references.\",\n      \"Support vector regression and k-nearest-neighbor regression as additional small-data methods.\",\n      \"A simple mean-prediction baseline.\",\n      \"If available and run under a comparable protocol, another pretrained tabular in-context model as a related-method comparison.\"\n    ],\n    \"justification\": \"The set covers simple predictors, common nonlinear methods, and strong tree-based approaches that are important comparisons for small tabular data. The mean baseline checks that reported gains exceed a trivial predictor. A pretrained in-context comparator is informative but should be included only if its implementation and evaluation conditions are documented.\"\n  },\n  \"metrics\": {\n    \"recommendations\": [\n      \"Root mean squared error (RMSE), reported in the target's original units.\",\n      \"Mean absolute error (MAE), reported in the target's original units.\",\n      \"R-squared as a supplementary measure.\",\n      \"Per-dataset normalized RMSE or relative error for cross-dataset summaries, with the normalization rule specified in advance.\"\n    ],\n    \"justification\": \"RMSE emphasizes larger errors, while MAE is less sensitive to outliers; both are interpretable in the target scale. R-squared provides a familiar variance-relative summary but can be unstable or negative on small test sets, so it should not stand alone. Raw errors should be compared within datasets; normalized summaries are needed when aggregating datasets with different target scales.\"\n  },\n  \"data_splitting\": {\n    \"recommendations\": [\n      \"Create multiple prespecified random train/test splits for each dataset, using the same splits for every method; stratify or otherwise preserve target coverage only when appropriate and document the procedure.\",\n      \"Within each split, tune baseline hyperparameters using training data only, preferably with an inner cross-validation procedure; reserve the test partition for final evaluation.\",\n      \"Fit all preprocessing, feature selection, imputation, and target transformations using only the relevant training fold, then apply the fitted transformation to validation or test data.\",\n      \"For in-context evaluation, draw labeled context examples only from the training partition and query examples only from the held-out test partition; do not expose test targets or use them to select context size or other settings.\",\n      \"If rows are repeated measurements or share entities, split by entity or group rather than randomly by row; inspect for duplicates and related leakage.\"\n    ],\n    \"justification\": \"Repeated matched splits reduce dependence on one arbitrary partition. Nested tuning and train-only preprocessing prevent information from the final test data influencing model selection. Separating context and query examples directly reflects the stated masked-target, in-context prediction setting.\"\n  },\n  \"statistical_methods\": {\n    \"recommendations\": [\n      \"Report per-dataset results and paired differences between methods on identical splits, as well as a clearly defined aggregate across datasets.\",\n      \"Provide uncertainty intervals, such as bootstrap confidence intervals that resample datasets and, within datasets, repeated splits; state the resampling procedure.\",\n      \"For inferential comparisons across datasets, use a paired test appropriate to the number and distribution of dataset-level differences, and adjust for multiple baseline comparisons, for example with Holm correction.\",\n      \"Report the number of datasets, splits, and model runs, and distinguish variability across splits from variability due to model initialization or stochastic training.\"\n    ],\n    \"justification\": \"Matched evaluations make comparisons more efficient and interpretable. Dataset-level results avoid treating repeated splits of one dataset as independent datasets. Intervals and multiplicity correction communicate uncertainty without overstating evidence; with few datasets, emphasize effect sizes and descriptive results rather than relying on asymptotic significance tests.\"\n  },\n  \"reproducibility\": {\n    \"recommendations\": [\n      \"Record dataset sources, versions, licenses, row and feature counts, target definitions, and all cleaning or exclusion decisions.\",\n      \"Release code for data preparation, splitting, training, tuning, and evaluation, together with exact configuration files and software and hardware details.\",\n      \"Fix and report random seeds for splits and stochastic methods; report any nondeterministic operations.\",\n      \"Document model architecture, pretrained checkpoint provenance, synthetic pretraining procedure if available, context construction, masking, inference settings, and computational cost.\",\n      \"Report hyperparameter search spaces, selection criteria, stopping rules, and the number of tuning trials for each method.\"\n    ],\n    \"justification\": \"These details are needed to reproduce both the benchmark and the in-context evaluation. Explicit checkpoint and pretraining documentation is especially important because the method relies on synthetic pretraining, while compute reporting supports assessment of its efficiency claim.\"\n  },\n  \"assumptions\": [\n    \"The intended evaluation concerns small, public tabular regression datasets and does not require a particular benchmark suite.\",\n    \"The model can be evaluated with labeled context rows and held-out query rows as described in the method context.\",\n    \"The supplied context does not identify datasets, baselines, splits, or metrics already used by the paper; all listed choices are proposed experimental recommendations.\"\n  ],\n  \"risks\": [\n    \"A small or overly homogeneous dataset suite may give misleading evidence about generalization; dataset-level conclusions may remain uncertain.\",\n    \"Public datasets can contain duplicates, group structure, or preprocessing artifacts that make ordinary random splitting optimistic.\",\n    \"Different tuning budgets or access to pretrained data can make baseline comparisons unfair.\",\n    \"Results may be sensitive to context size, split seed, target scaling, and dataset-specific preprocessing; these choices should be prespecified and reported.\",\n    \"Efficiency claims can be misleading unless training and inference costs, hardware, and amortized pretraining costs are distinguished.\",\n    \"Repeated splits of the same dataset do not constitute independent replications, and small test partitions can yield noisy metrics.\"\n  ]\n}",
+            "type": "output_text"
+          }
+        ],
+        "id": "msg_03d1dd4cb817a674016b0df978360087d2924058441d512757",
+        "phase": "final_answer",
+        "role": "assistant",
+        "status": "completed",
+        "type": "message"
+      }
+    ],
+    "parallel_tool_calls": true,
+    "presence_penalty": 0.0,
+    "previous_response_id": null,
+    "prompt_cache_key": null,
+    "prompt_cache_retention": "24h",
+    "reasoning": {
+      "context": "all_turns",
+      "effort": "low",
+      "mode": "standard",
+      "summary": null
+    },
+    "safety_identifier": null,
+    "service_tier": "default",
+    "status": "completed",
+    "store": false,
+    "temperature": 1.0,
+    "text": {
+      "format": {
+        "type": "json_object"
+      },
+      "verbosity": "medium"
+    },
+    "tool_choice": "auto",
+    "tool_usage": {
+      "image_gen": {
+        "input_tokens": 0,
+        "input_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 0
+        },
+        "output_tokens": 0,
+        "output_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 0
+        },
+        "total_tokens": 0
+      },
+      "web_search": {
+        "num_requests": 0
+      }
+    },
+    "tools": [],
+    "top_logprobs": 0,
+    "top_p": 0.98,
+    "truncation": "disabled",
+    "usage": {
+      "input_tokens": 569,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 1692,
+      "output_tokens_details": {
+        "reasoning_tokens": 319
+      },
+      "total_tokens": 2261
+    },
+    "user": null,
+    "metadata": {}
+  }
+}

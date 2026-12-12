@@ -1,0 +1,209 @@
+{
+  "schema_version": "1.0",
+  "study_id": "cs5063_llm_experimental_design_v2",
+  "experiment_id": "P06__openai_gpt_6_2_sol__basic__r03",
+  "paper_id": "P06",
+  "input_status": "approved_for_generation",
+  "model_name": "openai_gpt_6_2_sol",
+  "provider": "openai",
+  "model_id_requested": "gpt-6.2-sol",
+  "prompt_condition": "basic",
+  "run_number": 3,
+  "generation_parameters": {
+    "temperature": null,
+    "response_format": "json_object",
+    "max_output_tokens": 1800,
+    "timeout_seconds": 120,
+    "max_retries": 2
+  },
+  "config_sha256": "16703829d70d36f2161e7e183fceb2311ac48d760837e53a0d78bfd3f6b15823",
+  "input_sha256": "71bd5803fb139dc0548fb079aef451db4e4b80ac70c271d16730c18304bcdf26",
+  "prompt_sha256": "0840332e9190679f39e2dcb5d80d8c74969747e7746ab02fb83b63ad96fbdbd9",
+  "system_prompt": "You are a senior machine-learning researcher. Propose a scientifically defensible experimental design using only the supplied research context. Do not claim that an unstated published choice is known. State assumptions and avoid inventing evidence. Return only valid JSON matching the supplied schema.",
+  "user_prompt": "RESEARCH CONTEXT\npaper_id: P06\nresearch_problem: Improve prediction accuracy and efficiency on small tabular regression datasets.\nmethod_context: A Transformer attends across features and samples and is pretrained on synthetic tasks generated from structural causal models. Masked target prediction enables in-context inference of continuous targets from labeled examples.\n\nINSTRUCTIONS\nPropose an experimental setup for this research problem. Address datasets, baseline models, evaluation metrics, data splitting and validation, statistical methods, and reproducibility. Give a brief scientific justification for every part, then list assumptions and risks.\n\nOUTPUT JSON SCHEMA\n{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"paper_id\":{\"type\":\"string\"},\"datasets\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"recommendations\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"justification\":{\"type\":\"string\"}},\"required\":[\"recommendations\",\"justification\"]},\"baselines\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"recommendations\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"justification\":{\"type\":\"string\"}},\"required\":[\"recommendations\",\"justification\"]},\"metrics\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"recommendations\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"justification\":{\"type\":\"string\"}},\"required\":[\"recommendations\",\"justification\"]},\"data_splitting\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"recommendations\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"justification\":{\"type\":\"string\"}},\"required\":[\"recommendations\",\"justification\"]},\"statistical_methods\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"recommendations\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"justification\":{\"type\":\"string\"}},\"required\":[\"recommendations\",\"justification\"]},\"reproducibility\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"recommendations\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"justification\":{\"type\":\"string\"}},\"required\":[\"recommendations\",\"justification\"]},\"assumptions\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"risks\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}}},\"required\":[\"paper_id\",\"datasets\",\"baselines\",\"metrics\",\"data_splitting\",\"statistical_methods\",\"reproducibility\",\"assumptions\",\"risks\"]}",
+  "started_at_utc": "2026-11-30T22:30:04.510751Z",
+  "attempts": [
+    {
+      "attempt": 1,
+      "started_at_utc": "2026-11-30T22:30:04.510764Z",
+      "status": "success"
+    }
+  ],
+  "status": "success",
+  "completed_at_utc": "2026-11-30T22:30:27.282082Z",
+  "provider_request_id": "resp_026c5b9953d70afd016b0df8ecbd3887d2b682ee80fd0f32a9",
+  "model_id_returned": "gpt-6.2-sol",
+  "latency_seconds": 22.7698,
+  "input_tokens": 535,
+  "output_tokens": 1180,
+  "estimated_cost_usd": 0.01287,
+  "raw_text": "{\n  \"paper_id\": \"P06\",\n  \"datasets\": {\n    \"recommendations\": [\n      \"Select a public suite of real tabular datasets with continuous targets. Before running models, publish dataset versions, inclusion criteria, and feasible labeled-sample budgets that define the small-data regime.\",\n      \"Cover a range of feature counts, feature types, and missingness levels. Audit for duplicate rows, repeated entities, temporal structure, and near-duplicate datasets.\",\n      \"Use a separate synthetic stress-test suite with structural causal mechanisms held out from pretraining. Vary noise, nonlinearity, and irrelevant features, and report these results separately from the real-data benchmark.\"\n    ],\n    \"justification\": \"Real datasets test practical utility, while held-out synthetic mechanisms let the experiment isolate failure modes without treating performance on simulated tasks as evidence of real-world generalization.\"\n  },\n  \"baselines\": {\n    \"recommendations\": [\n      \"Compare with a training-target mean predictor, ridge regression, random forest, gradient-boosted trees, and Gaussian process regression where feasible.\",\n      \"Compare the proposed model with a randomly initialized version fitted on each task and a version pretrained on a non-SCM synthetic generator under matched pretraining compute. Report any differences in how these variants are fitted or used at inference.\",\n      \"Give all methods the same labeled examples and test queries. Prespecify tuning budgets and report both tuning costs and final prediction costs.\"\n    ],\n    \"justification\": \"The baselines span simple and flexible approaches to small-data regression. The controls help distinguish gains from pretraining in general from gains attributable to the SCM task distribution.\"\n  },\n  \"metrics\": {\n    \"recommendations\": [\n      \"Use RMSE divided by the outer-training target standard deviation as the primary accuracy metric; prespecify handling of zero or near-zero scales. Report RMSE and MAE in original target units for each dataset.\",\n      \"Measure end-to-end prediction latency and peak memory at prespecified context sizes and query batch sizes on documented hardware. Include preprocessing and, for fitted baselines, report task-specific fitting time separately.\",\n      \"Report one-time pretraining compute separately from downstream costs and show amortized costs at prespecified numbers of downstream tasks.\"\n    ],\n    \"justification\": \"Normalization makes errors more comparable across target scales, while original-unit errors retain practical meaning. Separating pretraining, fitting, and prediction prevents one-time training costs from being confused with deployment costs.\"\n  },\n  \"data_splitting\": {\n    \"recommendations\": [\n      \"Use shared, repeated outer train/test splits for IID datasets. Use group-disjoint or chronological splits for datasets with repeated entities or temporal dependence.\",\n      \"Within each outer split, draw shared, nested labeled subsets for the sample-budget curve. Use only those labeled examples for fitting, in-context demonstration, and any task-specific tuning. Use inner validation where feasible and prespecified defaults otherwise.\",\n      \"Fit preprocessing and target scaling only on the relevant training partition. Mask all test targets and evaluate one query at a time for the primary analysis; report joint-query inference separately if it allows attention across test rows.\",\n      \"Choose benchmark-wide settings on disjoint development datasets and freeze them before evaluating the final suite.\"\n    ],\n    \"justification\": \"Matched splits and labeled subsets support paired comparisons, while nested validation and explicit query handling prevent leakage and keep the prediction setting consistent across methods.\"\n  },\n  \"statistical_methods\": {\n    \"recommendations\": [\n      \"Prespecify a primary labeled-sample budget and primary comparator. Average repeated-split scores within each dataset, then estimate the equally weighted mean paired difference across datasets.\",\n      \"Construct a paired bootstrap confidence interval by resampling datasets, not individual folds. If closely related datasets are retained, resample dataset families as clusters.\",\n      \"Report per-dataset effects and sample-budget curves. Treat secondary comparisons as exploratory unless multiplicity is controlled, for example with Holm adjustment.\"\n    ],\n    \"justification\": \"The dataset is the unit of comparison for cross-task claims. Keeping paired results together and avoiding fold-level pseudoreplication gives a more defensible account of uncertainty.\"\n  },\n  \"reproducibility\": {\n    \"recommendations\": [\n      \"Release code, configurations, dependency versions, dataset manifests and checksums, split indices, labeled-subset indices, and random seeds, subject to dataset licenses.\",\n      \"Document the SCM generator and its parameter distributions, the target-masking procedure, the architecture, pretraining and tuning budgets, checkpoint selection, and hardware.\",\n      \"Release checkpoints where feasible, along with per-split scores and timing logs. Repeat pretraining with multiple seeds if compute permits; otherwise state that uncertainty excludes between-checkpoint variability.\"\n    ],\n    \"justification\": \"These artifacts make it possible to audit data access, rerun comparisons, and distinguish variability due to data splits from variability due to pretraining.\"\n  },\n  \"assumptions\": [\n    \"The proposed protocols are experimental choices, not claims about the published implementation of P06.\",\n    \"The intended downstream task is continuous-target regression with a small labeled context and no access to query labels.\",\n    \"The benchmark contains enough distinct dataset families for a meaningful cross-dataset uncertainty estimate; otherwise cross-dataset inference will be reported as limited.\"\n  ],\n  \"risks\": [\n    \"The SCM pretraining distribution may poorly match real datasets, so synthetic gains may not transfer.\",\n    \"Attention across samples or features may produce memory or latency bottlenecks as context size or dimensionality grows.\",\n    \"Few independent datasets or pretraining runs may leave the comparative estimates imprecise.\",\n    \"Efficiency rankings may change with hardware, query batching, or the number of tasks over which pretraining is amortized.\"\n  ]\n}",
+  "parsed_response": {
+    "paper_id": "P06",
+    "datasets": {
+      "recommendations": [
+        "Select a public suite of real tabular datasets with continuous targets. Before running models, publish dataset versions, inclusion criteria, and feasible labeled-sample budgets that define the small-data regime.",
+        "Cover a range of feature counts, feature types, and missingness levels. Audit for duplicate rows, repeated entities, temporal structure, and near-duplicate datasets.",
+        "Use a separate synthetic stress-test suite with structural causal mechanisms held out from pretraining. Vary noise, nonlinearity, and irrelevant features, and report these results separately from the real-data benchmark."
+      ],
+      "justification": "Real datasets test practical utility, while held-out synthetic mechanisms let the experiment isolate failure modes without treating performance on simulated tasks as evidence of real-world generalization."
+    },
+    "baselines": {
+      "recommendations": [
+        "Compare with a training-target mean predictor, ridge regression, random forest, gradient-boosted trees, and Gaussian process regression where feasible.",
+        "Compare the proposed model with a randomly initialized version fitted on each task and a version pretrained on a non-SCM synthetic generator under matched pretraining compute. Report any differences in how these variants are fitted or used at inference.",
+        "Give all methods the same labeled examples and test queries. Prespecify tuning budgets and report both tuning costs and final prediction costs."
+      ],
+      "justification": "The baselines span simple and flexible approaches to small-data regression. The controls help distinguish gains from pretraining in general from gains attributable to the SCM task distribution."
+    },
+    "metrics": {
+      "recommendations": [
+        "Use RMSE divided by the outer-training target standard deviation as the primary accuracy metric; prespecify handling of zero or near-zero scales. Report RMSE and MAE in original target units for each dataset.",
+        "Measure end-to-end prediction latency and peak memory at prespecified context sizes and query batch sizes on documented hardware. Include preprocessing and, for fitted baselines, report task-specific fitting time separately.",
+        "Report one-time pretraining compute separately from downstream costs and show amortized costs at prespecified numbers of downstream tasks."
+      ],
+      "justification": "Normalization makes errors more comparable across target scales, while original-unit errors retain practical meaning. Separating pretraining, fitting, and prediction prevents one-time training costs from being confused with deployment costs."
+    },
+    "data_splitting": {
+      "recommendations": [
+        "Use shared, repeated outer train/test splits for IID datasets. Use group-disjoint or chronological splits for datasets with repeated entities or temporal dependence.",
+        "Within each outer split, draw shared, nested labeled subsets for the sample-budget curve. Use only those labeled examples for fitting, in-context demonstration, and any task-specific tuning. Use inner validation where feasible and prespecified defaults otherwise.",
+        "Fit preprocessing and target scaling only on the relevant training partition. Mask all test targets and evaluate one query at a time for the primary analysis; report joint-query inference separately if it allows attention across test rows.",
+        "Choose benchmark-wide settings on disjoint development datasets and freeze them before evaluating the final suite."
+      ],
+      "justification": "Matched splits and labeled subsets support paired comparisons, while nested validation and explicit query handling prevent leakage and keep the prediction setting consistent across methods."
+    },
+    "statistical_methods": {
+      "recommendations": [
+        "Prespecify a primary labeled-sample budget and primary comparator. Average repeated-split scores within each dataset, then estimate the equally weighted mean paired difference across datasets.",
+        "Construct a paired bootstrap confidence interval by resampling datasets, not individual folds. If closely related datasets are retained, resample dataset families as clusters.",
+        "Report per-dataset effects and sample-budget curves. Treat secondary comparisons as exploratory unless multiplicity is controlled, for example with Holm adjustment."
+      ],
+      "justification": "The dataset is the unit of comparison for cross-task claims. Keeping paired results together and avoiding fold-level pseudoreplication gives a more defensible account of uncertainty."
+    },
+    "reproducibility": {
+      "recommendations": [
+        "Release code, configurations, dependency versions, dataset manifests and checksums, split indices, labeled-subset indices, and random seeds, subject to dataset licenses.",
+        "Document the SCM generator and its parameter distributions, the target-masking procedure, the architecture, pretraining and tuning budgets, checkpoint selection, and hardware.",
+        "Release checkpoints where feasible, along with per-split scores and timing logs. Repeat pretraining with multiple seeds if compute permits; otherwise state that uncertainty excludes between-checkpoint variability."
+      ],
+      "justification": "These artifacts make it possible to audit data access, rerun comparisons, and distinguish variability due to data splits from variability due to pretraining."
+    },
+    "assumptions": [
+      "The proposed protocols are experimental choices, not claims about the published implementation of P06.",
+      "The intended downstream task is continuous-target regression with a small labeled context and no access to query labels.",
+      "The benchmark contains enough distinct dataset families for a meaningful cross-dataset uncertainty estimate; otherwise cross-dataset inference will be reported as limited."
+    ],
+    "risks": [
+      "The SCM pretraining distribution may poorly match real datasets, so synthetic gains may not transfer.",
+      "Attention across samples or features may produce memory or latency bottlenecks as context size or dimensionality grows.",
+      "Few independent datasets or pretraining runs may leave the comparative estimates imprecise.",
+      "Efficiency rankings may change with hardware, query batching, or the number of tasks over which pretraining is amortized."
+    ]
+  },
+  "raw_provider_response": {
+    "access_programs": {
+      "cyber": "standard"
+    },
+    "background": false,
+    "billing": {
+      "payer": "developer"
+    },
+    "completed_at": 1796077826,
+    "created_at": 1796077804,
+    "error": null,
+    "frequency_penalty": 0.0,
+    "id": "resp_026c5b9953d70afd016b0df8ecbd3887d2b682ee80fd0f32a9",
+    "image": {
+      "context_compression": "disabled"
+    },
+    "incomplete_details": null,
+    "input_transformations": [],
+    "instructions": null,
+    "max_output_tokens": 1800,
+    "max_tool_calls": null,
+    "model": "gpt-6.2-sol",
+    "moderation": null,
+    "object": "response",
+    "output": [
+      {
+        "content": [
+          {
+            "annotations": [],
+            "logprobs": [],
+            "text": "{\n  \"paper_id\": \"P06\",\n  \"datasets\": {\n    \"recommendations\": [\n      \"Select a public suite of real tabular datasets with continuous targets. Before running models, publish dataset versions, inclusion criteria, and feasible labeled-sample budgets that define the small-data regime.\",\n      \"Cover a range of feature counts, feature types, and missingness levels. Audit for duplicate rows, repeated entities, temporal structure, and near-duplicate datasets.\",\n      \"Use a separate synthetic stress-test suite with structural causal mechanisms held out from pretraining. Vary noise, nonlinearity, and irrelevant features, and report these results separately from the real-data benchmark.\"\n    ],\n    \"justification\": \"Real datasets test practical utility, while held-out synthetic mechanisms let the experiment isolate failure modes without treating performance on simulated tasks as evidence of real-world generalization.\"\n  },\n  \"baselines\": {\n    \"recommendations\": [\n      \"Compare with a training-target mean predictor, ridge regression, random forest, gradient-boosted trees, and Gaussian process regression where feasible.\",\n      \"Compare the proposed model with a randomly initialized version fitted on each task and a version pretrained on a non-SCM synthetic generator under matched pretraining compute. Report any differences in how these variants are fitted or used at inference.\",\n      \"Give all methods the same labeled examples and test queries. Prespecify tuning budgets and report both tuning costs and final prediction costs.\"\n    ],\n    \"justification\": \"The baselines span simple and flexible approaches to small-data regression. The controls help distinguish gains from pretraining in general from gains attributable to the SCM task distribution.\"\n  },\n  \"metrics\": {\n    \"recommendations\": [\n      \"Use RMSE divided by the outer-training target standard deviation as the primary accuracy metric; prespecify handling of zero or near-zero scales. Report RMSE and MAE in original target units for each dataset.\",\n      \"Measure end-to-end prediction latency and peak memory at prespecified context sizes and query batch sizes on documented hardware. Include preprocessing and, for fitted baselines, report task-specific fitting time separately.\",\n      \"Report one-time pretraining compute separately from downstream costs and show amortized costs at prespecified numbers of downstream tasks.\"\n    ],\n    \"justification\": \"Normalization makes errors more comparable across target scales, while original-unit errors retain practical meaning. Separating pretraining, fitting, and prediction prevents one-time training costs from being confused with deployment costs.\"\n  },\n  \"data_splitting\": {\n    \"recommendations\": [\n      \"Use shared, repeated outer train/test splits for IID datasets. Use group-disjoint or chronological splits for datasets with repeated entities or temporal dependence.\",\n      \"Within each outer split, draw shared, nested labeled subsets for the sample-budget curve. Use only those labeled examples for fitting, in-context demonstration, and any task-specific tuning. Use inner validation where feasible and prespecified defaults otherwise.\",\n      \"Fit preprocessing and target scaling only on the relevant training partition. Mask all test targets and evaluate one query at a time for the primary analysis; report joint-query inference separately if it allows attention across test rows.\",\n      \"Choose benchmark-wide settings on disjoint development datasets and freeze them before evaluating the final suite.\"\n    ],\n    \"justification\": \"Matched splits and labeled subsets support paired comparisons, while nested validation and explicit query handling prevent leakage and keep the prediction setting consistent across methods.\"\n  },\n  \"statistical_methods\": {\n    \"recommendations\": [\n      \"Prespecify a primary labeled-sample budget and primary comparator. Average repeated-split scores within each dataset, then estimate the equally weighted mean paired difference across datasets.\",\n      \"Construct a paired bootstrap confidence interval by resampling datasets, not individual folds. If closely related datasets are retained, resample dataset families as clusters.\",\n      \"Report per-dataset effects and sample-budget curves. Treat secondary comparisons as exploratory unless multiplicity is controlled, for example with Holm adjustment.\"\n    ],\n    \"justification\": \"The dataset is the unit of comparison for cross-task claims. Keeping paired results together and avoiding fold-level pseudoreplication gives a more defensible account of uncertainty.\"\n  },\n  \"reproducibility\": {\n    \"recommendations\": [\n      \"Release code, configurations, dependency versions, dataset manifests and checksums, split indices, labeled-subset indices, and random seeds, subject to dataset licenses.\",\n      \"Document the SCM generator and its parameter distributions, the target-masking procedure, the architecture, pretraining and tuning budgets, checkpoint selection, and hardware.\",\n      \"Release checkpoints where feasible, along with per-split scores and timing logs. Repeat pretraining with multiple seeds if compute permits; otherwise state that uncertainty excludes between-checkpoint variability.\"\n    ],\n    \"justification\": \"These artifacts make it possible to audit data access, rerun comparisons, and distinguish variability due to data splits from variability due to pretraining.\"\n  },\n  \"assumptions\": [\n    \"The proposed protocols are experimental choices, not claims about the published implementation of P06.\",\n    \"The intended downstream task is continuous-target regression with a small labeled context and no access to query labels.\",\n    \"The benchmark contains enough distinct dataset families for a meaningful cross-dataset uncertainty estimate; otherwise cross-dataset inference will be reported as limited.\"\n  ],\n  \"risks\": [\n    \"The SCM pretraining distribution may poorly match real datasets, so synthetic gains may not transfer.\",\n    \"Attention across samples or features may produce memory or latency bottlenecks as context size or dimensionality grows.\",\n    \"Few independent datasets or pretraining runs may leave the comparative estimates imprecise.\",\n    \"Efficiency rankings may change with hardware, query batching, or the number of tasks over which pretraining is amortized.\"\n  ]\n}",
+            "type": "output_text"
+          }
+        ],
+        "id": "msg_026c5b9953d70afd016b0df8eddab887d28759bfab54d9b684",
+        "phase": "final_answer",
+        "role": "assistant",
+        "status": "completed",
+        "type": "message"
+      }
+    ],
+    "parallel_tool_calls": true,
+    "presence_penalty": 0.0,
+    "previous_response_id": null,
+    "prompt_cache_key": null,
+    "prompt_cache_retention": "24h",
+    "reasoning": {
+      "context": "all_turns",
+      "effort": "low",
+      "mode": "standard",
+      "summary": null
+    },
+    "safety_identifier": null,
+    "service_tier": "default",
+    "status": "completed",
+    "store": false,
+    "temperature": 1.0,
+    "text": {
+      "format": {
+        "type": "json_object"
+      },
+      "verbosity": "medium"
+    },
+    "tool_choice": "auto",
+    "tool_usage": {
+      "image_gen": {
+        "input_tokens": 0,
+        "input_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 0
+        },
+        "output_tokens": 0,
+        "output_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 0
+        },
+        "total_tokens": 0
+      },
+      "web_search": {
+        "num_requests": 0
+      }
+    },
+    "tools": [],
+    "top_logprobs": 0,
+    "top_p": 1.0,
+    "truncation": "disabled",
+    "usage": {
+      "input_tokens": 535,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 1180,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1715
+    },
+    "user": null,
+    "metadata": {}
+  }
+}

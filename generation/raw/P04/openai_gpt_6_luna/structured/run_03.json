@@ -1,0 +1,221 @@
+{
+  "schema_version": "1.0",
+  "study_id": "cs5063_llm_experimental_design_v2",
+  "experiment_id": "P04__openai_gpt_6_luna__structured__r03",
+  "paper_id": "P04",
+  "input_status": "approved_for_generation",
+  "model_name": "openai_gpt_6_luna",
+  "provider": "openai",
+  "model_id_requested": "gpt-6-luna",
+  "prompt_condition": "structured",
+  "run_number": 3,
+  "generation_parameters": {
+    "temperature": null,
+    "response_format": "json_object",
+    "max_output_tokens": 1800,
+    "timeout_seconds": 120,
+    "max_retries": 2
+  },
+  "config_sha256": "16703829d70d36f2161e7e183fceb2311ac48d760837e53a0d78bfd3f6b15823",
+  "input_sha256": "948c9fabe36d81ed4cb6aefd1cd2059050fd00bc63b9e2a4d1fabc4d34f8c38e",
+  "prompt_sha256": "75bae6737e77c2881bc292e9e7785d0329cb928b265269baf4615032d42ab9e6",
+  "system_prompt": "You are a senior machine-learning researcher. Propose a scientifically defensible experimental design using only the supplied research context. Do not claim that an unstated published choice is known. State assumptions and avoid inventing evidence. Return only valid JSON matching the supplied schema.",
+  "user_prompt": "RESEARCH CONTEXT\npaper_id: P04\nresearch_problem: Efficient classification of small tabular datasets.\nmethod_context: A prior-data fitted Transformer learns from synthetic tasks sampled from structural causal models and Bayesian neural networks. Labeled context and unlabeled query features are processed in a forward pass without task-specific gradient updates.\n\nINSTRUCTIONS\nPropose an experimental setup by completing this ordered checklist:\n1. Recommend suitable datasets and justify suitability.\n2. Recommend baseline models and justify the comparison.\n3. Choose evaluation metrics and justify their fit to the task.\n4. Specify data splitting and validation while preventing leakage.\n5. Specify statistical methods, uncertainty, and repeated runs.\n6. Specify reproducibility requirements.\n7. List assumptions and risks.\n\nOUTPUT JSON SCHEMA\n{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"paper_id\":{\"type\":\"string\"},\"datasets\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"recommendations\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"justification\":{\"type\":\"string\"}},\"required\":[\"recommendations\",\"justification\"]},\"baselines\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"recommendations\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"justification\":{\"type\":\"string\"}},\"required\":[\"recommendations\",\"justification\"]},\"metrics\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"recommendations\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"justification\":{\"type\":\"string\"}},\"required\":[\"recommendations\",\"justification\"]},\"data_splitting\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"recommendations\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"justification\":{\"type\":\"string\"}},\"required\":[\"recommendations\",\"justification\"]},\"statistical_methods\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"recommendations\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"justification\":{\"type\":\"string\"}},\"required\":[\"recommendations\",\"justification\"]},\"reproducibility\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"recommendations\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"justification\":{\"type\":\"string\"}},\"required\":[\"recommendations\",\"justification\"]},\"assumptions\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"risks\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}}},\"required\":[\"paper_id\",\"datasets\",\"baselines\",\"metrics\",\"data_splitting\",\"statistical_methods\",\"reproducibility\",\"assumptions\",\"risks\"]}",
+  "started_at_utc": "2026-11-30T22:26:44.714810Z",
+  "attempts": [
+    {
+      "attempt": 1,
+      "started_at_utc": "2026-11-30T22:26:44.714823Z",
+      "status": "success"
+    }
+  ],
+  "status": "success",
+  "completed_at_utc": "2026-11-30T22:27:07.419246Z",
+  "provider_request_id": "resp_04e2c3dbd2e3c64b016b0df825377487d2903a19fddec89d9f",
+  "model_id_returned": "gpt-6-luna",
+  "latency_seconds": 22.7033,
+  "input_tokens": 570,
+  "output_tokens": 1665,
+  "estimated_cost_usd": 0.0008895,
+  "raw_text": "{\n  \"paper_id\": \"P04\",\n  \"datasets\": {\n    \"recommendations\": [\n      \"Use a predeclared collection of small classification datasets from UCI or OpenML, with candidate datasets such as Breast Cancer Wisconsin, Wine, Ionosphere, Pima Indians Diabetes, and Credit Approval, subject to verifying their versions, sizes, licenses, and suitability.\",\n      \"Include datasets with both numerical and categorical features, and report results separately for these feature types where the collection permits.\"\n    ],\n    \"justification\": \"These candidates are commonly available tabular classification problems and are plausible fits for studying small-data behavior. A fixed, documented collection spanning dataset sizes, class counts, imbalance, and feature types makes the evaluation more informative than a single dataset. Dataset selection should be finalized using stated size and data-quality criteria rather than observed model performance.\"\n  },\n  \"baselines\": {\n    \"recommendations\": [\n      \"Regularized logistic regression and a support vector machine.\",\n      \"Random forest and a gradient-boosted tree model.\",\n      \"A multilayer perceptron, k-nearest neighbors, and a naive Bayes classifier where their input assumptions are applicable.\",\n      \"A majority-class classifier as a simple reference.\"\n    ],\n    \"justification\": \"The baselines cover linear, kernel, tree-ensemble, neural, instance-based, and probabilistic approaches relevant to tabular classification. Compare them at the same labeled-context sizes as the proposed method. Fit conventional baselines using only each context, and distinguish untuned defaults from tuning under a clearly specified, comparable validation or compute budget.\"\n  },\n  \"metrics\": {\n    \"recommendations\": [\n      \"Primary: balanced accuracy and macro-averaged F1.\",\n      \"Secondary: accuracy, per-class recall, and ROC-AUC when the class structure and prediction scores make it defined and interpretable.\",\n      \"Report inference time and, where relevant, memory use separately from predictive quality.\"\n    ],\n    \"justification\": \"Balanced accuracy and macro-F1 reduce the dominance of majority classes, while accuracy remains an interpretable complement. Per-class results expose failure modes hidden by aggregates. AUC is not suitable for every multiclass or single-class test split, so its use and averaging convention should be specified in advance. Runtime is relevant to the efficiency goal but should not replace predictive metrics.\"\n  },\n  \"data_splitting\": {\n    \"recommendations\": [\n      \"For each dataset, create repeated stratified outer train/test splits, keeping all rows from any known entity or group together when such grouping applies.\",\n      \"Within each outer training partition, sample labeled contexts at predeclared sizes and use the remaining outer test rows as queries; do not use query labels for fitting, preprocessing, or model selection.\",\n      \"Fit imputation, encoding, scaling, feature selection, and any other data-dependent preprocessing using only the labeled context available to the evaluated model.\",\n      \"Choose hyperparameters and any decision thresholds using inner validation drawn only from the outer training partition; freeze choices before evaluating the outer test queries.\",\n      \"Check for duplicate or near-duplicate records across partitions and document treatment of missing values, categorical variables, and class labels.\"\n    ],\n    \"justification\": \"Repeated outer splits estimate performance across plausible samples, while nested validation prevents test-set tuning. The context/query protocol matches the method's stated inference setting: labeled context and unlabeled query features are available in a forward pass, but query labels are not. Any use of query features for transductive prediction should be allowed only if it is part of the prespecified method and applied comparably where meaningful.\"\n  },\n  \"statistical_methods\": {\n    \"recommendations\": [\n      \"Use paired comparisons on the same dataset splits, context samples, and query rows for all methods.\",\n      \"Report per-dataset results and aggregate summaries across datasets, with uncertainty intervals; use a bootstrap that respects the split or dataset clustering rather than treating all predictions as independent.\",\n      \"Report variation across split, context-sampling, and model-initialization seeds where applicable.\",\n      \"If conducting formal comparisons across multiple datasets, prespecify the test and multiplicity handling; treat dataset-level tests as exploratory when the number of datasets is small.\"\n    ],\n    \"justification\": \"Pairing controls variation caused by particular splits and contexts. Uncertainty should reflect the repeated sampling design and should not be understated by pooling correlated predictions as independent observations. Dataset-level differences and uncertainty are important because results on a small benchmark collection may not generalize broadly.\"\n  },\n  \"reproducibility\": {\n    \"recommendations\": [\n      \"Record dataset source, version or retrieval identifier, license, preprocessing, exclusions, and exact split indices.\",\n      \"Publish code, dependency versions, hardware details, and all random seeds for data splitting, context sampling, model initialization, and hyperparameter search.\",\n      \"Specify model configurations, tuning spaces and budgets, stopping rules, metric definitions, and the handling of failed runs.\",\n      \"Report predictive performance alongside inference latency and the timing protocol, including batch size and hardware.\"\n    ],\n    \"justification\": \"Small-data results can be sensitive to individual rows, preprocessing, and random context selection. Releasing enough information to reconstruct the evaluation is necessary to verify both predictive comparisons and efficiency claims.\"\n  },\n  \"assumptions\": [\n    \"The proposed method can accept the selected feature types, or a documented preprocessing interface can convert them without using query labels.\",\n    \"The aim is to evaluate classification quality and inference efficiency at multiple labeled-context sizes, rather than to claim universal superiority.\",\n    \"The named datasets are candidates only; their current versions, licenses, sizes, and data quality must be checked before inclusion.\",\n    \"The method's synthetic pretraining procedure and any real-data model selection are not specified in the supplied context and must be documented separately.\"\n  ],\n  \"risks\": [\n    \"Results may depend strongly on dataset versions, class imbalance, split choices, context size, and preprocessing.\",\n    \"A small or heterogeneous dataset collection may not support broad claims about tabular classification.\",\n    \"Dataset selection after inspecting test performance can bias conclusions; selection criteria and exclusions should be preregistered or otherwise documented.\",\n    \"Synthetic-task pretraining may have distribution mismatch with real datasets, and performance may vary by feature type or domain.\",\n    \"Conventional baselines may be disadvantaged by an unfair tuning budget or by preprocessing that does not suit them.\",\n    \"Runtime comparisons can be misleading if hardware, batching, preprocessing cost, or baseline fitting cost is omitted.\",\n    \"Repeated splits overlap in observations, so naive significance tests or confidence intervals may overstate certainty.\"\n  ]\n}",
+  "parsed_response": {
+    "paper_id": "P04",
+    "datasets": {
+      "recommendations": [
+        "Use a predeclared collection of small classification datasets from UCI or OpenML, with candidate datasets such as Breast Cancer Wisconsin, Wine, Ionosphere, Pima Indians Diabetes, and Credit Approval, subject to verifying their versions, sizes, licenses, and suitability.",
+        "Include datasets with both numerical and categorical features, and report results separately for these feature types where the collection permits."
+      ],
+      "justification": "These candidates are commonly available tabular classification problems and are plausible fits for studying small-data behavior. A fixed, documented collection spanning dataset sizes, class counts, imbalance, and feature types makes the evaluation more informative than a single dataset. Dataset selection should be finalized using stated size and data-quality criteria rather than observed model performance."
+    },
+    "baselines": {
+      "recommendations": [
+        "Regularized logistic regression and a support vector machine.",
+        "Random forest and a gradient-boosted tree model.",
+        "A multilayer perceptron, k-nearest neighbors, and a naive Bayes classifier where their input assumptions are applicable.",
+        "A majority-class classifier as a simple reference."
+      ],
+      "justification": "The baselines cover linear, kernel, tree-ensemble, neural, instance-based, and probabilistic approaches relevant to tabular classification. Compare them at the same labeled-context sizes as the proposed method. Fit conventional baselines using only each context, and distinguish untuned defaults from tuning under a clearly specified, comparable validation or compute budget."
+    },
+    "metrics": {
+      "recommendations": [
+        "Primary: balanced accuracy and macro-averaged F1.",
+        "Secondary: accuracy, per-class recall, and ROC-AUC when the class structure and prediction scores make it defined and interpretable.",
+        "Report inference time and, where relevant, memory use separately from predictive quality."
+      ],
+      "justification": "Balanced accuracy and macro-F1 reduce the dominance of majority classes, while accuracy remains an interpretable complement. Per-class results expose failure modes hidden by aggregates. AUC is not suitable for every multiclass or single-class test split, so its use and averaging convention should be specified in advance. Runtime is relevant to the efficiency goal but should not replace predictive metrics."
+    },
+    "data_splitting": {
+      "recommendations": [
+        "For each dataset, create repeated stratified outer train/test splits, keeping all rows from any known entity or group together when such grouping applies.",
+        "Within each outer training partition, sample labeled contexts at predeclared sizes and use the remaining outer test rows as queries; do not use query labels for fitting, preprocessing, or model selection.",
+        "Fit imputation, encoding, scaling, feature selection, and any other data-dependent preprocessing using only the labeled context available to the evaluated model.",
+        "Choose hyperparameters and any decision thresholds using inner validation drawn only from the outer training partition; freeze choices before evaluating the outer test queries.",
+        "Check for duplicate or near-duplicate records across partitions and document treatment of missing values, categorical variables, and class labels."
+      ],
+      "justification": "Repeated outer splits estimate performance across plausible samples, while nested validation prevents test-set tuning. The context/query protocol matches the method's stated inference setting: labeled context and unlabeled query features are available in a forward pass, but query labels are not. Any use of query features for transductive prediction should be allowed only if it is part of the prespecified method and applied comparably where meaningful."
+    },
+    "statistical_methods": {
+      "recommendations": [
+        "Use paired comparisons on the same dataset splits, context samples, and query rows for all methods.",
+        "Report per-dataset results and aggregate summaries across datasets, with uncertainty intervals; use a bootstrap that respects the split or dataset clustering rather than treating all predictions as independent.",
+        "Report variation across split, context-sampling, and model-initialization seeds where applicable.",
+        "If conducting formal comparisons across multiple datasets, prespecify the test and multiplicity handling; treat dataset-level tests as exploratory when the number of datasets is small."
+      ],
+      "justification": "Pairing controls variation caused by particular splits and contexts. Uncertainty should reflect the repeated sampling design and should not be understated by pooling correlated predictions as independent observations. Dataset-level differences and uncertainty are important because results on a small benchmark collection may not generalize broadly."
+    },
+    "reproducibility": {
+      "recommendations": [
+        "Record dataset source, version or retrieval identifier, license, preprocessing, exclusions, and exact split indices.",
+        "Publish code, dependency versions, hardware details, and all random seeds for data splitting, context sampling, model initialization, and hyperparameter search.",
+        "Specify model configurations, tuning spaces and budgets, stopping rules, metric definitions, and the handling of failed runs.",
+        "Report predictive performance alongside inference latency and the timing protocol, including batch size and hardware."
+      ],
+      "justification": "Small-data results can be sensitive to individual rows, preprocessing, and random context selection. Releasing enough information to reconstruct the evaluation is necessary to verify both predictive comparisons and efficiency claims."
+    },
+    "assumptions": [
+      "The proposed method can accept the selected feature types, or a documented preprocessing interface can convert them without using query labels.",
+      "The aim is to evaluate classification quality and inference efficiency at multiple labeled-context sizes, rather than to claim universal superiority.",
+      "The named datasets are candidates only; their current versions, licenses, sizes, and data quality must be checked before inclusion.",
+      "The method's synthetic pretraining procedure and any real-data model selection are not specified in the supplied context and must be documented separately."
+    ],
+    "risks": [
+      "Results may depend strongly on dataset versions, class imbalance, split choices, context size, and preprocessing.",
+      "A small or heterogeneous dataset collection may not support broad claims about tabular classification.",
+      "Dataset selection after inspecting test performance can bias conclusions; selection criteria and exclusions should be preregistered or otherwise documented.",
+      "Synthetic-task pretraining may have distribution mismatch with real datasets, and performance may vary by feature type or domain.",
+      "Conventional baselines may be disadvantaged by an unfair tuning budget or by preprocessing that does not suit them.",
+      "Runtime comparisons can be misleading if hardware, batching, preprocessing cost, or baseline fitting cost is omitted.",
+      "Repeated splits overlap in observations, so naive significance tests or confidence intervals may overstate certainty."
+    ]
+  },
+  "raw_provider_response": {
+    "access_programs": null,
+    "background": false,
+    "billing": {
+      "payer": "developer"
+    },
+    "completed_at": 1796077627,
+    "created_at": 1796077605,
+    "error": null,
+    "frequency_penalty": 0.0,
+    "id": "resp_04e2c3dbd2e3c64b016b0df825377487d2903a19fddec89d9f",
+    "image": {
+      "context_compression": "disabled"
+    },
+    "incomplete_details": null,
+    "input_transformations": [],
+    "instructions": null,
+    "max_output_tokens": 1800,
+    "max_tool_calls": null,
+    "model": "gpt-6-luna",
+    "moderation": null,
+    "object": "response",
+    "output": [
+      {
+        "content": [],
+        "encrypted_content": "gAAAAABrDfguz3vXqZPelwK9WScUEdYXCtOL7fMs11cTOFwT2eZdMLrUL7o43sqpHUk_3uJkupVEIk-9jdPWTNNNrnRtutqwGNH2Pv8w1e8Reomeq3ExY9h_KB2ur9x_g-f3fmb6C9VpSNztDKlfTWeuWbWkOIbLTG6zGR9bWus9DezorPVYxSqYgcNjo_yUVqu6i2GJ2qpHvH1bufOl-cq-r0Tu5jAZJVR2c9r2ua8KzInjCl-ccbvK0m82sdkPRIhXNz2dr67UaRp4L1CAJxgh0T1TA4v43hfuGkSTBAVEdbvOov27CVGYbZD8a2MnvWAaW8eOH-jF2R6sZuGp0NOmzaI0xb-KMy7fEl3zjHrq_-a90fEHvA4zFp6EmS9xnGypI5zwDm-sPheAV0jz9WQQV8_h3ZTgCyZcPNyT5fAV3Ui5Wm0bDZ-0I5jwLQ9A0TPbjNzUUIxQOwWiicEPREgEEbBnGTN0JWvHsLQaskIEfMir2lHvwsLIyIK3Ir8VpKCgsQtnYtxWcHkXWxTdl4zJuQ3c7S0f7cwasKy203LH264fIlZdouZp2Twzs8xt_kPr3ho7pJKhXhJy2v--VZRkr9_7dFGWYtn2GhLdMrleUyQpZOl8AwKUHO1gh3440i3KfOf0Zyllt4oIX7_g4aIkSxU0Ya4LgewaPLRoI0FuEjtkAxhwnaA9kHCin3kNOu8MpspbNQ15RcPE5DneGb5LY0b9vwdIisspztjX48xIx63lwjqkVBnZI4iH6o5xlnnf94EH0P0F6ypfUNpjgQM2oNpYYhqRhsR-7uPqmMrNRmpjVU8HLvQwzOiC12E7tG4mb2UMDdR8k0gKrASs00ZFdUHPGfei-xTC3saIdK3kr7gXBF0T2IWUJFXVYKgGBgUtv15KfHypvCJiZ2346CxR3GPnJriKzUJuKXh6RDqGvPu25typz3pHYOfroF4FUmvdm68Hvw4WlPDEReXmSN20YMH4NBsWTQJDC3KGJwunrvcyEWq9Q9bxic1FxwDW0SZ2lrLpkD87FEIWlL2JnCQ3G4CFpeAW-mIE7xzEQ3UcrPjw0fYjhbW7IqYy0XqTQI__7llmukC9QnXxxzJAT0gDRsmztsKIRx60rlmWFqfDY4SLxqbopeILkG2HKBJO_mRxhw2O_SDZmHSn8GoJs-C6d48HfVpDjrLqQA2RRCkvZFiuW7CK8OQ_AXuVnjRmH3Fx1mCJ21Ffrx0SkqT5JQt4vKzOaklF1ygjDUyV-EbJyS-lRlRcn8TvPUm3mMXeH5OAV2Zo06Fy2tF6CK-V9RoCBEiAuGRXJ0XKn0YiiUWz1VP-ii-cV1lcoTGWmPRAd9Sn-uPLvBpmNawi6vHfDMpNv3FsE-mUTyNo4S82MyiwrhjQ418UInhQ1hTT2G0scZeRCL7HlJcXNXT87OY1-AFqDaHaCbquIrjWpHlV7UmpfDTkcLfWeoaqIIqREOq8iOjPBGQBy-N1Y_LXh90M98bswYX7lYZBPZjUF1It6dxr3drrH1b5F3LEXTx8dPoTP-SqSz8S8Aj4Evdp47C04dpPA-hKUl0q44yiS3M8Iq24rATmbCnxJlWV026yMwBP8sGWTD4YZAb8RejucYC5Bz3r7vtpQIar5ZdInf9jTJRAbhSk2ZIialyJU3JisvVE_wtdv5gl_j4-o9tDNcgA5fcvQ0PiYrFn3EUNOGgAqCkVQ9mxJRQu_wTa7HS-EAfr_XWWaO7F4m99B7PpzWZP-SbF6_HJGFQLYp1QetMIdHgjzZqTWfaS4UqChzmTdG9LdU82HJPB3cYYWQcwjEq0_n4AA7PMIvKwyqyWi-c2AzbYZaTOKBEvsmxWiju8sxDKASfEjZSQhGZpg7fJI5ZOwSCWHEXvg4C9pTw4zIgDXa2fgh3DuO6lkoSjFVjF3NXtT34MAPiaZXbNNXm3H8aaIQASDjDmPna-nPklgkN3E-Tihhog8nAQi6R9TRgGOkxay3YoDPRr9atGcdU8JOdq7-5gpKhG5PaAeMME7Lc_PhJdf_Z149kbIqGbEZ11Rwn_Tx2x4qGRbOYujHYfxKOOKdAobuHGcD7jOG6b4kuy5EMm15okZk-AqQXgJ_7QQL2BjeOTtUZv-dIyWLa4FxvDvxHoOwOcVxhdJfTYdxnczAOe9tenMEH74D4TilU0E-nC4G-gt4XSc2dPQB4Vs6bu1m85SBqRfdkTh4S8T1TK3rIhdSfksKUDLIvhwZDfb_se_6UBe_PuFgAV4PbdShTP3s7_nhnU9PiL8wmTX5oNej68vp69Do6cA5GadxT6_LwLe6rLf8AmFq5N7jAkPHuCvjTFrsslSlH3g59LKE4YSCcDSNL6AFb-mIdFg_iiIDv0NKExWXpfR0s1oWRJDSygoZNc2vzc4kGYJshudOjjz7wqIBDMIseEJ21OanpyDF4wh4_6lXsHY_aBpR6Ih6wHSidfFio_KzkctZQqOFiiRudRLmk_s51_DqkJW5BfciTrky3zosDPBgX1B7AvR9wglDvVfLZvhDIPZGSNaiSghxBtnG0OzDU1zAjeFNvs_ADEE3FDBF7SRAbjVZfd59ZylMkYIOAm93HZ8AWoZmRQSCe8P0Gnp8eijLW4wKyblPS0i_0DtzXNMbGTnAQmbTscm33NIMybBcTGTBdBSUptcPuMaRnqI-sNj0BekRZvvZBWMK7ex8eFStN4Z1NgsDCHBb_sr1StJOhEJY2NXt0vCB9eddftJqMY8bVVyxwzeDDKWIk18hlpb92lN9jhbfKMu5vdVNb2qhqY0FEM9BRnaJZ7gH-wRTM2NjK_Mk43fxnXPmyaH3iYoRkY_NajjBKf73IYAZyl5BFne1VKiH4cBl9zdeXmRdXcfkp8RdE_2a-uaNxDUA7OPOrxCeqb_JTUBDlaUDn30yJTnqJh3euWeG79rtvaXMSi6q96z0MKJqH9Nym23cd7yvTMre-bLnlqZe2oiWosLlAotGMygWGuERS8FTGMBoTzZPjE5_3SulPm1sCp98r8mYLZOfn_AO6LdRO-raIlvAUztZ_CTTultFQwbsteg7Zu73s3y-7UuR_UBvY6j5_TCxRNkS6l3_c2nNkcZjbVlpNrAtjhN2A_0Er_zeXgOzKt_AM-FsQJ8xUetFNlGZTrYh4o-br1gD6Uc0GodLXVjb-eSd5WARt2eRLFfHIhKjNqXelBk_bLfGPhFo3vmnrZML49UWrSbtn83FE0fuSOyZmWsvE3_wpCpn2fXGbMJNUgchY3ioPtyU6UOqCqytGM_k5ZTC-8BVE1NuExUZeuIO3_BhTMV517xcEW7oGEDh-oy3sIFjjod0ZK8TPudokIBLqM_wmIn-fLQbZwAAjEVZpSsrmhubB0trYtVbEQ5jScWhbSapD2dwa2gfbygiRj1m06MrRBh9hEc9w3xKIGpEXcoK8uc3eaKr168G7RRZV5e_KaoPDI0bd9LK-L47zZwbKB8R0YhtVZONnY_-qn7qAc6oHj690Pe3U1iXhalgt0DuA-eZp1vfOqzRIJqcRgstyFYOUW2BzvMfzGRvnb8sMJxKpGHNZSBvg0tH7_DC8rxFPYTPYrKqqzLVgzeeV8NnL7VM7TTy-5riYcSl0BK6CHGK97U6-VNbeqNWPAbt7i8KbyGV6ncEWUWbKnz9ZS7H4OfVbpgov27c82cujTDniOG_WAOBnDw8oHWVLTa4VGSeFHFJP7DxfySDGYmLAsqGKq1DT3KWzRARiOV-gmiVYLJvTPozKKqvghErPVKq8IS5Az-KkF1QDo5q1lvurqerJvasgLJCNWx1v9g_CTmkwBL-c7tuPDdYgcDYbQDyhludImrdordQZHn1Pyki_mG3ev2vaPTiuoc-BUnRccqlZLxdl5NsQXIiUSz9IU8qk6vAPoKBJMmGGoX1VJvErqxHZPq_DLeVX1p_OaUC-6GTlGDL3bP0kF3BL-nCqFT0RaBoEi7j-a6dwL76B_NxQNf6ZuTmAY1Des7ynqfsZzHdtQ9UQTA_2aaXKFx_VmJL8ZNDA4UI-VHDoWXLV5MS9gHK3GK0_PUWmAE-tIhkuuf0-pZoGWe-8OeFHBWGN2ILjGKyjQ8oCf2z97PCp0MGZDVxGKme5Bd4VJioNdVE9PgfvQYOFCmYUCHtgrQwqWPkmqsOsI3w7cWc7Frn-lSzA73D14RRvF4WPpYrhPU7rbsQGDdd1r5wDw09A4unSPlc9yKC2U92jST-wjRwHS0juS8qQSXpkSF-Mslkag5AOPVhcz0dLnGG8gFuVxQJz3WdNvm7_mfMNgcdBZEcRFfNgCeWhTgntv9CjLl5QbXxt_FR0WXrAddI27Dx6ubXOPJb7-7Aupa7-Tx6tQR41GK_dEpka64K3v6g93HyX8Nnl0CMc509liml6Wlbj_cXTi2FBi2Wtd7BQx_qRoPKx-7zdY2BfKXC80kbjryKHxHwphoBDNyuuurYzQs3qLgHx181vizoxZzwhamy-I2em19m0kCsMIZ1I6YdlBas4vyCcbi5ZPHkTmXIfxfJZWRKqbP4rP_X-f5EVgs7FQ8iKHzV8dLVjt95rtMyd-SUuA_C7Emtwyf2oZwSzMgZg3U-WI4dIPBWB4uV4WHhi8TEw6Px2POBI5M2WIC6izdNpHODUdQdGa6hEBKQEzoRw5iwp7gKAF91eV8Z8FpkST2uqcoHZKnqTsPm7z3yCMtY97hk8imXn2ZHSTklUj211huTA8zAqc6PiDCj5ZT9kFKAMvBjdtbHnKEkBOFnMO2jiBP2O8EPQDiKM7NZTA5jaObhI50Xe3pYd3Ai5atxTLl2eSwtoWVC4bvHn39rMtjIJxrhvjVUfz9L6y1GzTH_PDGxlkCCSTOuV03i8ul6e4ccc36Tap7Fxwdlgp9PQdI7yZR3UAK-ibga6p7_GQiHd1Xi1fErg5wyfDw1LHU7QSz6F5oHUPNx6Fm7aLLyabMGqeuWUIPcti2a9rpMpZywZMCbL6XcYPCigHdxInmSmaQz_unFehW5VYFUhAuIv8egqu1K4Pf717lZFI6sqdGAzm2QbpJrqIRAJwEi1E1zHAF9eeAOhwty-Cvs_3Fos6Bu5EvvHC0888FgRNO9Qz-qXSPc-D3EyIErBYLgLYBMIOTc062PjKlooU4NNL0-cLI6HEz-WmOWC1JQWZdca_fPZtZqkWLzWMzZSjI5m_oTgsQ-qTDwVCGFXOejupZwoDsMI9FDG5t8x1tCtsfee6zCjdc0I82jRPaz0ciTsKnlVlmU4giOR6LI0-6FnP1p1e5PVidMurLc3fdx_ZI2Qf0yaiZ2Y2Hi69f_KeEmNV6udK55G2Z8suwZvRYTP9zhYWTTdHozdIU8RHxMn_ma5FhWwI7Q1OWnbsd2W3xpZ-sUiGp5W-nl7NP6fAOuYisXKQBAGQIKBKbHnceap_VExdFvrOGC1Ze2oButsK_hGm5WsLg6Gm0ERUPmPgPP4bQZfalKdbm_R99lPZAG-xW5IWTAsWpcWhYQJBeBgaU9VstwYLZFWDcL_TOOXbVlJUGcMvMqPwgiY-PvD5ZoNa65Y2FwhmuxwQCOWCPDveeo316O_Qn1_Wy5Bf0fQkjHwKoIKXrt7a7v9ivNw8tKxdy5TFGzg3doLFbC6xOQJ8UBGfpndpvn95St5UkKwDLF3cc90WDehll5kWnVooMVQ4rdBlmqpykI7JBQo1uPW9pgKHZvkhX7Pm9Ju1DQnEeKqVMhjkouZXVmTQ3RJ7eCN0DHXQE4Wu0GHlPZIJropMNAAcURD8NsppuoehTJD05kXJX_ADpDyP3EpJKuQL4sLtbNA53GENbqDrE093vP2kzigmpB5AwuJqP58WbQI4hw9SVfcN31Vo7wwP-FGjNOYR1N1aehiWJuzFyO8HHrxU62DCveRb1N1vUphZV3tCcKwAbpozZShU2WQT0UPJNB779yPTKPFV6Am1rG3CQL9XPaL2bbhHkdBh29XKz6Fj7MLeOcIxdtQRBxwIBEf1iTlpUkI71-OzgDbzhq-oq2xzBKERLThzsbR85iVW1Yis84vO7uNgCK7fwPLAe3GyUDhOV2iUMKM6CawE6i9h_wI486VICS1R1IkUMu_7NQXCWKjnb_7oGzak9fejJUMApPNE3fvqwBJ62TWqdYRTuHmmg0fSw9VCuTliOYajqvGZyGeul_YnDyTuk3E2AgtTzPFcegxOlz1SmgCkfpDC9dlQwYGavcMG-fT2pWzKi2bj1nSf_jMC7C_7hox3LEhDfLUYfJAyQtPtHbzULpkUGBELssWDHrd_e7CmYI3C02lI9DYEIFGFcea7_407r737LyQS14qkZXhxfCZiaaSnes3eiBeRdVZTxteY9hJqBUIiA3UPIj-Q3qm1a4d98ftnq1tJQYjjP5h88ng6E7s0CDu_ZoK38VlGjM1Yjdsqg5xF9TYISFxzy3_GlnxnOla8tliOZTt7TtY9lMbnKXOtYuU74PsfhwqXsO2bR2EtCf2T0o94aOZ-UjF1pT-iLW7aM0EulOKeP4kvN97q5AOW95CXy4G6e_mNs4qkyhrseX1TlLdVnr6vcyV5bWRAYDfiZFk-_uAkQXpXN2hbG86Y4ydgA8Tsju1LOYabWIP6a6EKKsieu241YmIHq706I1vpB8gDb6eMNiHy9rjxziOArg6WhH5iIWFQ4jG6iPt1oXnd",
+        "id": "rs_04e2c3dbd2e3c64b016b0df82ed6dc87d287f3666edc9f6600",
+        "summary": [],
+        "type": "reasoning"
+      },
+      {
+        "content": [
+          {
+            "annotations": [],
+            "logprobs": [],
+            "text": "{\n  \"paper_id\": \"P04\",\n  \"datasets\": {\n    \"recommendations\": [\n      \"Use a predeclared collection of small classification datasets from UCI or OpenML, with candidate datasets such as Breast Cancer Wisconsin, Wine, Ionosphere, Pima Indians Diabetes, and Credit Approval, subject to verifying their versions, sizes, licenses, and suitability.\",\n      \"Include datasets with both numerical and categorical features, and report results separately for these feature types where the collection permits.\"\n    ],\n    \"justification\": \"These candidates are commonly available tabular classification problems and are plausible fits for studying small-data behavior. A fixed, documented collection spanning dataset sizes, class counts, imbalance, and feature types makes the evaluation more informative than a single dataset. Dataset selection should be finalized using stated size and data-quality criteria rather than observed model performance.\"\n  },\n  \"baselines\": {\n    \"recommendations\": [\n      \"Regularized logistic regression and a support vector machine.\",\n      \"Random forest and a gradient-boosted tree model.\",\n      \"A multilayer perceptron, k-nearest neighbors, and a naive Bayes classifier where their input assumptions are applicable.\",\n      \"A majority-class classifier as a simple reference.\"\n    ],\n    \"justification\": \"The baselines cover linear, kernel, tree-ensemble, neural, instance-based, and probabilistic approaches relevant to tabular classification. Compare them at the same labeled-context sizes as the proposed method. Fit conventional baselines using only each context, and distinguish untuned defaults from tuning under a clearly specified, comparable validation or compute budget.\"\n  },\n  \"metrics\": {\n    \"recommendations\": [\n      \"Primary: balanced accuracy and macro-averaged F1.\",\n      \"Secondary: accuracy, per-class recall, and ROC-AUC when the class structure and prediction scores make it defined and interpretable.\",\n      \"Report inference time and, where relevant, memory use separately from predictive quality.\"\n    ],\n    \"justification\": \"Balanced accuracy and macro-F1 reduce the dominance of majority classes, while accuracy remains an interpretable complement. Per-class results expose failure modes hidden by aggregates. AUC is not suitable for every multiclass or single-class test split, so its use and averaging convention should be specified in advance. Runtime is relevant to the efficiency goal but should not replace predictive metrics.\"\n  },\n  \"data_splitting\": {\n    \"recommendations\": [\n      \"For each dataset, create repeated stratified outer train/test splits, keeping all rows from any known entity or group together when such grouping applies.\",\n      \"Within each outer training partition, sample labeled contexts at predeclared sizes and use the remaining outer test rows as queries; do not use query labels for fitting, preprocessing, or model selection.\",\n      \"Fit imputation, encoding, scaling, feature selection, and any other data-dependent preprocessing using only the labeled context available to the evaluated model.\",\n      \"Choose hyperparameters and any decision thresholds using inner validation drawn only from the outer training partition; freeze choices before evaluating the outer test queries.\",\n      \"Check for duplicate or near-duplicate records across partitions and document treatment of missing values, categorical variables, and class labels.\"\n    ],\n    \"justification\": \"Repeated outer splits estimate performance across plausible samples, while nested validation prevents test-set tuning. The context/query protocol matches the method's stated inference setting: labeled context and unlabeled query features are available in a forward pass, but query labels are not. Any use of query features for transductive prediction should be allowed only if it is part of the prespecified method and applied comparably where meaningful.\"\n  },\n  \"statistical_methods\": {\n    \"recommendations\": [\n      \"Use paired comparisons on the same dataset splits, context samples, and query rows for all methods.\",\n      \"Report per-dataset results and aggregate summaries across datasets, with uncertainty intervals; use a bootstrap that respects the split or dataset clustering rather than treating all predictions as independent.\",\n      \"Report variation across split, context-sampling, and model-initialization seeds where applicable.\",\n      \"If conducting formal comparisons across multiple datasets, prespecify the test and multiplicity handling; treat dataset-level tests as exploratory when the number of datasets is small.\"\n    ],\n    \"justification\": \"Pairing controls variation caused by particular splits and contexts. Uncertainty should reflect the repeated sampling design and should not be understated by pooling correlated predictions as independent observations. Dataset-level differences and uncertainty are important because results on a small benchmark collection may not generalize broadly.\"\n  },\n  \"reproducibility\": {\n    \"recommendations\": [\n      \"Record dataset source, version or retrieval identifier, license, preprocessing, exclusions, and exact split indices.\",\n      \"Publish code, dependency versions, hardware details, and all random seeds for data splitting, context sampling, model initialization, and hyperparameter search.\",\n      \"Specify model configurations, tuning spaces and budgets, stopping rules, metric definitions, and the handling of failed runs.\",\n      \"Report predictive performance alongside inference latency and the timing protocol, including batch size and hardware.\"\n    ],\n    \"justification\": \"Small-data results can be sensitive to individual rows, preprocessing, and random context selection. Releasing enough information to reconstruct the evaluation is necessary to verify both predictive comparisons and efficiency claims.\"\n  },\n  \"assumptions\": [\n    \"The proposed method can accept the selected feature types, or a documented preprocessing interface can convert them without using query labels.\",\n    \"The aim is to evaluate classification quality and inference efficiency at multiple labeled-context sizes, rather than to claim universal superiority.\",\n    \"The named datasets are candidates only; their current versions, licenses, sizes, and data quality must be checked before inclusion.\",\n    \"The method's synthetic pretraining procedure and any real-data model selection are not specified in the supplied context and must be documented separately.\"\n  ],\n  \"risks\": [\n    \"Results may depend strongly on dataset versions, class imbalance, split choices, context size, and preprocessing.\",\n    \"A small or heterogeneous dataset collection may not support broad claims about tabular classification.\",\n    \"Dataset selection after inspecting test performance can bias conclusions; selection criteria and exclusions should be preregistered or otherwise documented.\",\n    \"Synthetic-task pretraining may have distribution mismatch with real datasets, and performance may vary by feature type or domain.\",\n    \"Conventional baselines may be disadvantaged by an unfair tuning budget or by preprocessing that does not suit them.\",\n    \"Runtime comparisons can be misleading if hardware, batching, preprocessing cost, or baseline fitting cost is omitted.\",\n    \"Repeated splits overlap in observations, so naive significance tests or confidence intervals may overstate certainty.\"\n  ]\n}",
+            "type": "output_text"
+          }
+        ],
+        "id": "msg_04e2c3dbd2e3c64b016b0df82eeb0887d2a9b6889610890744",
+        "phase": "final_answer",
+        "role": "assistant",
+        "status": "completed",
+        "type": "message"
+      }
+    ],
+    "parallel_tool_calls": true,
+    "presence_penalty": 0.0,
+    "previous_response_id": null,
+    "prompt_cache_key": null,
+    "prompt_cache_retention": "24h",
+    "reasoning": {
+      "context": "all_turns",
+      "effort": "low",
+      "mode": "standard",
+      "summary": null
+    },
+    "safety_identifier": null,
+    "service_tier": "default",
+    "status": "completed",
+    "store": false,
+    "temperature": 1.0,
+    "text": {
+      "format": {
+        "type": "json_object"
+      },
+      "verbosity": "medium"
+    },
+    "tool_choice": "auto",
+    "tool_usage": {
+      "image_gen": {
+        "input_tokens": 0,
+        "input_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 0
+        },
+        "output_tokens": 0,
+        "output_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 0
+        },
+        "total_tokens": 0
+      },
+      "web_search": {
+        "num_requests": 0
+      }
+    },
+    "tools": [],
+    "top_logprobs": 0,
+    "top_p": 0.98,
+    "truncation": "disabled",
+    "usage": {
+      "input_tokens": 570,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 1665,
+      "output_tokens_details": {
+        "reasoning_tokens": 302
+      },
+      "total_tokens": 2235
+    },
+    "user": null,
+    "metadata": {}
+  }
+}

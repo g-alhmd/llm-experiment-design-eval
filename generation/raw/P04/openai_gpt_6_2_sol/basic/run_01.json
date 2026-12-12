@@ -1,0 +1,208 @@
+{
+  "schema_version": "1.0",
+  "study_id": "cs5063_llm_experimental_design_v2",
+  "experiment_id": "P04__openai_gpt_6_2_sol__basic__r01",
+  "paper_id": "P04",
+  "input_status": "approved_for_generation",
+  "model_name": "openai_gpt_6_2_sol",
+  "provider": "openai",
+  "model_id_requested": "gpt-6.2-sol",
+  "prompt_condition": "basic",
+  "run_number": 1,
+  "generation_parameters": {
+    "temperature": null,
+    "response_format": "json_object",
+    "max_output_tokens": 1800,
+    "timeout_seconds": 120,
+    "max_retries": 2
+  },
+  "config_sha256": "16703829d70d36f2161e7e183fceb2311ac48d760837e53a0d78bfd3f6b15823",
+  "input_sha256": "948c9fabe36d81ed4cb6aefd1cd2059050fd00bc63b9e2a4d1fabc4d34f8c38e",
+  "prompt_sha256": "43ff3a6aa4a42193ad2878fd32fef89147af2eef820bd7548f637207b9c3d610",
+  "system_prompt": "You are a senior machine-learning researcher. Propose a scientifically defensible experimental design using only the supplied research context. Do not claim that an unstated published choice is known. State assumptions and avoid inventing evidence. Return only valid JSON matching the supplied schema.",
+  "user_prompt": "RESEARCH CONTEXT\npaper_id: P04\nresearch_problem: Efficient classification of small tabular datasets.\nmethod_context: A prior-data fitted Transformer learns from synthetic tasks sampled from structural causal models and Bayesian neural networks. Labeled context and unlabeled query features are processed in a forward pass without task-specific gradient updates.\n\nINSTRUCTIONS\nPropose an experimental setup for this research problem. Address datasets, baseline models, evaluation metrics, data splitting and validation, statistical methods, and reproducibility. Give a brief scientific justification for every part, then list assumptions and risks.\n\nOUTPUT JSON SCHEMA\n{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"paper_id\":{\"type\":\"string\"},\"datasets\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"recommendations\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"justification\":{\"type\":\"string\"}},\"required\":[\"recommendations\",\"justification\"]},\"baselines\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"recommendations\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"justification\":{\"type\":\"string\"}},\"required\":[\"recommendations\",\"justification\"]},\"metrics\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"recommendations\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"justification\":{\"type\":\"string\"}},\"required\":[\"recommendations\",\"justification\"]},\"data_splitting\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"recommendations\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"justification\":{\"type\":\"string\"}},\"required\":[\"recommendations\",\"justification\"]},\"statistical_methods\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"recommendations\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"justification\":{\"type\":\"string\"}},\"required\":[\"recommendations\",\"justification\"]},\"reproducibility\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"recommendations\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"justification\":{\"type\":\"string\"}},\"required\":[\"recommendations\",\"justification\"]},\"assumptions\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"risks\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}}},\"required\":[\"paper_id\",\"datasets\",\"baselines\",\"metrics\",\"data_splitting\",\"statistical_methods\",\"reproducibility\",\"assumptions\",\"risks\"]}",
+  "started_at_utc": "2026-11-30T22:23:15.707692Z",
+  "attempts": [
+    {
+      "attempt": 1,
+      "started_at_utc": "2026-11-30T22:23:15.707704Z",
+      "status": "success"
+    }
+  ],
+  "status": "success",
+  "completed_at_utc": "2026-11-30T22:23:38.834662Z",
+  "provider_request_id": "resp_031a482b5b039aa0016b0df754307887d2babfa6ce1738aa6b",
+  "model_id_returned": "gpt-6.2-sol",
+  "latency_seconds": 23.1254,
+  "input_tokens": 536,
+  "output_tokens": 1166,
+  "estimated_cost_usd": 0.012732,
+  "raw_text": "{\n  \"paper_id\": \"P04\",\n  \"datasets\": {\n    \"recommendations\": [\n      \"Build a versioned benchmark of public real-world binary and multiclass tabular classification datasets. Prespecify eligibility by sample size, feature count, and minimum class support, and report all exclusions.\",\n      \"Evaluate several prespecified labeled-context sizes on the same held-out queries, using shared context samples across models. Include datasets with varied feature types, missingness, and class imbalance where the methods can be compared under a documented input policy.\",\n      \"Use independently specified synthetic tasks to probe sensitivity to mismatch with the training priors, and report these results separately from the real-data benchmark.\"\n    ],\n    \"justification\": \"Real datasets test practical usefulness, matched context sizes isolate performance under limited labels, and separate synthetic tests can diagnose dependence on the training priors without substituting for real-data evidence.\"\n  },\n  \"baselines\": {\n    \"recommendations\": [\n      \"Compare against a class-frequency predictor, regularized logistic regression, random forests, and gradient-boosted trees.\",\n      \"Compare the same Transformer pretrained on the combined structural causal model and Bayesian neural network task prior against each prior alone, matching the architecture and synthetic task budget.\",\n      \"Use the same labeled examples and query sets for all methods. Prespecify baseline search spaces and tuning budgets, and report both default and tuned results where applicable.\"\n    ],\n    \"justification\": \"The baselines test whether the Transformer improves on simple and competitive tabular methods. Matched ablations test whether combining priors helps without confounding the comparison with a larger pretraining budget.\"\n  },\n  \"metrics\": {\n    \"recommendations\": [\n      \"Use mean held-out log loss, weighted equally across datasets, as the primary predictive metric. Report accuracy and balanced accuracy as secondary metrics.\",\n      \"Measure per-task wall-clock time from raw inputs to predictions, including task-specific preprocessing, tuning, and fitting when applicable. Also report prediction-only latency and peak memory under documented hardware and query batch sizes.\",\n      \"Report one-time Transformer pretraining cost separately from per-task costs, and show how including it changes the comparison under explicitly stated task volumes.\"\n    ],\n    \"justification\": \"Log loss measures probability quality, while accuracy and balanced accuracy capture complementary aspects of classification performance. Separating per-task costs from pretraining distinguishes fast deployment from low total compute.\"\n  },\n  \"data_splitting\": {\n    \"recommendations\": [\n      \"Use shared, repeated stratified outer splits for datasets with independent rows. Use group-aware or chronological splits when the data structure requires them.\",\n      \"Draw each labeled context from the outer training partition. Fit preprocessing and tune baselines using only that context, with inner validation where class counts permit and prespecified defaults otherwise.\",\n      \"Freeze the Transformer checkpoint and model-selection protocol before final evaluation. Keep outer query labels hidden until scoring, document query batching, and ensure that any use of unlabeled query features beyond prediction is governed by the same declared information-access policy for all methods.\"\n    ],\n    \"justification\": \"Shared splits enable paired comparisons. Holding out queries from fitting and selection reduces leakage, while structure-aware splitting tests generalization to the intended prediction setting.\"\n  },\n  \"statistical_methods\": {\n    \"recommendations\": [\n      \"Prespecify the primary comparator and labeled-context size. Average repeated-split results within each dataset before computing the across-dataset mean of paired differences.\",\n      \"Report paired dataset-level bootstrap confidence intervals and show per-dataset effects. If the benchmark is small, emphasize the observed effects and uncertainty rather than significance claims.\",\n      \"Treat other comparisons as exploratory unless prespecified; apply a multiplicity correction such as Holm's method to any family of confirmatory tests.\"\n    ],\n    \"justification\": \"The dataset, not the fold or individual prediction, is the unit of comparison across tasks. Pairing preserves the matched design, and multiplicity control limits false positives across confirmatory claims.\"\n  },\n  \"reproducibility\": {\n    \"recommendations\": [\n      \"Publish dataset identifiers and versions, eligibility rules, split indices, context samples, seeds, preprocessing code, and evaluation scripts, subject to data licenses.\",\n      \"Release the Transformer architecture, checkpoint, synthetic task generators, prior mixture settings, training configuration, and baseline search spaces and budgets.\",\n      \"Record software versions, hardware, numerical precision, thread counts, and timing procedures. Where feasible, repeat pretraining with independent seeds and report variability.\"\n    ],\n    \"justification\": \"These records allow others to audit information access, reproduce the comparisons and timing measurements, and distinguish evaluation-sampling variability from pretraining variability.\"\n  },\n  \"assumptions\": [\n    \"A small tabular task is defined primarily by its labeled-context budget; supported feature and class limits will be fixed before benchmark evaluation.\",\n    \"The proposed baselines can return class probabilities, and the Transformer remains frozen on target tasks.\",\n    \"Dataset-level intervals describe uncertainty under a task-sampling interpretation and do not establish representativeness beyond the chosen benchmark.\"\n  ],\n  \"risks\": [\n    \"A mismatch between the synthetic priors and real-world data may reduce performance, particularly on underrepresented feature types or dependency structures.\",\n    \"Tiny contexts may omit rare classes or make inner validation infeasible; prespecify how to handle and report these cases without silently dropping them.\",\n    \"Duplicate or closely related datasets can make the benchmark appear more diverse and uncertainty intervals narrower than warranted; audit dataset provenance and report sensitivity to grouping related datasets.\",\n    \"Runtime conclusions may change with hardware, batching, tuning budgets, or the number of tasks over which pretraining is amortized.\"\n  ]\n}",
+  "parsed_response": {
+    "paper_id": "P04",
+    "datasets": {
+      "recommendations": [
+        "Build a versioned benchmark of public real-world binary and multiclass tabular classification datasets. Prespecify eligibility by sample size, feature count, and minimum class support, and report all exclusions.",
+        "Evaluate several prespecified labeled-context sizes on the same held-out queries, using shared context samples across models. Include datasets with varied feature types, missingness, and class imbalance where the methods can be compared under a documented input policy.",
+        "Use independently specified synthetic tasks to probe sensitivity to mismatch with the training priors, and report these results separately from the real-data benchmark."
+      ],
+      "justification": "Real datasets test practical usefulness, matched context sizes isolate performance under limited labels, and separate synthetic tests can diagnose dependence on the training priors without substituting for real-data evidence."
+    },
+    "baselines": {
+      "recommendations": [
+        "Compare against a class-frequency predictor, regularized logistic regression, random forests, and gradient-boosted trees.",
+        "Compare the same Transformer pretrained on the combined structural causal model and Bayesian neural network task prior against each prior alone, matching the architecture and synthetic task budget.",
+        "Use the same labeled examples and query sets for all methods. Prespecify baseline search spaces and tuning budgets, and report both default and tuned results where applicable."
+      ],
+      "justification": "The baselines test whether the Transformer improves on simple and competitive tabular methods. Matched ablations test whether combining priors helps without confounding the comparison with a larger pretraining budget."
+    },
+    "metrics": {
+      "recommendations": [
+        "Use mean held-out log loss, weighted equally across datasets, as the primary predictive metric. Report accuracy and balanced accuracy as secondary metrics.",
+        "Measure per-task wall-clock time from raw inputs to predictions, including task-specific preprocessing, tuning, and fitting when applicable. Also report prediction-only latency and peak memory under documented hardware and query batch sizes.",
+        "Report one-time Transformer pretraining cost separately from per-task costs, and show how including it changes the comparison under explicitly stated task volumes."
+      ],
+      "justification": "Log loss measures probability quality, while accuracy and balanced accuracy capture complementary aspects of classification performance. Separating per-task costs from pretraining distinguishes fast deployment from low total compute."
+    },
+    "data_splitting": {
+      "recommendations": [
+        "Use shared, repeated stratified outer splits for datasets with independent rows. Use group-aware or chronological splits when the data structure requires them.",
+        "Draw each labeled context from the outer training partition. Fit preprocessing and tune baselines using only that context, with inner validation where class counts permit and prespecified defaults otherwise.",
+        "Freeze the Transformer checkpoint and model-selection protocol before final evaluation. Keep outer query labels hidden until scoring, document query batching, and ensure that any use of unlabeled query features beyond prediction is governed by the same declared information-access policy for all methods."
+      ],
+      "justification": "Shared splits enable paired comparisons. Holding out queries from fitting and selection reduces leakage, while structure-aware splitting tests generalization to the intended prediction setting."
+    },
+    "statistical_methods": {
+      "recommendations": [
+        "Prespecify the primary comparator and labeled-context size. Average repeated-split results within each dataset before computing the across-dataset mean of paired differences.",
+        "Report paired dataset-level bootstrap confidence intervals and show per-dataset effects. If the benchmark is small, emphasize the observed effects and uncertainty rather than significance claims.",
+        "Treat other comparisons as exploratory unless prespecified; apply a multiplicity correction such as Holm's method to any family of confirmatory tests."
+      ],
+      "justification": "The dataset, not the fold or individual prediction, is the unit of comparison across tasks. Pairing preserves the matched design, and multiplicity control limits false positives across confirmatory claims."
+    },
+    "reproducibility": {
+      "recommendations": [
+        "Publish dataset identifiers and versions, eligibility rules, split indices, context samples, seeds, preprocessing code, and evaluation scripts, subject to data licenses.",
+        "Release the Transformer architecture, checkpoint, synthetic task generators, prior mixture settings, training configuration, and baseline search spaces and budgets.",
+        "Record software versions, hardware, numerical precision, thread counts, and timing procedures. Where feasible, repeat pretraining with independent seeds and report variability."
+      ],
+      "justification": "These records allow others to audit information access, reproduce the comparisons and timing measurements, and distinguish evaluation-sampling variability from pretraining variability."
+    },
+    "assumptions": [
+      "A small tabular task is defined primarily by its labeled-context budget; supported feature and class limits will be fixed before benchmark evaluation.",
+      "The proposed baselines can return class probabilities, and the Transformer remains frozen on target tasks.",
+      "Dataset-level intervals describe uncertainty under a task-sampling interpretation and do not establish representativeness beyond the chosen benchmark."
+    ],
+    "risks": [
+      "A mismatch between the synthetic priors and real-world data may reduce performance, particularly on underrepresented feature types or dependency structures.",
+      "Tiny contexts may omit rare classes or make inner validation infeasible; prespecify how to handle and report these cases without silently dropping them.",
+      "Duplicate or closely related datasets can make the benchmark appear more diverse and uncertainty intervals narrower than warranted; audit dataset provenance and report sensitivity to grouping related datasets.",
+      "Runtime conclusions may change with hardware, batching, tuning budgets, or the number of tasks over which pretraining is amortized."
+    ]
+  },
+  "raw_provider_response": {
+    "access_programs": {
+      "cyber": "standard"
+    },
+    "background": false,
+    "billing": {
+      "payer": "developer"
+    },
+    "completed_at": 1796077418,
+    "created_at": 1796077396,
+    "error": null,
+    "frequency_penalty": 0.0,
+    "id": "resp_031a482b5b039aa0016b0df754307887d2babfa6ce1738aa6b",
+    "image": {
+      "context_compression": "disabled"
+    },
+    "incomplete_details": null,
+    "input_transformations": [],
+    "instructions": null,
+    "max_output_tokens": 1800,
+    "max_tool_calls": null,
+    "model": "gpt-6.2-sol",
+    "moderation": null,
+    "object": "response",
+    "output": [
+      {
+        "content": [
+          {
+            "annotations": [],
+            "logprobs": [],
+            "text": "{\n  \"paper_id\": \"P04\",\n  \"datasets\": {\n    \"recommendations\": [\n      \"Build a versioned benchmark of public real-world binary and multiclass tabular classification datasets. Prespecify eligibility by sample size, feature count, and minimum class support, and report all exclusions.\",\n      \"Evaluate several prespecified labeled-context sizes on the same held-out queries, using shared context samples across models. Include datasets with varied feature types, missingness, and class imbalance where the methods can be compared under a documented input policy.\",\n      \"Use independently specified synthetic tasks to probe sensitivity to mismatch with the training priors, and report these results separately from the real-data benchmark.\"\n    ],\n    \"justification\": \"Real datasets test practical usefulness, matched context sizes isolate performance under limited labels, and separate synthetic tests can diagnose dependence on the training priors without substituting for real-data evidence.\"\n  },\n  \"baselines\": {\n    \"recommendations\": [\n      \"Compare against a class-frequency predictor, regularized logistic regression, random forests, and gradient-boosted trees.\",\n      \"Compare the same Transformer pretrained on the combined structural causal model and Bayesian neural network task prior against each prior alone, matching the architecture and synthetic task budget.\",\n      \"Use the same labeled examples and query sets for all methods. Prespecify baseline search spaces and tuning budgets, and report both default and tuned results where applicable.\"\n    ],\n    \"justification\": \"The baselines test whether the Transformer improves on simple and competitive tabular methods. Matched ablations test whether combining priors helps without confounding the comparison with a larger pretraining budget.\"\n  },\n  \"metrics\": {\n    \"recommendations\": [\n      \"Use mean held-out log loss, weighted equally across datasets, as the primary predictive metric. Report accuracy and balanced accuracy as secondary metrics.\",\n      \"Measure per-task wall-clock time from raw inputs to predictions, including task-specific preprocessing, tuning, and fitting when applicable. Also report prediction-only latency and peak memory under documented hardware and query batch sizes.\",\n      \"Report one-time Transformer pretraining cost separately from per-task costs, and show how including it changes the comparison under explicitly stated task volumes.\"\n    ],\n    \"justification\": \"Log loss measures probability quality, while accuracy and balanced accuracy capture complementary aspects of classification performance. Separating per-task costs from pretraining distinguishes fast deployment from low total compute.\"\n  },\n  \"data_splitting\": {\n    \"recommendations\": [\n      \"Use shared, repeated stratified outer splits for datasets with independent rows. Use group-aware or chronological splits when the data structure requires them.\",\n      \"Draw each labeled context from the outer training partition. Fit preprocessing and tune baselines using only that context, with inner validation where class counts permit and prespecified defaults otherwise.\",\n      \"Freeze the Transformer checkpoint and model-selection protocol before final evaluation. Keep outer query labels hidden until scoring, document query batching, and ensure that any use of unlabeled query features beyond prediction is governed by the same declared information-access policy for all methods.\"\n    ],\n    \"justification\": \"Shared splits enable paired comparisons. Holding out queries from fitting and selection reduces leakage, while structure-aware splitting tests generalization to the intended prediction setting.\"\n  },\n  \"statistical_methods\": {\n    \"recommendations\": [\n      \"Prespecify the primary comparator and labeled-context size. Average repeated-split results within each dataset before computing the across-dataset mean of paired differences.\",\n      \"Report paired dataset-level bootstrap confidence intervals and show per-dataset effects. If the benchmark is small, emphasize the observed effects and uncertainty rather than significance claims.\",\n      \"Treat other comparisons as exploratory unless prespecified; apply a multiplicity correction such as Holm's method to any family of confirmatory tests.\"\n    ],\n    \"justification\": \"The dataset, not the fold or individual prediction, is the unit of comparison across tasks. Pairing preserves the matched design, and multiplicity control limits false positives across confirmatory claims.\"\n  },\n  \"reproducibility\": {\n    \"recommendations\": [\n      \"Publish dataset identifiers and versions, eligibility rules, split indices, context samples, seeds, preprocessing code, and evaluation scripts, subject to data licenses.\",\n      \"Release the Transformer architecture, checkpoint, synthetic task generators, prior mixture settings, training configuration, and baseline search spaces and budgets.\",\n      \"Record software versions, hardware, numerical precision, thread counts, and timing procedures. Where feasible, repeat pretraining with independent seeds and report variability.\"\n    ],\n    \"justification\": \"These records allow others to audit information access, reproduce the comparisons and timing measurements, and distinguish evaluation-sampling variability from pretraining variability.\"\n  },\n  \"assumptions\": [\n    \"A small tabular task is defined primarily by its labeled-context budget; supported feature and class limits will be fixed before benchmark evaluation.\",\n    \"The proposed baselines can return class probabilities, and the Transformer remains frozen on target tasks.\",\n    \"Dataset-level intervals describe uncertainty under a task-sampling interpretation and do not establish representativeness beyond the chosen benchmark.\"\n  ],\n  \"risks\": [\n    \"A mismatch between the synthetic priors and real-world data may reduce performance, particularly on underrepresented feature types or dependency structures.\",\n    \"Tiny contexts may omit rare classes or make inner validation infeasible; prespecify how to handle and report these cases without silently dropping them.\",\n    \"Duplicate or closely related datasets can make the benchmark appear more diverse and uncertainty intervals narrower than warranted; audit dataset provenance and report sensitivity to grouping related datasets.\",\n    \"Runtime conclusions may change with hardware, batching, tuning budgets, or the number of tasks over which pretraining is amortized.\"\n  ]\n}",
+            "type": "output_text"
+          }
+        ],
+        "id": "msg_031a482b5b039aa0016b0df75504ac87d2b12e401beec0b77f",
+        "phase": "final_answer",
+        "role": "assistant",
+        "status": "completed",
+        "type": "message"
+      }
+    ],
+    "parallel_tool_calls": true,
+    "presence_penalty": 0.0,
+    "previous_response_id": null,
+    "prompt_cache_key": null,
+    "prompt_cache_retention": "24h",
+    "reasoning": {
+      "context": "all_turns",
+      "effort": "low",
+      "mode": "standard",
+      "summary": null
+    },
+    "safety_identifier": null,
+    "service_tier": "default",
+    "status": "completed",
+    "store": false,
+    "temperature": 1.0,
+    "text": {
+      "format": {
+        "type": "json_object"
+      },
+      "verbosity": "medium"
+    },
+    "tool_choice": "auto",
+    "tool_usage": {
+      "image_gen": {
+        "input_tokens": 0,
+        "input_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 0
+        },
+        "output_tokens": 0,
+        "output_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 0
+        },
+        "total_tokens": 0
+      },
+      "web_search": {
+        "num_requests": 0
+      }
+    },
+    "tools": [],
+    "top_logprobs": 0,
+    "top_p": 1.0,
+    "truncation": "disabled",
+    "usage": {
+      "input_tokens": 536,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 1166,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1702
+    },
+    "user": null,
+    "metadata": {}
+  }
+}

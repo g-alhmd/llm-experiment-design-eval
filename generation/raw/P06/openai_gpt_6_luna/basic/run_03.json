@@ -1,0 +1,229 @@
+{
+  "schema_version": "1.0",
+  "study_id": "cs5063_llm_experimental_design_v2",
+  "experiment_id": "P06__openai_gpt_6_luna__basic__r03",
+  "paper_id": "P06",
+  "input_status": "approved_for_generation",
+  "model_name": "openai_gpt_6_luna",
+  "provider": "openai",
+  "model_id_requested": "gpt-6-luna",
+  "prompt_condition": "basic",
+  "run_number": 3,
+  "generation_parameters": {
+    "temperature": null,
+    "response_format": "json_object",
+    "max_output_tokens": 1800,
+    "timeout_seconds": 120,
+    "max_retries": 2
+  },
+  "config_sha256": "16703829d70d36f2161e7e183fceb2311ac48d760837e53a0d78bfd3f6b15823",
+  "input_sha256": "71bd5803fb139dc0548fb079aef451db4e4b80ac70c271d16730c18304bcdf26",
+  "prompt_sha256": "0840332e9190679f39e2dcb5d80d8c74969747e7746ab02fb83b63ad96fbdbd9",
+  "system_prompt": "You are a senior machine-learning researcher. Propose a scientifically defensible experimental design using only the supplied research context. Do not claim that an unstated published choice is known. State assumptions and avoid inventing evidence. Return only valid JSON matching the supplied schema.",
+  "user_prompt": "RESEARCH CONTEXT\npaper_id: P06\nresearch_problem: Improve prediction accuracy and efficiency on small tabular regression datasets.\nmethod_context: A Transformer attends across features and samples and is pretrained on synthetic tasks generated from structural causal models. Masked target prediction enables in-context inference of continuous targets from labeled examples.\n\nINSTRUCTIONS\nPropose an experimental setup for this research problem. Address datasets, baseline models, evaluation metrics, data splitting and validation, statistical methods, and reproducibility. Give a brief scientific justification for every part, then list assumptions and risks.\n\nOUTPUT JSON SCHEMA\n{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"paper_id\":{\"type\":\"string\"},\"datasets\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"recommendations\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"justification\":{\"type\":\"string\"}},\"required\":[\"recommendations\",\"justification\"]},\"baselines\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"recommendations\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"justification\":{\"type\":\"string\"}},\"required\":[\"recommendations\",\"justification\"]},\"metrics\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"recommendations\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"justification\":{\"type\":\"string\"}},\"required\":[\"recommendations\",\"justification\"]},\"data_splitting\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"recommendations\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"justification\":{\"type\":\"string\"}},\"required\":[\"recommendations\",\"justification\"]},\"statistical_methods\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"recommendations\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"justification\":{\"type\":\"string\"}},\"required\":[\"recommendations\",\"justification\"]},\"reproducibility\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"recommendations\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"justification\":{\"type\":\"string\"}},\"required\":[\"recommendations\",\"justification\"]},\"assumptions\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"risks\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}}},\"required\":[\"paper_id\",\"datasets\",\"baselines\",\"metrics\",\"data_splitting\",\"statistical_methods\",\"reproducibility\",\"assumptions\",\"risks\"]}",
+  "started_at_utc": "2026-11-30T22:32:06.856206Z",
+  "attempts": [
+    {
+      "attempt": 1,
+      "started_at_utc": "2026-11-30T22:32:06.856228Z",
+      "status": "success"
+    }
+  ],
+  "status": "success",
+  "completed_at_utc": "2026-11-30T22:32:20.777562Z",
+  "provider_request_id": "resp_001009d424e4270f016b0df966ed2c87d2884f5ca470a89e12",
+  "model_id_returned": "gpt-6-luna",
+  "latency_seconds": 13.9201,
+  "input_tokens": 535,
+  "output_tokens": 1576,
+  "estimated_cost_usd": 0.0008415,
+  "raw_text": "{\n  \"paper_id\": \"P06\",\n  \"datasets\": {\n    \"recommendations\": [\n      \"Use a prespecified collection of publicly available, small tabular regression datasets, for example datasets from UCI or OpenML that have documented target variables and usable licenses.\",\n      \"Define eligibility criteria before evaluation, including sample and feature counts, numeric or consistently encoded inputs, and removal of identifiers, duplicate records, and features unavailable at prediction time.\",\n      \"Report dataset sizes, feature types, missingness, and any preprocessing applied.\"\n    ],\n    \"justification\": \"A diverse set of small regression tasks tests whether gains extend beyond a single dataset. Documented eligibility and dataset descriptions make the benchmark easier to interpret and reproduce. These are proposed sources and criteria, not claims about datasets used in the paper.\"\n  },\n  \"baselines\": {\n    \"recommendations\": [\n      \"Compare with regularized linear regression, such as ridge regression, and a nonlinear kernel method such as support vector regression.\",\n      \"Include random forests and gradient-boosted tree models, with categorical-feature handling where appropriate.\",\n      \"Include a multilayer perceptron and, if computationally feasible, a Gaussian process or k-nearest-neighbor regressor as additional reference methods.\",\n      \"Evaluate a simple training-set mean predictor as a sanity-check baseline.\",\n      \"Tune each baseline using only training and validation data, with a prespecified comparable search budget; report both default-setting and tuned results when feasible.\",\n      \"Evaluate the proposed Transformer in-context using the same training/test partitions and explicitly specified numbers of labeled context examples.\"\n    ],\n    \"justification\": \"These models cover simple, kernel, tree-based, and neural approaches relevant to tabular regression. A mean predictor detects basic evaluation or preprocessing failures. Context-size evaluation tests the stated masked-target, labeled-example inference setup, while validation-only tuning limits test-set bias.\"\n  },\n  \"metrics\": {\n    \"recommendations\": [\n      \"Report root mean squared error (RMSE) and mean absolute error (MAE) in original target units for every dataset.\",\n      \"Report R-squared as a supplementary metric, noting that it can be unstable or negative on small test sets.\",\n      \"For cross-dataset summaries, aggregate per-dataset metric values or relative performance against a prespecified reference baseline; do not pool raw errors across targets with different scales.\",\n      \"Report prediction latency and, where measurable, peak memory or computational cost, using a stated hardware and timing protocol.\"\n    ],\n    \"justification\": \"RMSE and MAE capture complementary error behavior and are interpretable on each target scale. Scale-aware aggregation avoids domination by datasets with large-valued targets. Runtime and memory measures address the efficiency objective alongside predictive accuracy.\"\n  },\n  \"data_splitting\": {\n    \"recommendations\": [\n      \"Use repeated, fixed random train/validation/test partitions at the row level for independent, exchangeable observations; use grouped or temporal splits instead when records have known group or time structure.\",\n      \"Keep test rows inaccessible during preprocessing choices, hyperparameter tuning, and model selection.\",\n      \"Fit imputers, encoders, feature scaling, and any target transformations on training data only, then apply the fitted transformations to validation and test data.\",\n      \"For the in-context method, draw labeled context examples only from the training partition and evaluate predictions on held-out test rows; vary context size using a prespecified schedule.\",\n      \"Specify whether context examples are sampled once or repeatedly, and average over multiple context draws when sampling variability is material.\",\n      \"Use validation data to select settings and reserve the test partition for final evaluation.\"\n    ],\n    \"justification\": \"Repeated partitions estimate sensitivity to small-sample split variation, while group or temporal separation prevents overly optimistic evaluation when rows are dependent. Training-only fitting avoids leakage. Restricting in-context examples to training rows ensures test targets cannot inform predictions.\"\n  },\n  \"statistical_methods\": {\n    \"recommendations\": [\n      \"Report per-dataset results and uncertainty across repeated splits; summarize paired differences between methods on identical splits.\",\n      \"Use paired bootstrap intervals over test examples within each split, and separately summarize variation across splits or context draws rather than treating all predictions as independent observations.\",\n      \"For cross-dataset comparisons, report paired per-dataset differences and a robust aggregate such as the median; optionally use a paired permutation test or Wilcoxon signed-rank test with datasets as the comparison units.\",\n      \"Prespecify primary metrics and comparisons, and adjust for multiple comparisons if conducting many confirmatory tests.\",\n      \"Report effect sizes and confidence intervals alongside any significance tests.\"\n    ],\n    \"justification\": \"Pairing controls for shared task and split difficulty. Separating sources of variability avoids overstating precision from correlated predictions. Robust across-dataset summaries are appropriate when dataset scales and characteristics differ; uncertainty and effect sizes communicate practical as well as statistical evidence.\"\n  },\n  \"reproducibility\": {\n    \"recommendations\": [\n      \"Publish dataset identifiers, versions, eligibility decisions, split indices, preprocessing details, and any exclusions.\",\n      \"Record model configurations, hyperparameter search spaces and budgets, optimizer and training settings, context-size schedule, and random seeds.\",\n      \"Release evaluation code and, where permitted, training and inference code, environment or dependency specifications, and scripts for computing metrics.\",\n      \"Report hardware, software versions, training time, inference-time measurement procedure, and resource limits.\",\n      \"Document whether pretrained weights or synthetic pretraining data are used, and provide their generation and access details when available.\"\n    ],\n    \"justification\": \"These records allow others to reproduce both accuracy and efficiency results and to distinguish effects of the in-context method from differences in data handling, tuning, or compute. Pretraining details are particularly important for interpreting a method described as pretrained on synthetic causal tasks.\"\n  },\n  \"assumptions\": [\n    \"The proposed study can access multiple suitable, publicly usable small tabular regression datasets.\",\n    \"Rows are independent unless dataset documentation or domain knowledge indicates grouping or temporal dependence.\",\n    \"The intended evaluation is prediction on held-out rows from tasks represented by the benchmark, not necessarily transfer to entirely new domains.\",\n    \"The model implementation permits control of labeled context size and exclusion of test labels from context.\",\n    \"Comparable baseline tuning and runtime measurement are feasible within a stated computational budget.\"\n  ],\n  \"risks\": [\n    \"A benchmark of public datasets may be unrepresentative, and repeated use of familiar datasets can encourage implicit benchmark overfitting.\",\n    \"Small test partitions can yield noisy estimates and unstable R-squared values.\",\n    \"Dataset leakage, duplicates, undocumented preprocessing, or target-derived features can inflate apparent performance.\",\n    \"Different tuning budgets or implementation quality can make baseline comparisons unfair.\",\n    \"Context sampling and split randomness may materially affect the in-context model's results.\",\n    \"Efficiency comparisons can be hardware- and implementation-dependent; synthetic pretraining costs may be difficult to compare with per-dataset training costs.\",\n    \"If synthetic pretraining tasks or their generation process are unavailable, the method may not be fully reproducible or independently assessable.\"\n  ]\n}",
+  "parsed_response": {
+    "paper_id": "P06",
+    "datasets": {
+      "recommendations": [
+        "Use a prespecified collection of publicly available, small tabular regression datasets, for example datasets from UCI or OpenML that have documented target variables and usable licenses.",
+        "Define eligibility criteria before evaluation, including sample and feature counts, numeric or consistently encoded inputs, and removal of identifiers, duplicate records, and features unavailable at prediction time.",
+        "Report dataset sizes, feature types, missingness, and any preprocessing applied."
+      ],
+      "justification": "A diverse set of small regression tasks tests whether gains extend beyond a single dataset. Documented eligibility and dataset descriptions make the benchmark easier to interpret and reproduce. These are proposed sources and criteria, not claims about datasets used in the paper."
+    },
+    "baselines": {
+      "recommendations": [
+        "Compare with regularized linear regression, such as ridge regression, and a nonlinear kernel method such as support vector regression.",
+        "Include random forests and gradient-boosted tree models, with categorical-feature handling where appropriate.",
+        "Include a multilayer perceptron and, if computationally feasible, a Gaussian process or k-nearest-neighbor regressor as additional reference methods.",
+        "Evaluate a simple training-set mean predictor as a sanity-check baseline.",
+        "Tune each baseline using only training and validation data, with a prespecified comparable search budget; report both default-setting and tuned results when feasible.",
+        "Evaluate the proposed Transformer in-context using the same training/test partitions and explicitly specified numbers of labeled context examples."
+      ],
+      "justification": "These models cover simple, kernel, tree-based, and neural approaches relevant to tabular regression. A mean predictor detects basic evaluation or preprocessing failures. Context-size evaluation tests the stated masked-target, labeled-example inference setup, while validation-only tuning limits test-set bias."
+    },
+    "metrics": {
+      "recommendations": [
+        "Report root mean squared error (RMSE) and mean absolute error (MAE) in original target units for every dataset.",
+        "Report R-squared as a supplementary metric, noting that it can be unstable or negative on small test sets.",
+        "For cross-dataset summaries, aggregate per-dataset metric values or relative performance against a prespecified reference baseline; do not pool raw errors across targets with different scales.",
+        "Report prediction latency and, where measurable, peak memory or computational cost, using a stated hardware and timing protocol."
+      ],
+      "justification": "RMSE and MAE capture complementary error behavior and are interpretable on each target scale. Scale-aware aggregation avoids domination by datasets with large-valued targets. Runtime and memory measures address the efficiency objective alongside predictive accuracy."
+    },
+    "data_splitting": {
+      "recommendations": [
+        "Use repeated, fixed random train/validation/test partitions at the row level for independent, exchangeable observations; use grouped or temporal splits instead when records have known group or time structure.",
+        "Keep test rows inaccessible during preprocessing choices, hyperparameter tuning, and model selection.",
+        "Fit imputers, encoders, feature scaling, and any target transformations on training data only, then apply the fitted transformations to validation and test data.",
+        "For the in-context method, draw labeled context examples only from the training partition and evaluate predictions on held-out test rows; vary context size using a prespecified schedule.",
+        "Specify whether context examples are sampled once or repeatedly, and average over multiple context draws when sampling variability is material.",
+        "Use validation data to select settings and reserve the test partition for final evaluation."
+      ],
+      "justification": "Repeated partitions estimate sensitivity to small-sample split variation, while group or temporal separation prevents overly optimistic evaluation when rows are dependent. Training-only fitting avoids leakage. Restricting in-context examples to training rows ensures test targets cannot inform predictions."
+    },
+    "statistical_methods": {
+      "recommendations": [
+        "Report per-dataset results and uncertainty across repeated splits; summarize paired differences between methods on identical splits.",
+        "Use paired bootstrap intervals over test examples within each split, and separately summarize variation across splits or context draws rather than treating all predictions as independent observations.",
+        "For cross-dataset comparisons, report paired per-dataset differences and a robust aggregate such as the median; optionally use a paired permutation test or Wilcoxon signed-rank test with datasets as the comparison units.",
+        "Prespecify primary metrics and comparisons, and adjust for multiple comparisons if conducting many confirmatory tests.",
+        "Report effect sizes and confidence intervals alongside any significance tests."
+      ],
+      "justification": "Pairing controls for shared task and split difficulty. Separating sources of variability avoids overstating precision from correlated predictions. Robust across-dataset summaries are appropriate when dataset scales and characteristics differ; uncertainty and effect sizes communicate practical as well as statistical evidence."
+    },
+    "reproducibility": {
+      "recommendations": [
+        "Publish dataset identifiers, versions, eligibility decisions, split indices, preprocessing details, and any exclusions.",
+        "Record model configurations, hyperparameter search spaces and budgets, optimizer and training settings, context-size schedule, and random seeds.",
+        "Release evaluation code and, where permitted, training and inference code, environment or dependency specifications, and scripts for computing metrics.",
+        "Report hardware, software versions, training time, inference-time measurement procedure, and resource limits.",
+        "Document whether pretrained weights or synthetic pretraining data are used, and provide their generation and access details when available."
+      ],
+      "justification": "These records allow others to reproduce both accuracy and efficiency results and to distinguish effects of the in-context method from differences in data handling, tuning, or compute. Pretraining details are particularly important for interpreting a method described as pretrained on synthetic causal tasks."
+    },
+    "assumptions": [
+      "The proposed study can access multiple suitable, publicly usable small tabular regression datasets.",
+      "Rows are independent unless dataset documentation or domain knowledge indicates grouping or temporal dependence.",
+      "The intended evaluation is prediction on held-out rows from tasks represented by the benchmark, not necessarily transfer to entirely new domains.",
+      "The model implementation permits control of labeled context size and exclusion of test labels from context.",
+      "Comparable baseline tuning and runtime measurement are feasible within a stated computational budget."
+    ],
+    "risks": [
+      "A benchmark of public datasets may be unrepresentative, and repeated use of familiar datasets can encourage implicit benchmark overfitting.",
+      "Small test partitions can yield noisy estimates and unstable R-squared values.",
+      "Dataset leakage, duplicates, undocumented preprocessing, or target-derived features can inflate apparent performance.",
+      "Different tuning budgets or implementation quality can make baseline comparisons unfair.",
+      "Context sampling and split randomness may materially affect the in-context model's results.",
+      "Efficiency comparisons can be hardware- and implementation-dependent; synthetic pretraining costs may be difficult to compare with per-dataset training costs.",
+      "If synthetic pretraining tasks or their generation process are unavailable, the method may not be fully reproducible or independently assessable."
+    ]
+  },
+  "raw_provider_response": {
+    "access_programs": null,
+    "background": false,
+    "billing": {
+      "payer": "developer"
+    },
+    "completed_at": 1796077940,
+    "created_at": 1796077927,
+    "error": null,
+    "frequency_penalty": 0.0,
+    "id": "resp_001009d424e4270f016b0df966ed2c87d2884f5ca470a89e12",
+    "image": {
+      "context_compression": "disabled"
+    },
+    "incomplete_details": null,
+    "input_transformations": [],
+    "instructions": null,
+    "max_output_tokens": 1800,
+    "max_tool_calls": null,
+    "model": "gpt-6-luna",
+    "moderation": null,
+    "object": "response",
+    "output": [
+      {
+        "content": [],
+        "encrypted_content": "gAAAAABrDflotpOwMf24OugFYJ_zrcA3T6abBjnZcewBIKIwSOl9Apul93kIXb29Xe7qsUhDWqm_gCcI_YJ1WRxTBEbD_ltPa0hCAogKeNiVEfVjW0TvPDjIv5axg_YaUP6TwYOg4oeGTLDjCGYkzIfpRANn0Q-ajZJAdI3vK8NHc28NeCS6K4hOHRRPd33N8XqKDuIinoZvETA0U6jGdyppc1Yb5xJN7bXjQ3sxItnTDNQohx0Y71DNxDHzxeVX-HJXLD6eN3bhm7YKONbTVUiCBAFoS8iVyMXIaaGSx4f5N-N9AwgverJst3xFxneqhS_k1UgeH_SgLnZRhLiC7qeLb3L_6uPJhQNrPVbD4LvLd5-UxgvNdulkI03bxNZTb7T07rqEUM3_gsshko9WYzN5B3z-ReAb9kzY_1BoH1g-Cad3nAGkneaiKR0dhN09ZH58C3vO6Ag2DzAP2t1bpDvFPbVwdu5V0jk_TiciB6rYwpUVvUIOiTFs7NF0c_0IikPB9ql_LP_EJUnH02z0U7EOxK8SOqzzIGlZ0KhAW7Fdo8s1DCkqSsTzBLKtrFXDbdbN8RyET4k5k2oVU_5tlztg-cPRPUkVqo8kiVS5R3rhPxbLft5rPC7oHcBV1KlxHuSnrgLcAsr7UvDqxyJM49_m5KiKSDPfdv8lKFdcikdpTSoZ0FVZPVaPLgimzD5JJ_h4teuR6a37WXl8CEA47noKCAbzI-ly2Q7v59gl3_tjUelos_lVrkvKF3bZYD8sL-Iik9K_0pJkaaA3hbihyXAayIlPUaS0CPYZkx5Q3YewHVSNLzPxba9GuwAqrs35W3AiKg-U74815xKjy3r9mYm3GV2zZ3238j5aHKBjF2QSb8B0JFXabloDz9SDncTEzc60a606UPVbyE4WGx-YUyV0Gu2P_kXigXW1lihzeIMo_LFSsY-xV9VjsYqHLPa6lEHajkMMR5dsOmupdI2xfpfNUjU3znrYkAeYmcTODcp_usniFRZYJ-pu3lyoaQxq0Iegrh_YzSRFPjqFSIz53ercPGnDhnsVWqlTknP9ovPdWm0OaVbp7F6y_2CY8rzwgTD0G61c5t3K_tpnwmE3xtii-kgiiNLy8JH_NaVB4gAJOolc5UDTj40SrgiEUACNSV07sg5UiX4W8z3_bECHC6BuvxXyA-k9uS2plIhKOzgagUeJadUCXVEqJNCGcgb0AJH546i2HmJvVWWKy6Utp5ePcjtRmXGdkBIhfqHgpRH_NVZ-45xXwOpmsh8jcusKYiKq2UAHU_VgrJtKPlQjii1vRvCKXwreQd8aZvnT4ntXkMcsiYb2RsA_jmlblwN_XCMwx2zO1WnkutNEkaxtrJtCfUFj1AFqoQ9AbN5ssxpIsXO9Kra8JJwGT2JrmGrSV3_SHneGYnY2Q57M9XlEqaZkL3gqdA6ZGeT0vAmSibxSlOAl0HSgt72gSlM5QMYAthwnOigJQVTn_8nU-Zo3fb_8JPLxFIh4tWMmF76fUJF8Uz01j2jeEU3YjFvoSPP_6Wzpvqr5VgMMmmu7Dg82YPLA1yNncc6FCFonoMZmUSjzZYXtHDOpmCOFx0TZsSZsX2FV5BH7PP-819jvigKxKsUn0FPeDqN3wlha8JbRh5z1QJZ_h_EtCt-XXoDf_vzc-O9Ky-S7MOiy2l8bv-mSKyWXogH6fF5v0Fy5hvDY2JEJO3EsSCWQYqa2MARbzh4H1qrucTB_zscDmi2T_9ZrhVJWdar5t5zLuLkNUnpVnIbMfnxUEPGd18CXNmp1r3CxkCf68ECFXm4FGt8XfzWoXT6YWVrE4vNbzfnef-A7ZhNIX1mt3bFBL_7qliA3meo0EEiM3A1SvDG3MEtl29XSI5i2bY8uzyPpfwq_EifqlqRywmoxZ1oLSRrilto13dPeqGv8MLP23oyiVw6FjeyPWeXRlOBBiUHb33si_zemkvo9DjQM8enIu33EOJ3HBW5vSKYAssFySrlb_-xhEd6gYCSJcjHMKM_riep3diqdTgXmoYRyPVqDW8Ea8jfOYw9PdsPpOpKCd4TB6R874DYAJQTyW6jvuuvAflrbLHg3n13zZxoGNRw-9CS6pYMS_KAAYGW14LPocK4bd3tjhx7srCAh_UJOFtYsF1ZmVgtvbje8dYZWjcxIH_cJCVKCvelVGuiMYYRvyjSKbAeNSj7H03qXBZExVpIRked3zwo9s7qijk-98zSflmtVeMcug90Bl2ssfCAUxkJg3oIkYr2leoAGgsUw0R-gEAQuFgw40XmeJKCLZbiXzhe0kPXFfMkFiJzosN0DpptmLeC-s3v9TsQXDrYc8EpJa0sIdnJYTFUPP07lPc_KXUJIudrG7rCbGSmuCBEYFqGE1NCrENXMJC-3Z64uaHanT4O5H2Yy8YzBX-65KpWUbKfXQlZCsEnA6c18r1hCMvkVBFLgJBWPs7NQirGVh0YDlCBRIB7LgkL6PyjX_B25GdewNV0Y0CPLHVLioMT3z_4moomilH-fyKD7vr7c27XaHz_5Wak6mJlOEVEssVgYi_gQ0G2ivot3ZWoz9mZBbsiXY8D9i336h03x8v_1CShARjCSqm7wMS24YtGDsN-fGxFnSA6_slPrYQEf1BnzKB81wPR5Uea4YyjCJ3d3FlijdkhkXoOCn1UpBJvCNhmyYbHjnIoempqIMdZE8fnX6FYxEbwQA2P9sMLmXbMMXoaH-xbDCwhHjCQaurowpHGqRqHwTj3SRXyW_rzzxmuGAUUwqMeUhc_uECz_gc-azifDctBk9AKgF4Jmmk4oHI3ak6xSZJBJ8Unw_L_TyMJphs2SZITwknnYElGBK1X74ZmwKRr0F5AOlFaDPWfY_jtyeOYatVK4H64CKV8X89J5Xy-Ye9UcnsIDnG_KVKqiw1up-G1r95vN0EPFflhhAOr7k5o84W4y9fwmli_nP-rSpb9ocI-qKzJq_oToKUt5v7dSfAv9O9Liitin8JICdMmUFSxLFWz3DFe1U83Q3PkEcnFW9T8LwbvYhSca1nSQsJlJorPYuGGI97b0eMu0pYVe0J-U9obSi6AqnNze-cZ1LlW67nGSgXpQCS9MJJwwDF1ehn1QX3-NYRkpItIgj2Zs4o3k-PvNXijkSh8PrM6XwL9ZfP2ty_Z08F5TtzMUa8xR2kVTzmTrUSnibuhgLDRV1duGfDjA4_D6_NZwRAYo_U8XaeY1a2_JGfC2W67mUNg3d0-VLMJsiWCkPCVadjHPsIH2UvrcFFgy6wiZFGQTuLxDUkqPB7G4-MzyZ_WEH7zVSsHBEqIQgoKQLi0h2iOgZRSOxxN7JtqZ4Wkv-Y-DupnY1pp6bkrbObV0GoFNFB6Pp_LuGqxA563Pd7-uE2PbkliLfFqWeb2pv7sliOrirGUGzDBbBCrJuLlwuTjxGSu2UU-YsQbcg70qkEvFfs8hz7NmcbHrb1FR0fOG2IqKIrmXJGHueaTYORCTci7rUgoMIo22lCVDDGFVNUFTYMp6PlVAC6Ao_GQxW1EC-zXawmdwn7gS0YTAyEh3ISK0oQS5MhA6J1a5Ie5cTkS78ufZhuuzGKgeslL0cdKu-I2ohEnhmSHrUhWdGiT5v-AanNSL5-QyQxz7d9shgzy3AHRR63E2M1R0l5dZ__rQiBwXQssOzeuxECEwAD8oSsS8VmKHtiCtyoMt4-YfsQ3FD-N9bew_UafNKKZ88N5z8vcKfHRhZ679ePD68fwIuAo1hNuz_hINNEMxEpeAtQ8SlA7s68GKtcvXlLJstUVpnN0IrhKIvXw3lCPaUMWKbPPt_RvoLWM4SWco7i3Nq9m8s9h26Rhx6l7wIt0k2AMNf2K3Sm36C62UUyI5UtgM3NOLYyN-3FLYwcThcIVMiNe8Jcnr1jGgWAj-uPGPDRTPmTO8lV_WZJXMRGvJaa-ad7CUa0-2vtcbGN_aMGyJFe4fWNwc6vU_3Rflig98TiuQH-5qLje91Jh5y7DFWZzJDNQLh7XPVKO4g1pfwT4YozxQtRUcpA8=",
+        "id": "rs_001009d424e4270f016b0df968a0c887d2bd1aac26f74eae7d",
+        "summary": [],
+        "type": "reasoning"
+      },
+      {
+        "content": [
+          {
+            "annotations": [],
+            "logprobs": [],
+            "text": "{\n  \"paper_id\": \"P06\",\n  \"datasets\": {\n    \"recommendations\": [\n      \"Use a prespecified collection of publicly available, small tabular regression datasets, for example datasets from UCI or OpenML that have documented target variables and usable licenses.\",\n      \"Define eligibility criteria before evaluation, including sample and feature counts, numeric or consistently encoded inputs, and removal of identifiers, duplicate records, and features unavailable at prediction time.\",\n      \"Report dataset sizes, feature types, missingness, and any preprocessing applied.\"\n    ],\n    \"justification\": \"A diverse set of small regression tasks tests whether gains extend beyond a single dataset. Documented eligibility and dataset descriptions make the benchmark easier to interpret and reproduce. These are proposed sources and criteria, not claims about datasets used in the paper.\"\n  },\n  \"baselines\": {\n    \"recommendations\": [\n      \"Compare with regularized linear regression, such as ridge regression, and a nonlinear kernel method such as support vector regression.\",\n      \"Include random forests and gradient-boosted tree models, with categorical-feature handling where appropriate.\",\n      \"Include a multilayer perceptron and, if computationally feasible, a Gaussian process or k-nearest-neighbor regressor as additional reference methods.\",\n      \"Evaluate a simple training-set mean predictor as a sanity-check baseline.\",\n      \"Tune each baseline using only training and validation data, with a prespecified comparable search budget; report both default-setting and tuned results when feasible.\",\n      \"Evaluate the proposed Transformer in-context using the same training/test partitions and explicitly specified numbers of labeled context examples.\"\n    ],\n    \"justification\": \"These models cover simple, kernel, tree-based, and neural approaches relevant to tabular regression. A mean predictor detects basic evaluation or preprocessing failures. Context-size evaluation tests the stated masked-target, labeled-example inference setup, while validation-only tuning limits test-set bias.\"\n  },\n  \"metrics\": {\n    \"recommendations\": [\n      \"Report root mean squared error (RMSE) and mean absolute error (MAE) in original target units for every dataset.\",\n      \"Report R-squared as a supplementary metric, noting that it can be unstable or negative on small test sets.\",\n      \"For cross-dataset summaries, aggregate per-dataset metric values or relative performance against a prespecified reference baseline; do not pool raw errors across targets with different scales.\",\n      \"Report prediction latency and, where measurable, peak memory or computational cost, using a stated hardware and timing protocol.\"\n    ],\n    \"justification\": \"RMSE and MAE capture complementary error behavior and are interpretable on each target scale. Scale-aware aggregation avoids domination by datasets with large-valued targets. Runtime and memory measures address the efficiency objective alongside predictive accuracy.\"\n  },\n  \"data_splitting\": {\n    \"recommendations\": [\n      \"Use repeated, fixed random train/validation/test partitions at the row level for independent, exchangeable observations; use grouped or temporal splits instead when records have known group or time structure.\",\n      \"Keep test rows inaccessible during preprocessing choices, hyperparameter tuning, and model selection.\",\n      \"Fit imputers, encoders, feature scaling, and any target transformations on training data only, then apply the fitted transformations to validation and test data.\",\n      \"For the in-context method, draw labeled context examples only from the training partition and evaluate predictions on held-out test rows; vary context size using a prespecified schedule.\",\n      \"Specify whether context examples are sampled once or repeatedly, and average over multiple context draws when sampling variability is material.\",\n      \"Use validation data to select settings and reserve the test partition for final evaluation.\"\n    ],\n    \"justification\": \"Repeated partitions estimate sensitivity to small-sample split variation, while group or temporal separation prevents overly optimistic evaluation when rows are dependent. Training-only fitting avoids leakage. Restricting in-context examples to training rows ensures test targets cannot inform predictions.\"\n  },\n  \"statistical_methods\": {\n    \"recommendations\": [\n      \"Report per-dataset results and uncertainty across repeated splits; summarize paired differences between methods on identical splits.\",\n      \"Use paired bootstrap intervals over test examples within each split, and separately summarize variation across splits or context draws rather than treating all predictions as independent observations.\",\n      \"For cross-dataset comparisons, report paired per-dataset differences and a robust aggregate such as the median; optionally use a paired permutation test or Wilcoxon signed-rank test with datasets as the comparison units.\",\n      \"Prespecify primary metrics and comparisons, and adjust for multiple comparisons if conducting many confirmatory tests.\",\n      \"Report effect sizes and confidence intervals alongside any significance tests.\"\n    ],\n    \"justification\": \"Pairing controls for shared task and split difficulty. Separating sources of variability avoids overstating precision from correlated predictions. Robust across-dataset summaries are appropriate when dataset scales and characteristics differ; uncertainty and effect sizes communicate practical as well as statistical evidence.\"\n  },\n  \"reproducibility\": {\n    \"recommendations\": [\n      \"Publish dataset identifiers, versions, eligibility decisions, split indices, preprocessing details, and any exclusions.\",\n      \"Record model configurations, hyperparameter search spaces and budgets, optimizer and training settings, context-size schedule, and random seeds.\",\n      \"Release evaluation code and, where permitted, training and inference code, environment or dependency specifications, and scripts for computing metrics.\",\n      \"Report hardware, software versions, training time, inference-time measurement procedure, and resource limits.\",\n      \"Document whether pretrained weights or synthetic pretraining data are used, and provide their generation and access details when available.\"\n    ],\n    \"justification\": \"These records allow others to reproduce both accuracy and efficiency results and to distinguish effects of the in-context method from differences in data handling, tuning, or compute. Pretraining details are particularly important for interpreting a method described as pretrained on synthetic causal tasks.\"\n  },\n  \"assumptions\": [\n    \"The proposed study can access multiple suitable, publicly usable small tabular regression datasets.\",\n    \"Rows are independent unless dataset documentation or domain knowledge indicates grouping or temporal dependence.\",\n    \"The intended evaluation is prediction on held-out rows from tasks represented by the benchmark, not necessarily transfer to entirely new domains.\",\n    \"The model implementation permits control of labeled context size and exclusion of test labels from context.\",\n    \"Comparable baseline tuning and runtime measurement are feasible within a stated computational budget.\"\n  ],\n  \"risks\": [\n    \"A benchmark of public datasets may be unrepresentative, and repeated use of familiar datasets can encourage implicit benchmark overfitting.\",\n    \"Small test partitions can yield noisy estimates and unstable R-squared values.\",\n    \"Dataset leakage, duplicates, undocumented preprocessing, or target-derived features can inflate apparent performance.\",\n    \"Different tuning budgets or implementation quality can make baseline comparisons unfair.\",\n    \"Context sampling and split randomness may materially affect the in-context model's results.\",\n    \"Efficiency comparisons can be hardware- and implementation-dependent; synthetic pretraining costs may be difficult to compare with per-dataset training costs.\",\n    \"If synthetic pretraining tasks or their generation process are unavailable, the method may not be fully reproducible or independently assessable.\"\n  ]\n}",
+            "type": "output_text"
+          }
+        ],
+        "id": "msg_001009d424e4270f016b0df968bbd487d2979aec6666164c04",
+        "phase": "final_answer",
+        "role": "assistant",
+        "status": "completed",
+        "type": "message"
+      }
+    ],
+    "parallel_tool_calls": true,
+    "presence_penalty": 0.0,
+    "previous_response_id": null,
+    "prompt_cache_key": null,
+    "prompt_cache_retention": "24h",
+    "reasoning": {
+      "context": "all_turns",
+      "effort": "low",
+      "mode": "standard",
+      "summary": null
+    },
+    "safety_identifier": null,
+    "service_tier": "default",
+    "status": "completed",
+    "store": false,
+    "temperature": 1.0,
+    "text": {
+      "format": {
+        "type": "json_object"
+      },
+      "verbosity": "medium"
+    },
+    "tool_choice": "auto",
+    "tool_usage": {
+      "image_gen": {
+        "input_tokens": 0,
+        "input_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 0
+        },
+        "output_tokens": 0,
+        "output_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 0
+        },
+        "total_tokens": 0
+      },
+      "web_search": {
+        "num_requests": 0
+      }
+    },
+    "tools": [],
+    "top_logprobs": 0,
+    "top_p": 0.98,
+    "truncation": "disabled",
+    "usage": {
+      "input_tokens": 535,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 1576,
+      "output_tokens_details": {
+        "reasoning_tokens": 118
+      },
+      "total_tokens": 2111
+    },
+    "user": null,
+    "metadata": {}
+  }
+}

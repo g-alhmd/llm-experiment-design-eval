@@ -1,0 +1,204 @@
+{
+  "schema_version": "1.0",
+  "study_id": "cs5063_llm_experimental_design_v2",
+  "experiment_id": "P01__openai_gpt_6_2_sol__basic__r02",
+  "paper_id": "P01",
+  "input_status": "approved_for_generation",
+  "model_name": "openai_gpt_6_2_sol",
+  "provider": "openai",
+  "model_id_requested": "gpt-6.2-sol",
+  "prompt_condition": "basic",
+  "run_number": 2,
+  "generation_parameters": {
+    "temperature": null,
+    "response_format": "json_object",
+    "max_output_tokens": 1800,
+    "timeout_seconds": 120,
+    "max_retries": 2
+  },
+  "config_sha256": "16703829d70d36f2161e7e183fceb2311ac48d760837e53a0d78bfd3f6b15823",
+  "input_sha256": "fb25853e26e5030180c043a52ab91db432c9efb94fa1686b9f3cada2b51bf9e7",
+  "prompt_sha256": "5c3649029caf8462a23d5af4a1ebe2174c6060e0ffbed4bfa174eeb69eff414e",
+  "system_prompt": "You are a senior machine-learning researcher. Propose a scientifically defensible experimental design using only the supplied research context. Do not claim that an unstated published choice is known. State assumptions and avoid inventing evidence. Return only valid JSON matching the supplied schema.",
+  "user_prompt": "RESEARCH CONTEXT\npaper_id: P01\nresearch_problem: Compare deep architectures for supervised tabular classification.\nmethod_context: A feature-tokenizing Transformer represents numerical and categorical variables as tokens, applies feature-level attention and uses an aggregate token to predict class labels. A residual architecture is also investigated.\n\nINSTRUCTIONS\nPropose an experimental setup for this research problem. Address datasets, baseline models, evaluation metrics, data splitting and validation, statistical methods, and reproducibility. Give a brief scientific justification for every part, then list assumptions and risks.\n\nOUTPUT JSON SCHEMA\n{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"paper_id\":{\"type\":\"string\"},\"datasets\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"recommendations\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"justification\":{\"type\":\"string\"}},\"required\":[\"recommendations\",\"justification\"]},\"baselines\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"recommendations\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"justification\":{\"type\":\"string\"}},\"required\":[\"recommendations\",\"justification\"]},\"metrics\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"recommendations\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"justification\":{\"type\":\"string\"}},\"required\":[\"recommendations\",\"justification\"]},\"data_splitting\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"recommendations\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"justification\":{\"type\":\"string\"}},\"required\":[\"recommendations\",\"justification\"]},\"statistical_methods\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"recommendations\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"justification\":{\"type\":\"string\"}},\"required\":[\"recommendations\",\"justification\"]},\"reproducibility\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"recommendations\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"justification\":{\"type\":\"string\"}},\"required\":[\"recommendations\",\"justification\"]},\"assumptions\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"risks\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}}},\"required\":[\"paper_id\",\"datasets\",\"baselines\",\"metrics\",\"data_splitting\",\"statistical_methods\",\"reproducibility\",\"assumptions\",\"risks\"]}",
+  "started_at_utc": "2026-11-30T22:11:13.792579Z",
+  "attempts": [
+    {
+      "attempt": 1,
+      "started_at_utc": "2026-11-30T22:11:13.792594Z",
+      "status": "success"
+    }
+  ],
+  "status": "success",
+  "completed_at_utc": "2026-11-30T22:11:36.631601Z",
+  "provider_request_id": "resp_08b7ad092c59c96f016b0df48334d887d28e7bf100f9391dc8",
+  "model_id_returned": "gpt-6.2-sol",
+  "latency_seconds": 22.8329,
+  "input_tokens": 532,
+  "output_tokens": 1082,
+  "estimated_cost_usd": 0.011884,
+  "raw_text": "{\n  \"paper_id\": \"P01\",\n  \"datasets\": {\n    \"recommendations\": [\n      \"Predefine a suite of publicly accessible binary and multiclass tabular classification datasets spanning sample size, feature count, class imbalance, categorical cardinality, and mixtures of numerical and categorical features.\",\n      \"Choose datasets with documented labels and sampling units. Before fitting models, document missingness, duplicates, and any entity or temporal dependencies, and fix dataset inclusion criteria.\"\n    ],\n    \"justification\": \"A diverse, prespecified suite tests whether architecture rankings are consistent across different tabular settings and reduces the risk of selecting datasets based on favorable results.\"\n  },\n  \"baselines\": {\n    \"recommendations\": [\n      \"Compare the feature-tokenizing Transformer with an aggregate prediction token against a residual multilayer perceptron and a plain multilayer perceptron. Include regularized logistic regression and gradient-boosted trees as non-neural reference points.\",\n      \"Add an attention-free ablation that retains the feature tokenizer and replaces the attention stack and aggregate token with concatenation followed by a prediction MLP. Keep parameter counts comparable where feasible and report remaining differences.\",\n      \"Use identical splits and prespecified tuning budgets. Allow model-appropriate preprocessing fitted only on training partitions, and report parameter counts, search trials, and compute costs.\"\n    ],\n    \"justification\": \"The plain and residual MLPs test whether the Transformer improves on simpler neural architectures, while the non-neural models establish practical reference points. The ablation tests the contribution of the attention-based aggregation design as a whole, not attention in isolation.\"\n  },\n  \"metrics\": {\n    \"recommendations\": [\n      \"Use held-out multiclass log loss, including its binary special case, as the primary metric for all datasets.\",\n      \"Report accuracy and macro-F1 as secondary metrics. Use argmax for class predictions unless a decision rule is prespecified and selected exclusively within inner validation.\"\n    ],\n    \"justification\": \"Log loss evaluates predicted probabilities and penalizes confident errors. Accuracy summarizes overall decision quality, while macro-F1 gives each class equal weight and helps reveal poor minority-class performance.\"\n  },\n  \"data_splitting\": {\n    \"recommendations\": [\n      \"Use nested cross-validation with shared outer and inner partitions across models. For independent rows with sufficient class counts, use stratified folds; for repeated entities or time-dependent observations, use group-disjoint or forward-in-time splits at both levels, as appropriate.\",\n      \"Fit imputation, scaling, category handling, and any feature selection within each training partition. Select hyperparameters and early-stopping settings using only inner validation, then refit using the outer training data with the selected settings and evaluate on the untouched outer test fold.\"\n    ],\n    \"justification\": \"Nested validation separates model selection from performance estimation. Shared partitions support paired comparisons, and dependency-aware splitting reduces leakage and better reflects the intended prediction setting.\"\n  },\n  \"statistical_methods\": {\n    \"recommendations\": [\n      \"Prespecify Transformer versus residual MLP on log loss as the primary contrast. For each dataset, compute the paired difference from shared outer-test predictions, averaging over a fixed set of training seeds where applicable.\",\n      \"Report per-dataset differences and an equally weighted mean across datasets. If there are enough reasonably independent datasets, give a paired bootstrap confidence interval by resampling datasets, not folds or seeds; otherwise emphasize descriptive results and qualify cross-dataset conclusions.\",\n      \"Label other contrasts exploratory or apply a prespecified multiplicity correction if making confirmatory claims about them.\"\n    ],\n    \"justification\": \"Pairing controls for task and partition difficulty. Treating datasets as the units of cross-task inference avoids overstating precision by treating overlapping folds or repeated seeds as independent experiments.\"\n  },\n  \"reproducibility\": {\n    \"recommendations\": [\n      \"Release code, dataset versions and acquisition scripts, split identifiers where permitted, preprocessing configurations, hyperparameter spaces, tuning budgets, and random seeds.\",\n      \"Record software versions, hardware, determinism settings, and training and tuning costs. Release per-split metrics and, where permitted, held-out predictions, together with scripts that regenerate the summary tables.\"\n    ],\n    \"justification\": \"A record of data, splits, search procedures, and outputs lets others audit leakage, reproduce comparisons, and assess whether results depend on compute or implementation choices.\"\n  },\n  \"assumptions\": [\n    \"The proposed benchmark is for supervised binary and multiclass classification with a fixed feature schema within each dataset.\",\n    \"Dataset documentation is sufficient to identify the prediction unit and, where relevant, grouping or time structure.\",\n    \"The supplied context does not establish the original paper's dataset choices, hyperparameters, or validation protocol; all choices here are recommendations.\"\n  ],\n  \"risks\": [\n    \"A public benchmark suite may not represent deployment settings, and related datasets can make cross-dataset uncertainty estimates too narrow.\",\n    \"Rare classes may prevent reliable stratification or leave some group-based or temporal folds without examples of a class.\",\n    \"Undocumented duplicates or features derived from future information can still cause leakage.\",\n    \"Rankings can change with preprocessing, tuning budgets, or compute constraints; parameter matching alone does not make models equally expensive.\"\n  ]\n}",
+  "parsed_response": {
+    "paper_id": "P01",
+    "datasets": {
+      "recommendations": [
+        "Predefine a suite of publicly accessible binary and multiclass tabular classification datasets spanning sample size, feature count, class imbalance, categorical cardinality, and mixtures of numerical and categorical features.",
+        "Choose datasets with documented labels and sampling units. Before fitting models, document missingness, duplicates, and any entity or temporal dependencies, and fix dataset inclusion criteria."
+      ],
+      "justification": "A diverse, prespecified suite tests whether architecture rankings are consistent across different tabular settings and reduces the risk of selecting datasets based on favorable results."
+    },
+    "baselines": {
+      "recommendations": [
+        "Compare the feature-tokenizing Transformer with an aggregate prediction token against a residual multilayer perceptron and a plain multilayer perceptron. Include regularized logistic regression and gradient-boosted trees as non-neural reference points.",
+        "Add an attention-free ablation that retains the feature tokenizer and replaces the attention stack and aggregate token with concatenation followed by a prediction MLP. Keep parameter counts comparable where feasible and report remaining differences.",
+        "Use identical splits and prespecified tuning budgets. Allow model-appropriate preprocessing fitted only on training partitions, and report parameter counts, search trials, and compute costs."
+      ],
+      "justification": "The plain and residual MLPs test whether the Transformer improves on simpler neural architectures, while the non-neural models establish practical reference points. The ablation tests the contribution of the attention-based aggregation design as a whole, not attention in isolation."
+    },
+    "metrics": {
+      "recommendations": [
+        "Use held-out multiclass log loss, including its binary special case, as the primary metric for all datasets.",
+        "Report accuracy and macro-F1 as secondary metrics. Use argmax for class predictions unless a decision rule is prespecified and selected exclusively within inner validation."
+      ],
+      "justification": "Log loss evaluates predicted probabilities and penalizes confident errors. Accuracy summarizes overall decision quality, while macro-F1 gives each class equal weight and helps reveal poor minority-class performance."
+    },
+    "data_splitting": {
+      "recommendations": [
+        "Use nested cross-validation with shared outer and inner partitions across models. For independent rows with sufficient class counts, use stratified folds; for repeated entities or time-dependent observations, use group-disjoint or forward-in-time splits at both levels, as appropriate.",
+        "Fit imputation, scaling, category handling, and any feature selection within each training partition. Select hyperparameters and early-stopping settings using only inner validation, then refit using the outer training data with the selected settings and evaluate on the untouched outer test fold."
+      ],
+      "justification": "Nested validation separates model selection from performance estimation. Shared partitions support paired comparisons, and dependency-aware splitting reduces leakage and better reflects the intended prediction setting."
+    },
+    "statistical_methods": {
+      "recommendations": [
+        "Prespecify Transformer versus residual MLP on log loss as the primary contrast. For each dataset, compute the paired difference from shared outer-test predictions, averaging over a fixed set of training seeds where applicable.",
+        "Report per-dataset differences and an equally weighted mean across datasets. If there are enough reasonably independent datasets, give a paired bootstrap confidence interval by resampling datasets, not folds or seeds; otherwise emphasize descriptive results and qualify cross-dataset conclusions.",
+        "Label other contrasts exploratory or apply a prespecified multiplicity correction if making confirmatory claims about them."
+      ],
+      "justification": "Pairing controls for task and partition difficulty. Treating datasets as the units of cross-task inference avoids overstating precision by treating overlapping folds or repeated seeds as independent experiments."
+    },
+    "reproducibility": {
+      "recommendations": [
+        "Release code, dataset versions and acquisition scripts, split identifiers where permitted, preprocessing configurations, hyperparameter spaces, tuning budgets, and random seeds.",
+        "Record software versions, hardware, determinism settings, and training and tuning costs. Release per-split metrics and, where permitted, held-out predictions, together with scripts that regenerate the summary tables."
+      ],
+      "justification": "A record of data, splits, search procedures, and outputs lets others audit leakage, reproduce comparisons, and assess whether results depend on compute or implementation choices."
+    },
+    "assumptions": [
+      "The proposed benchmark is for supervised binary and multiclass classification with a fixed feature schema within each dataset.",
+      "Dataset documentation is sufficient to identify the prediction unit and, where relevant, grouping or time structure.",
+      "The supplied context does not establish the original paper's dataset choices, hyperparameters, or validation protocol; all choices here are recommendations."
+    ],
+    "risks": [
+      "A public benchmark suite may not represent deployment settings, and related datasets can make cross-dataset uncertainty estimates too narrow.",
+      "Rare classes may prevent reliable stratification or leave some group-based or temporal folds without examples of a class.",
+      "Undocumented duplicates or features derived from future information can still cause leakage.",
+      "Rankings can change with preprocessing, tuning budgets, or compute constraints; parameter matching alone does not make models equally expensive."
+    ]
+  },
+  "raw_provider_response": {
+    "access_programs": {
+      "cyber": "standard"
+    },
+    "background": false,
+    "billing": {
+      "payer": "developer"
+    },
+    "completed_at": 1796076696,
+    "created_at": 1796076675,
+    "error": null,
+    "frequency_penalty": 0.0,
+    "id": "resp_08b7ad092c59c96f016b0df48334d887d28e7bf100f9391dc8",
+    "image": {
+      "context_compression": "disabled"
+    },
+    "incomplete_details": null,
+    "input_transformations": [],
+    "instructions": null,
+    "max_output_tokens": 1800,
+    "max_tool_calls": null,
+    "model": "gpt-6.2-sol",
+    "moderation": null,
+    "object": "response",
+    "output": [
+      {
+        "content": [
+          {
+            "annotations": [],
+            "logprobs": [],
+            "text": "{\n  \"paper_id\": \"P01\",\n  \"datasets\": {\n    \"recommendations\": [\n      \"Predefine a suite of publicly accessible binary and multiclass tabular classification datasets spanning sample size, feature count, class imbalance, categorical cardinality, and mixtures of numerical and categorical features.\",\n      \"Choose datasets with documented labels and sampling units. Before fitting models, document missingness, duplicates, and any entity or temporal dependencies, and fix dataset inclusion criteria.\"\n    ],\n    \"justification\": \"A diverse, prespecified suite tests whether architecture rankings are consistent across different tabular settings and reduces the risk of selecting datasets based on favorable results.\"\n  },\n  \"baselines\": {\n    \"recommendations\": [\n      \"Compare the feature-tokenizing Transformer with an aggregate prediction token against a residual multilayer perceptron and a plain multilayer perceptron. Include regularized logistic regression and gradient-boosted trees as non-neural reference points.\",\n      \"Add an attention-free ablation that retains the feature tokenizer and replaces the attention stack and aggregate token with concatenation followed by a prediction MLP. Keep parameter counts comparable where feasible and report remaining differences.\",\n      \"Use identical splits and prespecified tuning budgets. Allow model-appropriate preprocessing fitted only on training partitions, and report parameter counts, search trials, and compute costs.\"\n    ],\n    \"justification\": \"The plain and residual MLPs test whether the Transformer improves on simpler neural architectures, while the non-neural models establish practical reference points. The ablation tests the contribution of the attention-based aggregation design as a whole, not attention in isolation.\"\n  },\n  \"metrics\": {\n    \"recommendations\": [\n      \"Use held-out multiclass log loss, including its binary special case, as the primary metric for all datasets.\",\n      \"Report accuracy and macro-F1 as secondary metrics. Use argmax for class predictions unless a decision rule is prespecified and selected exclusively within inner validation.\"\n    ],\n    \"justification\": \"Log loss evaluates predicted probabilities and penalizes confident errors. Accuracy summarizes overall decision quality, while macro-F1 gives each class equal weight and helps reveal poor minority-class performance.\"\n  },\n  \"data_splitting\": {\n    \"recommendations\": [\n      \"Use nested cross-validation with shared outer and inner partitions across models. For independent rows with sufficient class counts, use stratified folds; for repeated entities or time-dependent observations, use group-disjoint or forward-in-time splits at both levels, as appropriate.\",\n      \"Fit imputation, scaling, category handling, and any feature selection within each training partition. Select hyperparameters and early-stopping settings using only inner validation, then refit using the outer training data with the selected settings and evaluate on the untouched outer test fold.\"\n    ],\n    \"justification\": \"Nested validation separates model selection from performance estimation. Shared partitions support paired comparisons, and dependency-aware splitting reduces leakage and better reflects the intended prediction setting.\"\n  },\n  \"statistical_methods\": {\n    \"recommendations\": [\n      \"Prespecify Transformer versus residual MLP on log loss as the primary contrast. For each dataset, compute the paired difference from shared outer-test predictions, averaging over a fixed set of training seeds where applicable.\",\n      \"Report per-dataset differences and an equally weighted mean across datasets. If there are enough reasonably independent datasets, give a paired bootstrap confidence interval by resampling datasets, not folds or seeds; otherwise emphasize descriptive results and qualify cross-dataset conclusions.\",\n      \"Label other contrasts exploratory or apply a prespecified multiplicity correction if making confirmatory claims about them.\"\n    ],\n    \"justification\": \"Pairing controls for task and partition difficulty. Treating datasets as the units of cross-task inference avoids overstating precision by treating overlapping folds or repeated seeds as independent experiments.\"\n  },\n  \"reproducibility\": {\n    \"recommendations\": [\n      \"Release code, dataset versions and acquisition scripts, split identifiers where permitted, preprocessing configurations, hyperparameter spaces, tuning budgets, and random seeds.\",\n      \"Record software versions, hardware, determinism settings, and training and tuning costs. Release per-split metrics and, where permitted, held-out predictions, together with scripts that regenerate the summary tables.\"\n    ],\n    \"justification\": \"A record of data, splits, search procedures, and outputs lets others audit leakage, reproduce comparisons, and assess whether results depend on compute or implementation choices.\"\n  },\n  \"assumptions\": [\n    \"The proposed benchmark is for supervised binary and multiclass classification with a fixed feature schema within each dataset.\",\n    \"Dataset documentation is sufficient to identify the prediction unit and, where relevant, grouping or time structure.\",\n    \"The supplied context does not establish the original paper's dataset choices, hyperparameters, or validation protocol; all choices here are recommendations.\"\n  ],\n  \"risks\": [\n    \"A public benchmark suite may not represent deployment settings, and related datasets can make cross-dataset uncertainty estimates too narrow.\",\n    \"Rare classes may prevent reliable stratification or leave some group-based or temporal folds without examples of a class.\",\n    \"Undocumented duplicates or features derived from future information can still cause leakage.\",\n    \"Rankings can change with preprocessing, tuning budgets, or compute constraints; parameter matching alone does not make models equally expensive.\"\n  ]\n}",
+            "type": "output_text"
+          }
+        ],
+        "id": "msg_08b7ad092c59c96f016b0df484bd8c87d2b8069ee5b18eba9c",
+        "phase": "final_answer",
+        "role": "assistant",
+        "status": "completed",
+        "type": "message"
+      }
+    ],
+    "parallel_tool_calls": true,
+    "presence_penalty": 0.0,
+    "previous_response_id": null,
+    "prompt_cache_key": null,
+    "prompt_cache_retention": "24h",
+    "reasoning": {
+      "context": "all_turns",
+      "effort": "low",
+      "mode": "standard",
+      "summary": null
+    },
+    "safety_identifier": null,
+    "service_tier": "default",
+    "status": "completed",
+    "store": false,
+    "temperature": 1.0,
+    "text": {
+      "format": {
+        "type": "json_object"
+      },
+      "verbosity": "medium"
+    },
+    "tool_choice": "auto",
+    "tool_usage": {
+      "image_gen": {
+        "input_tokens": 0,
+        "input_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 0
+        },
+        "output_tokens": 0,
+        "output_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 0
+        },
+        "total_tokens": 0
+      },
+      "web_search": {
+        "num_requests": 0
+      }
+    },
+    "tools": [],
+    "top_logprobs": 0,
+    "top_p": 1.0,
+    "truncation": "disabled",
+    "usage": {
+      "input_tokens": 532,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 1082,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1614
+    },
+    "user": null,
+    "metadata": {}
+  }
+}

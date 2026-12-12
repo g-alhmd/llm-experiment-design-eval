@@ -1,0 +1,217 @@
+{
+  "schema_version": "1.0",
+  "study_id": "cs5063_llm_experimental_design_v2",
+  "experiment_id": "P05__openai_gpt_6_luna__structured__r02",
+  "paper_id": "P05",
+  "input_status": "approved_for_generation",
+  "model_name": "openai_gpt_6_luna",
+  "provider": "openai",
+  "model_id_requested": "gpt-6-luna",
+  "prompt_condition": "structured",
+  "run_number": 2,
+  "generation_parameters": {
+    "temperature": null,
+    "response_format": "json_object",
+    "max_output_tokens": 1800,
+    "timeout_seconds": 120,
+    "max_retries": 2
+  },
+  "config_sha256": "16703829d70d36f2161e7e183fceb2311ac48d760837e53a0d78bfd3f6b15823",
+  "input_sha256": "f1ec3e001ac5171d52923b6dd6de21d2dcb7596a3dc773f6df7389fb39fc3940",
+  "prompt_sha256": "46429fb2f64e0af6f621e579631153ab0fe64856b8de4ad4e9c5295550bd3929",
+  "system_prompt": "You are a senior machine-learning researcher. Propose a scientifically defensible experimental design using only the supplied research context. Do not claim that an unstated published choice is known. State assumptions and avoid inventing evidence. Return only valid JSON matching the supplied schema.",
+  "user_prompt": "RESEARCH CONTEXT\npaper_id: P05\nresearch_problem: Improve accuracy and efficiency of tabular regression.\nmethod_context: An ensemble of feed-forward networks shares most weights while retaining member-specific parameters. Members are trained jointly and their continuous predictions are averaged.\n\nINSTRUCTIONS\nPropose an experimental setup by completing this ordered checklist:\n1. Recommend suitable datasets and justify suitability.\n2. Recommend baseline models and justify the comparison.\n3. Choose evaluation metrics and justify their fit to the task.\n4. Specify data splitting and validation while preventing leakage.\n5. Specify statistical methods, uncertainty, and repeated runs.\n6. Specify reproducibility requirements.\n7. List assumptions and risks.\n\nOUTPUT JSON SCHEMA\n{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"paper_id\":{\"type\":\"string\"},\"datasets\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"recommendations\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"justification\":{\"type\":\"string\"}},\"required\":[\"recommendations\",\"justification\"]},\"baselines\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"recommendations\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"justification\":{\"type\":\"string\"}},\"required\":[\"recommendations\",\"justification\"]},\"metrics\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"recommendations\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"justification\":{\"type\":\"string\"}},\"required\":[\"recommendations\",\"justification\"]},\"data_splitting\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"recommendations\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"justification\":{\"type\":\"string\"}},\"required\":[\"recommendations\",\"justification\"]},\"statistical_methods\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"recommendations\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"justification\":{\"type\":\"string\"}},\"required\":[\"recommendations\",\"justification\"]},\"reproducibility\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"recommendations\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"justification\":{\"type\":\"string\"}},\"required\":[\"recommendations\",\"justification\"]},\"assumptions\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"risks\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}}},\"required\":[\"paper_id\",\"datasets\",\"baselines\",\"metrics\",\"data_splitting\",\"statistical_methods\",\"reproducibility\",\"assumptions\",\"risks\"]}",
+  "started_at_utc": "2026-11-30T22:28:55.852894Z",
+  "attempts": [
+    {
+      "attempt": 1,
+      "started_at_utc": "2026-11-30T22:28:55.852906Z",
+      "status": "success"
+    }
+  ],
+  "status": "success",
+  "completed_at_utc": "2026-11-30T22:29:07.346520Z",
+  "provider_request_id": "resp_02e31f241b50975b016b0df8a7f3cc87d2b151c9d0675003c2",
+  "model_id_returned": "gpt-6-luna",
+  "latency_seconds": 11.4922,
+  "input_tokens": 558,
+  "output_tokens": 1291,
+  "estimated_cost_usd": 0.0007013,
+  "raw_text": "{\n  \"paper_id\": \"P05\",\n  \"datasets\": {\n    \"recommendations\": [\n      \"Use several public tabular regression datasets spanning different sample sizes, feature counts, and proportions of numerical and categorical features.\",\n      \"Include datasets with a range of target distributions and difficulty, and report dataset sizes and feature types before modeling.\",\n      \"Use only datasets for which the target, feature definitions, and licensing or access conditions can be documented.\"\n    ],\n    \"justification\": \"A varied collection tests whether the shared-weight ensemble's accuracy and efficiency generalize beyond one data regime. The supplied context does not identify particular datasets, so selection should be made and documented without implying that any dataset was used in the paper.\"\n  },\n  \"baselines\": {\n    \"recommendations\": [\n      \"A single feed-forward network with the same per-member architecture and training-data preprocessing.\",\n      \"An independently trained ensemble of feed-forward networks with the same number of members, architecture, prediction averaging, and comparable tuning budget.\",\n      \"The proposed jointly trained shared-weight ensemble, including a parameter-matched or compute-matched comparison where feasible.\",\n      \"A strong conventional tabular baseline, such as gradient-boosted decision trees, with tuning effort documented.\"\n    ],\n    \"justification\": \"The single network tests the benefit of ensembling; the independent ensemble isolates the effect of sharing weights; and the proposed method is the method under study. A conventional tabular model provides context beyond neural methods. Report parameter counts, training and inference cost, and tuning budgets so comparisons address both accuracy and efficiency.\"\n  },\n  \"metrics\": {\n    \"recommendations\": [\n      \"Root mean squared error (RMSE).\",\n      \"Mean absolute error (MAE).\",\n      \"Coefficient of determination (R-squared), reported as a supplementary metric.\",\n      \"Training time, inference time, and number of trainable parameters.\"\n    ],\n    \"justification\": \"RMSE emphasizes larger errors, while MAE is less sensitive to outliers; using both gives complementary views of regression accuracy. R-squared provides a scale-relative summary but should not replace error metrics. Timing and parameter counts are needed to assess the stated efficiency objective; specify timing hardware, batching, and measurement protocol.\"\n  },\n  \"data_splitting\": {\n    \"recommendations\": [\n      \"For each dataset, reserve a test set before model selection and use identical splits for all methods.\",\n      \"Use a validation set or training-only cross-validation for hyperparameter selection and early stopping; do not use test results to select models or settings.\",\n      \"Fit imputers, encoders, scalers, feature selection, and target transformations using training data only, then apply the fitted transformations to validation and test data.\",\n      \"Use a split strategy appropriate to the data-generating structure: grouped splits for repeated entities and chronological splits when prediction is temporal; otherwise use a documented random split.\",\n      \"Document any deduplication and ensure related observations cannot cross splits when that would cause leakage.\"\n    ],\n    \"justification\": \"A held-out test set estimates performance after model selection, while training-only preprocessing and structure-aware splits reduce leakage. Identical splits enable paired comparisons. The appropriate split cannot be determined from the supplied context and should follow the dataset's sampling design.\"\n  },\n  \"statistical_methods\": {\n    \"recommendations\": [\n      \"Repeat training across multiple prespecified random seeds for each method and split, using the same seed schedule where applicable.\",\n      \"Report per-dataset results and paired differences on common test cases, alongside means and uncertainty intervals across runs.\",\n      \"Use a paired bootstrap over test observations for uncertainty in within-split metric differences, and separately summarize variability across training seeds.\",\n      \"For aggregate comparisons across datasets, report per-dataset paired differences and use a dataset-level paired analysis; account for multiple comparisons if making several confirmatory claims.\",\n      \"Prespecify primary metrics and comparisons, and report effect sizes as well as uncertainty rather than relying only on significance tests.\"\n    ],\n    \"justification\": \"Repeated seeds quantify optimization variability, while paired test comparisons reduce noise from differing examples. Separating test-sample uncertainty from seed variability avoids treating either as the only source of uncertainty. Dataset-level inference is appropriate when conclusions are intended to generalize across datasets.\"\n  },\n  \"reproducibility\": {\n    \"recommendations\": [\n      \"Publish dataset names, versions, access dates, preprocessing details, split indices, and any exclusions.\",\n      \"Document model architecture, which parameters are shared or member-specific, ensemble size, initialization, optimizer, learning-rate schedule, stopping rule, and prediction averaging.\",\n      \"Report hyperparameter search spaces, selection procedure, compute budget, random seeds, software versions, hardware, and timing protocol.\",\n      \"Release code and configuration files, and provide scripts to reproduce preprocessing, training, evaluation, and statistical summaries where permitted.\",\n      \"Report both predictive performance and efficiency measurements under clearly specified conditions.\"\n    ],\n    \"justification\": \"These details make the shared-weight design and its accuracy-efficiency trade-offs auditable and reproducible. The supplied context does not specify implementation or training choices, so they must be recorded rather than inferred.\"\n  },\n  \"assumptions\": [\n    \"The intended task is supervised tabular regression with continuous targets.\",\n    \"The ensemble's prediction is the arithmetic mean of member predictions, as stated in the research context.\",\n    \"The method is intended to be compared on predictive accuracy and computational efficiency.\",\n    \"Dataset selection, preprocessing, architecture, and training details are not specified in the supplied context and must be chosen transparently.\"\n  ],\n  \"risks\": [\n    \"Results may depend strongly on dataset composition, split choice, feature preprocessing, and target scale.\",\n    \"A shared-weight ensemble may have fewer parameters but could require different compute or tuning budgets; efficiency comparisons can be misleading without matched protocols.\",\n    \"Repeated observations, entities, time dependence, or duplicate records may cause leakage under an inappropriate random split.\",\n    \"Hyperparameter search or early stopping that uses test information can inflate reported performance.\",\n    \"A small number of datasets or random seeds may yield unstable conclusions; uncertainty across both datasets and training runs should be shown.\",\n    \"Timing results may not transfer across hardware, batch sizes, software stacks, or implementation quality.\"\n  ]\n}",
+  "parsed_response": {
+    "paper_id": "P05",
+    "datasets": {
+      "recommendations": [
+        "Use several public tabular regression datasets spanning different sample sizes, feature counts, and proportions of numerical and categorical features.",
+        "Include datasets with a range of target distributions and difficulty, and report dataset sizes and feature types before modeling.",
+        "Use only datasets for which the target, feature definitions, and licensing or access conditions can be documented."
+      ],
+      "justification": "A varied collection tests whether the shared-weight ensemble's accuracy and efficiency generalize beyond one data regime. The supplied context does not identify particular datasets, so selection should be made and documented without implying that any dataset was used in the paper."
+    },
+    "baselines": {
+      "recommendations": [
+        "A single feed-forward network with the same per-member architecture and training-data preprocessing.",
+        "An independently trained ensemble of feed-forward networks with the same number of members, architecture, prediction averaging, and comparable tuning budget.",
+        "The proposed jointly trained shared-weight ensemble, including a parameter-matched or compute-matched comparison where feasible.",
+        "A strong conventional tabular baseline, such as gradient-boosted decision trees, with tuning effort documented."
+      ],
+      "justification": "The single network tests the benefit of ensembling; the independent ensemble isolates the effect of sharing weights; and the proposed method is the method under study. A conventional tabular model provides context beyond neural methods. Report parameter counts, training and inference cost, and tuning budgets so comparisons address both accuracy and efficiency."
+    },
+    "metrics": {
+      "recommendations": [
+        "Root mean squared error (RMSE).",
+        "Mean absolute error (MAE).",
+        "Coefficient of determination (R-squared), reported as a supplementary metric.",
+        "Training time, inference time, and number of trainable parameters."
+      ],
+      "justification": "RMSE emphasizes larger errors, while MAE is less sensitive to outliers; using both gives complementary views of regression accuracy. R-squared provides a scale-relative summary but should not replace error metrics. Timing and parameter counts are needed to assess the stated efficiency objective; specify timing hardware, batching, and measurement protocol."
+    },
+    "data_splitting": {
+      "recommendations": [
+        "For each dataset, reserve a test set before model selection and use identical splits for all methods.",
+        "Use a validation set or training-only cross-validation for hyperparameter selection and early stopping; do not use test results to select models or settings.",
+        "Fit imputers, encoders, scalers, feature selection, and target transformations using training data only, then apply the fitted transformations to validation and test data.",
+        "Use a split strategy appropriate to the data-generating structure: grouped splits for repeated entities and chronological splits when prediction is temporal; otherwise use a documented random split.",
+        "Document any deduplication and ensure related observations cannot cross splits when that would cause leakage."
+      ],
+      "justification": "A held-out test set estimates performance after model selection, while training-only preprocessing and structure-aware splits reduce leakage. Identical splits enable paired comparisons. The appropriate split cannot be determined from the supplied context and should follow the dataset's sampling design."
+    },
+    "statistical_methods": {
+      "recommendations": [
+        "Repeat training across multiple prespecified random seeds for each method and split, using the same seed schedule where applicable.",
+        "Report per-dataset results and paired differences on common test cases, alongside means and uncertainty intervals across runs.",
+        "Use a paired bootstrap over test observations for uncertainty in within-split metric differences, and separately summarize variability across training seeds.",
+        "For aggregate comparisons across datasets, report per-dataset paired differences and use a dataset-level paired analysis; account for multiple comparisons if making several confirmatory claims.",
+        "Prespecify primary metrics and comparisons, and report effect sizes as well as uncertainty rather than relying only on significance tests."
+      ],
+      "justification": "Repeated seeds quantify optimization variability, while paired test comparisons reduce noise from differing examples. Separating test-sample uncertainty from seed variability avoids treating either as the only source of uncertainty. Dataset-level inference is appropriate when conclusions are intended to generalize across datasets."
+    },
+    "reproducibility": {
+      "recommendations": [
+        "Publish dataset names, versions, access dates, preprocessing details, split indices, and any exclusions.",
+        "Document model architecture, which parameters are shared or member-specific, ensemble size, initialization, optimizer, learning-rate schedule, stopping rule, and prediction averaging.",
+        "Report hyperparameter search spaces, selection procedure, compute budget, random seeds, software versions, hardware, and timing protocol.",
+        "Release code and configuration files, and provide scripts to reproduce preprocessing, training, evaluation, and statistical summaries where permitted.",
+        "Report both predictive performance and efficiency measurements under clearly specified conditions."
+      ],
+      "justification": "These details make the shared-weight design and its accuracy-efficiency trade-offs auditable and reproducible. The supplied context does not specify implementation or training choices, so they must be recorded rather than inferred."
+    },
+    "assumptions": [
+      "The intended task is supervised tabular regression with continuous targets.",
+      "The ensemble's prediction is the arithmetic mean of member predictions, as stated in the research context.",
+      "The method is intended to be compared on predictive accuracy and computational efficiency.",
+      "Dataset selection, preprocessing, architecture, and training details are not specified in the supplied context and must be chosen transparently."
+    ],
+    "risks": [
+      "Results may depend strongly on dataset composition, split choice, feature preprocessing, and target scale.",
+      "A shared-weight ensemble may have fewer parameters but could require different compute or tuning budgets; efficiency comparisons can be misleading without matched protocols.",
+      "Repeated observations, entities, time dependence, or duplicate records may cause leakage under an inappropriate random split.",
+      "Hyperparameter search or early stopping that uses test information can inflate reported performance.",
+      "A small number of datasets or random seeds may yield unstable conclusions; uncertainty across both datasets and training runs should be shown.",
+      "Timing results may not transfer across hardware, batch sizes, software stacks, or implementation quality."
+    ]
+  },
+  "raw_provider_response": {
+    "access_programs": null,
+    "background": false,
+    "billing": {
+      "payer": "developer"
+    },
+    "completed_at": 1796077746,
+    "created_at": 1796077736,
+    "error": null,
+    "frequency_penalty": 0.0,
+    "id": "resp_02e31f241b50975b016b0df8a7f3cc87d2b151c9d0675003c2",
+    "image": {
+      "context_compression": "disabled"
+    },
+    "incomplete_details": null,
+    "input_transformations": [],
+    "instructions": null,
+    "max_output_tokens": 1800,
+    "max_tool_calls": null,
+    "model": "gpt-6-luna",
+    "moderation": null,
+    "object": "response",
+    "output": [
+      {
+        "content": [
+          {
+            "annotations": [],
+            "logprobs": [],
+            "text": "{\n  \"paper_id\": \"P05\",\n  \"datasets\": {\n    \"recommendations\": [\n      \"Use several public tabular regression datasets spanning different sample sizes, feature counts, and proportions of numerical and categorical features.\",\n      \"Include datasets with a range of target distributions and difficulty, and report dataset sizes and feature types before modeling.\",\n      \"Use only datasets for which the target, feature definitions, and licensing or access conditions can be documented.\"\n    ],\n    \"justification\": \"A varied collection tests whether the shared-weight ensemble's accuracy and efficiency generalize beyond one data regime. The supplied context does not identify particular datasets, so selection should be made and documented without implying that any dataset was used in the paper.\"\n  },\n  \"baselines\": {\n    \"recommendations\": [\n      \"A single feed-forward network with the same per-member architecture and training-data preprocessing.\",\n      \"An independently trained ensemble of feed-forward networks with the same number of members, architecture, prediction averaging, and comparable tuning budget.\",\n      \"The proposed jointly trained shared-weight ensemble, including a parameter-matched or compute-matched comparison where feasible.\",\n      \"A strong conventional tabular baseline, such as gradient-boosted decision trees, with tuning effort documented.\"\n    ],\n    \"justification\": \"The single network tests the benefit of ensembling; the independent ensemble isolates the effect of sharing weights; and the proposed method is the method under study. A conventional tabular model provides context beyond neural methods. Report parameter counts, training and inference cost, and tuning budgets so comparisons address both accuracy and efficiency.\"\n  },\n  \"metrics\": {\n    \"recommendations\": [\n      \"Root mean squared error (RMSE).\",\n      \"Mean absolute error (MAE).\",\n      \"Coefficient of determination (R-squared), reported as a supplementary metric.\",\n      \"Training time, inference time, and number of trainable parameters.\"\n    ],\n    \"justification\": \"RMSE emphasizes larger errors, while MAE is less sensitive to outliers; using both gives complementary views of regression accuracy. R-squared provides a scale-relative summary but should not replace error metrics. Timing and parameter counts are needed to assess the stated efficiency objective; specify timing hardware, batching, and measurement protocol.\"\n  },\n  \"data_splitting\": {\n    \"recommendations\": [\n      \"For each dataset, reserve a test set before model selection and use identical splits for all methods.\",\n      \"Use a validation set or training-only cross-validation for hyperparameter selection and early stopping; do not use test results to select models or settings.\",\n      \"Fit imputers, encoders, scalers, feature selection, and target transformations using training data only, then apply the fitted transformations to validation and test data.\",\n      \"Use a split strategy appropriate to the data-generating structure: grouped splits for repeated entities and chronological splits when prediction is temporal; otherwise use a documented random split.\",\n      \"Document any deduplication and ensure related observations cannot cross splits when that would cause leakage.\"\n    ],\n    \"justification\": \"A held-out test set estimates performance after model selection, while training-only preprocessing and structure-aware splits reduce leakage. Identical splits enable paired comparisons. The appropriate split cannot be determined from the supplied context and should follow the dataset's sampling design.\"\n  },\n  \"statistical_methods\": {\n    \"recommendations\": [\n      \"Repeat training across multiple prespecified random seeds for each method and split, using the same seed schedule where applicable.\",\n      \"Report per-dataset results and paired differences on common test cases, alongside means and uncertainty intervals across runs.\",\n      \"Use a paired bootstrap over test observations for uncertainty in within-split metric differences, and separately summarize variability across training seeds.\",\n      \"For aggregate comparisons across datasets, report per-dataset paired differences and use a dataset-level paired analysis; account for multiple comparisons if making several confirmatory claims.\",\n      \"Prespecify primary metrics and comparisons, and report effect sizes as well as uncertainty rather than relying only on significance tests.\"\n    ],\n    \"justification\": \"Repeated seeds quantify optimization variability, while paired test comparisons reduce noise from differing examples. Separating test-sample uncertainty from seed variability avoids treating either as the only source of uncertainty. Dataset-level inference is appropriate when conclusions are intended to generalize across datasets.\"\n  },\n  \"reproducibility\": {\n    \"recommendations\": [\n      \"Publish dataset names, versions, access dates, preprocessing details, split indices, and any exclusions.\",\n      \"Document model architecture, which parameters are shared or member-specific, ensemble size, initialization, optimizer, learning-rate schedule, stopping rule, and prediction averaging.\",\n      \"Report hyperparameter search spaces, selection procedure, compute budget, random seeds, software versions, hardware, and timing protocol.\",\n      \"Release code and configuration files, and provide scripts to reproduce preprocessing, training, evaluation, and statistical summaries where permitted.\",\n      \"Report both predictive performance and efficiency measurements under clearly specified conditions.\"\n    ],\n    \"justification\": \"These details make the shared-weight design and its accuracy-efficiency trade-offs auditable and reproducible. The supplied context does not specify implementation or training choices, so they must be recorded rather than inferred.\"\n  },\n  \"assumptions\": [\n    \"The intended task is supervised tabular regression with continuous targets.\",\n    \"The ensemble's prediction is the arithmetic mean of member predictions, as stated in the research context.\",\n    \"The method is intended to be compared on predictive accuracy and computational efficiency.\",\n    \"Dataset selection, preprocessing, architecture, and training details are not specified in the supplied context and must be chosen transparently.\"\n  ],\n  \"risks\": [\n    \"Results may depend strongly on dataset composition, split choice, feature preprocessing, and target scale.\",\n    \"A shared-weight ensemble may have fewer parameters but could require different compute or tuning budgets; efficiency comparisons can be misleading without matched protocols.\",\n    \"Repeated observations, entities, time dependence, or duplicate records may cause leakage under an inappropriate random split.\",\n    \"Hyperparameter search or early stopping that uses test information can inflate reported performance.\",\n    \"A small number of datasets or random seeds may yield unstable conclusions; uncertainty across both datasets and training runs should be shown.\",\n    \"Timing results may not transfer across hardware, batch sizes, software stacks, or implementation quality.\"\n  ]\n}",
+            "type": "output_text"
+          }
+        ],
+        "id": "msg_02e31f241b50975b016b0df8a85ee087d2aa4e0de2b6d1419e",
+        "phase": "final_answer",
+        "role": "assistant",
+        "status": "completed",
+        "type": "message"
+      }
+    ],
+    "parallel_tool_calls": true,
+    "presence_penalty": 0.0,
+    "previous_response_id": null,
+    "prompt_cache_key": null,
+    "prompt_cache_retention": "24h",
+    "reasoning": {
+      "context": "all_turns",
+      "effort": "low",
+      "mode": "standard",
+      "summary": null
+    },
+    "safety_identifier": null,
+    "service_tier": "default",
+    "status": "completed",
+    "store": false,
+    "temperature": 1.0,
+    "text": {
+      "format": {
+        "type": "json_object"
+      },
+      "verbosity": "medium"
+    },
+    "tool_choice": "auto",
+    "tool_usage": {
+      "image_gen": {
+        "input_tokens": 0,
+        "input_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 0
+        },
+        "output_tokens": 0,
+        "output_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 0
+        },
+        "total_tokens": 0
+      },
+      "web_search": {
+        "num_requests": 0
+      }
+    },
+    "tools": [],
+    "top_logprobs": 0,
+    "top_p": 0.98,
+    "truncation": "disabled",
+    "usage": {
+      "input_tokens": 558,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 1291,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1849
+    },
+    "user": null,
+    "metadata": {}
+  }
+}
