@@ -24,11 +24,8 @@ Optionally validate the raw generation records: `python -B -m generation.validat
 | `data/scores_all_72.csv` | Final score table (6 criteria, flags, model, prompt, run, word count, cost) |
 | `data/blind_key_recovered.json` | Blind ID -> experiment ID (recovered by text matching; checked against paper IDs) |
 | `scoring/` | Score sheet with a one-sentence reason for each of the 62 scored designs |
-| `docs/` | Rubric v1.0, scoring review notes (borderline decisions) |
 | `src/` | Analysis scripts |
 | `results/`, `figures/` | Generated tables and figures |
-| `report/` | LaTeX source and PDF of the paper |
-| `slides/` | Talk slides (.pptx) and build script |
 
 ## Important notes
 - To regenerate model outputs you need an OpenAI key in `OPENAI_API_KEY` and the original runner (not included); the raw outputs are saved, so scoring and statistics can be checked without it.
