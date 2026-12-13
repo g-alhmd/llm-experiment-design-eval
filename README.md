@@ -34,9 +34,7 @@ Bootstrap seeds are fixed in the scripts (20261211, 7, 20261213).
 | `data/human_subset_key.csv` | The 12 designs for human rating (raters should not open `data/`) |
 | `scoring/llm_draft/` | LLM-drafted scores and reasons for all 72 (10 worked examples + 62) |
 | `scoring/human_ratings/` | Instructions, the 12 designs and blank sheets for human raters |
-| `docs/` | Rubric v1.0 and scoring guide (the guide describes the original plan; this README describes what was done) |
 | `src/`, `results/`, `figures/` | Scripts and their outputs |
-| `report/`, `slides/` | Paper (LaTeX and PDF) and talk slides |
 
 Running the generation again would need an OpenAI key and the original runner, which is not included.
 No API keys or passwords are stored.
