@@ -23,7 +23,7 @@ FLAGS = ['contamination_flag', 'hallucination_flag']
 def choose_subset():
     """One matched basic/structured pair per paper (3 per model), excluding the worked examples."""
     df = pd.read_csv(ROOT / 'data/scores_all_72.csv')
-    sheet = pd.read_csv(ROOT / 'scoring/llm_draft/llm_drafted_scores_all_72.csv')
+    sheet = pd.read_csv(ROOT / 'scoring/llm_judge/llm_judge_scores_all_72.csv')
     worked = set(sheet.loc[sheet.source == 'worked_example', 'blind_id'])
     df[['paper', 'model', 'prompt', 'run']] = df.experiment_id.str.split('__', expand=True)
     rng = random.Random(SEED)

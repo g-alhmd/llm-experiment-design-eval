@@ -8,8 +8,8 @@ into them: the ratings are only meaningful if they are your own.
 2. Take one sheet: `rating_sheet_rater_A.xlsx` or `rating_sheet_rater_B.xlsx`.
 3. Read `designs_to_rate.docx` and score H01-H12 in the `ratings` tab (0/1/2; flags 0/1).
 4. In the `rater` tab, enter your name, the date and `yes` if you scored alone, without AI tools and
-   without seeing any other scores. If you have already seen the draft scores, ask someone who has not.
-5. Do not discuss the designs until both sheets are saved. Do not open `data/` or `scoring/llm_draft/`.
+   without seeing any other scores. If you have already seen the LLM-judge scores, ask someone who has not.
+5. Do not discuss the designs until both sheets are saved. Do not open `data/` or `scoring/llm_judge/`.
 
 ## Then
 ```bash

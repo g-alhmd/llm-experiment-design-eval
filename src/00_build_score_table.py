@@ -1,4 +1,4 @@
-"""Rebuild data/scores_all_72.csv from the drafted score sheet, the blind key and the run manifest.
+"""Rebuild data/scores_all_72.csv from the LLM-judge score sheet, the blind key and the run manifest.
 
 Run: python -I src/00_build_score_table.py
 Exits with an error if the score columns differ from the committed table.
@@ -12,7 +12,7 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[1]
 CRIT = ['datasets', 'baselines', 'metrics', 'data_split', 'statistics', 'reproducibility']
 
-sheet = pd.read_csv(ROOT / 'scoring/llm_draft/llm_drafted_scores_all_72.csv')
+sheet = pd.read_csv(ROOT / 'scoring/llm_judge/llm_judge_scores_all_72.csv')
 key = json.loads((ROOT / 'data/blind_key_recovered.json').read_text())
 committed = pd.read_csv(ROOT / 'data/scores_all_72.csv')
 
@@ -33,4 +33,4 @@ old = committed.set_index('blind_id').sort_index()
 cols = ['experiment_id', *CRIT, 'total', 'contamination', 'hallucination']
 if len(built) != 72 or not (built[cols] == old[cols]).all().all():
     sys.exit('MISMATCH between the score sheet and data/scores_all_72.csv')
-print('OK: 72 designs; score table matches the drafted sheet, blind key and raw outputs.')
+print('OK: 72 designs; score table matches the LLM-judge sheet, blind key and raw outputs.')

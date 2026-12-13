@@ -1,4 +1,4 @@
-"""Agreement between independent human raters, and between each human and the LLM-drafted scores.
+"""Agreement between independent human raters, and between each human and the LLM-judge scores.
 
 Run: python -I src/03_interrater_agreement.py
 Reads every scoring/human_ratings/rating_sheet_*.xlsx. A sheet is used only if it is completely
@@ -88,6 +88,7 @@ def fmt(x):
 
 
 def write_tex(macros):
+    (ROOT / 'report').mkdir(exist_ok=True)
     text = '% Written by src/03_interrater_agreement.py. Do not edit by hand.\n'
     text += ''.join(f'\\newcommand{{\\{k}}}{{{v}}}\n' for k, v in macros.items())
     (ROOT / 'report/generated_agreement.tex').write_text(text)
@@ -114,25 +115,25 @@ def main():
 
     if not humans:
         write_tex(dict(
-            HumanAbstract='Because our scores are based on one rating pass drafted with LLM assistance, we report '
+            HumanAbstract='Because our scores are based on one scoring pass by a large language model (LLM) judge, we report '
                           'them as provisional and discuss this limitation.',
             HumanResults='No second-rater data were available when this paper was written, so inter-rater '
                          'agreement is not reported (see Limitations).',
-            HumanLimitation=r'Scores are based on one rating pass which was drafted with the support of an LLM and '
+            HumanLimitation=r'Scores are based on one pass of an LLM judge and '
                             r'not yet double-scored by independent humans; agreement (Cohen\textquotesingle s '
                             r'$\kappa$, weighted $\kappa$) can only be calculated when the second-rater sheets '
                             r'are available. We therefore treat all scores as provisional.'))
         print('No completed human sheets: report says the human check is pending.')
         return
 
-    draft_all = pd.read_csv(ROOT / 'data/scores_all_72.csv').set_index('blind_id')
-    draft = draft_all.loc[key.set_index('rating_id').loc[ids].blind_id]
-    draft.index = ids
-    draft = draft.rename(columns={'contamination': 'contamination_flag', 'hallucination': 'hallucination_flag'})
+    judge_all = pd.read_csv(ROOT / 'data/scores_all_72.csv').set_index('blind_id')
+    judge = judge_all.loc[key.set_index('rating_id').loc[ids].blind_id]
+    judge.index = ids
+    judge = judge.rename(columns={'contamination': 'contamination_flag', 'hallucination': 'hallucination_flag'})
 
     out, table = dict(raters=list(humans), n_designs=len(ids), comparisons={}), []
     pairs = [(a, humans[a], b, humans[b]) for a, b in combinations(humans, 2)]
-    pairs += [(a, humans[a], 'LLM draft', draft) for a in humans]
+    pairs += [(a, humans[a], 'LLM judge', judge) for a in humans]
     for na, a, nb, b in pairs:
         rows, mad = compare(a, b)
         out['comparisons'][f'{na} vs {nb}'] = dict(criteria=rows, mean_abs_total_difference=mad)
@@ -145,7 +146,7 @@ def main():
     names = list(out['comparisons'])
     short = []
     for na, _, nb, _ in pairs:
-        short.append(tex_escape(f"{na.split()[0]} vs {nb.split()[0] if nb != 'LLM draft' else 'LLM'}"))
+        short.append(tex_escape(f"{na.split()[0]} vs {nb.split()[0] if nb != 'LLM judge' else 'LLM'}"))
     lines = []
     for i, c in enumerate(CRIT + ['all six pooled']):
         cells = [out['comparisons'][n]['criteria'][i] for n in names]
@@ -162,13 +163,13 @@ def main():
     effect_text = (f"On the {effect['n_pairs']} matched pairs, the human-scored structured minus basic difference was "
                    f"{effect['mean']:+.2f} points (bootstrap 95\\% CI [{effect['lo']:.2f}, {effect['hi']:.2f}]; "
                    f"{effect['wins']} wins, {effect['ties']} ties, {effect['losses']} losses).")
-    kind = 'between humans and against the LLM draft' if len(humans) > 1 else 'against the LLM draft only'
+    kind = 'between humans and against the LLM judge' if len(humans) > 1 else 'against the LLM judge only'
     write_tex(dict(
         HumanAbstract=f'{len(humans)} human rater(s) independently scored {len(ids)} of the designs '
-                      f'(pooled agreement {pooled}); the other scores rest on the LLM draft.',
+                      f'(pooled agreement {pooled}); the other scores rest on the LLM judge.',
         HumanResults=f'{who} scored {len(ids)} designs independently with rubric v1.0, giving agreement {kind}. '
                      + effect_text + table_tex,
-        HumanLimitation=f'Humans scored only {len(ids)} of 72 designs, so the other scores rest on the LLM draft; '
+        HumanLimitation=f'Humans scored only {len(ids)} of 72 designs, so the other scores rest on the LLM judge; '
                         'six pairs give a wide interval, and criteria with little variation make $\\kappa$ unstable.'
                         + (' With one human rater, human--human reliability is unknown.' if len(humans) == 1 else '')))
     print(pd.DataFrame(table).to_string(index=False))
