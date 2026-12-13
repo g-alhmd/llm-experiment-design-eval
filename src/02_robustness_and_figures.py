@@ -1,4 +1,4 @@
-"""Robustness checks + figures. Run after analyze.py: python -I src/robustness_and_figures.py"""
+"""Robustness checks + figures. Run after 01_analyze.py: python -I src/02_robustness_and_figures.py"""
 import numpy as np, pandas as pd, json
 import statsmodels.formula.api as smf
 import matplotlib; matplotlib.use('Agg')
@@ -59,11 +59,18 @@ for i,pr in enumerate(['basic','structured']):
         vals.append(g.mean());err.append([g.mean()-bs[0],bs[1]-g.mean()])
     xx=np.arange(6)+(i-0.5)*0.38
     ax.bar(xx,vals,0.36,color=col[pr],yerr=np.array(err).T,capsize=2,error_kw={'lw':.8},label=pr)
-ax.set_xticks(range(6));ax.set_xticklabels(names,rotation=30,ha='right');ax.set_ylim(0,2.15);ax.set_ylabel('Mean criterion score (0-2)')
-ax.legend(frameon=False,fontsize=8,loc='lower left',ncol=2);ax.spines[['top','right']].set_visible(False);plt.tight_layout();plt.savefig('figures/fig_criteria_by_prompt.pdf');plt.savefig('figures/fig_criteria_by_prompt.png',dpi=300);plt.close()
+ax.set_xticks(range(6));ax.set_xticklabels(names,rotation=30,ha='right');ax.set_ylim(0,2.45);ax.set_yticks([0,0.5,1,1.5,2]);ax.set_ylabel('Mean criterion score (0-2)')
+ax.legend(frameon=False,fontsize=8,loc='upper left',ncol=2);ax.spines[['top','right']].set_visible(False);plt.tight_layout();plt.savefig('figures/fig_criteria_by_prompt.pdf');plt.savefig('figures/fig_criteria_by_prompt.png',dpi=300);plt.close()
 # Fig3 (slides): per-paper means by prompt
 fig,ax=plt.subplots(figsize=(5,2.6))
 g=df.groupby(['paper_id','prompt']).total.mean().unstack()
 for i,pr in enumerate(['basic','structured']):
     ax.bar(np.arange(6)+(i-.5)*.38,g[pr],.36,color=col[pr],label=pr)
 ax.set_xticks(range(6));ax.set_xticklabels(g.index);ax.set_ylim(7,12.3);ax.set_ylabel('Mean score (0-12)');ax.legend(frameon=False,fontsize=8,ncol=2,loc='upper left');ax.spines[['top','right']].set_visible(False);plt.tight_layout();plt.savefig('figures/fig_paper_by_prompt.png',dpi=300);plt.close()
+
+# ---- Leave-one-paper-out check on the prompt effect
+p=df.pivot_table(index=['paper_id','model_short','run'],columns='prompt',values='total');d=p.structured-p.basic
+loo={k:float(d[d.index.get_level_values('paper_id')!=k].mean()) for k in sorted(df.paper_id.unique())}
+res['leave_one_paper_out']=loo
+json.dump(res,open('results/robustness.json','w'),indent=1,default=float)
+print('leave-one-paper-out:',{k:round(v,2) for k,v in loo.items()})

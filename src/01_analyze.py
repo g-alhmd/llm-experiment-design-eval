@@ -1,4 +1,4 @@
-"""Analysis of scored designs. Run: python -I src/analyze.py  (reads data/scores_all_72.csv)"""
+"""Analysis of scored designs. Run: python -I src/01_analyze.py  (reads data/scores_all_72.csv)"""
 import numpy as np, pandas as pd, json
 from scipy import stats
 rng=np.random.default_rng(20261211)
