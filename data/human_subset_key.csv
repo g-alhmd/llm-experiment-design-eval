@@ -1,0 +1,13 @@
+rating_id,blind_id,experiment_id
+H01,X019,P03__openai_gpt_6_luna__structured__r01
+H02,X035,P04__openai_gpt_6_2_sol__structured__r02
+H03,X066,P02__openai_gpt_6_luna__structured__r01
+H04,X003,P02__openai_gpt_6_luna__basic__r01
+H05,X037,P06__openai_gpt_6_2_sol__structured__r02
+H06,X029,P03__openai_gpt_6_luna__basic__r01
+H07,X060,P04__openai_gpt_6_2_sol__basic__r02
+H08,X010,P05__openai_gpt_6_luna__basic__r01
+H09,X054,P06__openai_gpt_6_2_sol__basic__r02
+H10,X015,P01__openai_gpt_6_2_sol__structured__r03
+H11,X067,P01__openai_gpt_6_2_sol__basic__r03
+H12,X042,P05__openai_gpt_6_luna__structured__r01

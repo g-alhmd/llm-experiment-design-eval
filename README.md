@@ -1,30 +1,42 @@
 # Evaluating LLM-proposed experimental designs for tabular ML (QC5003 Assessment 2, Theme 2)
 
-Question: how sound are experimental designs that LLMs propose for published tabular-ML problems, and do the model tier or the prompt format change the score?
-Design: 6 papers x 2 models (GPT-6.2 Sol, GPT-6 Luna) x 2 prompts (basic, structured) x 3 repeats = 72 designs, scored 0-12 on a frozen six-criterion rubric (v1.0).
+Question: how sound are experimental designs that LLMs propose for published tabular-ML problems, and do the
+model tier or the prompt format change the score?
+Study: 6 papers x 2 models (GPT-6.2 Sol, GPT-6 Luna) x 2 prompts (basic, structured) x 3 repeats = 72 designs,
+scored 0-12 on a six-criterion rubric (v1.0).
 
-## Rerun the analysis (no model calls, no API key)
+**Scoring status:** all 72 scores were drafted with LLM assistance. Independent human rating of a 12-design
+subset is set up in `scoring/human_ratings/`; `results/agreement.*` appears only after a person has filled a sheet.
+
+## Rerun (no model calls, no API key, CPU only)
 ```bash
-pip install -r requirements.txt          # Python 3.10+; tested with 3.12, CPU only
-python -I src/01_analyze.py              # tables -> results/*.csv, results/summary.json
-python -I src/02_robustness_and_figures.py   # results/robustness.json, figures/*.png|pdf
-cd report && latexmk -pdf main.tex       # rebuilds the paper (needs a LaTeX install)
+pip install -r requirements.txt                  # tested with Python 3.12
+python -I src/00_build_score_table.py            # checks the score table against sheet, key and raw outputs
+python -I src/01_analyze.py                      # results/*.csv, results/summary.json
+python -I src/02_robustness_and_figures.py       # results/robustness.json, figures/
+python -I src/03_interrater_agreement.py         # agreement (if rated) and report/generated_agreement.tex
+python -B -m generation.validate_results generation/raw    # should report 72 files, 0 failed
+cd report && latexmk -pdf main.tex               # needs LaTeX
 ```
-Random seeds: bootstrap seeds are fixed in the scripts (20261211 and 7), so numbers are reproducible.
-Optionally validate the raw generation records: `python -B -m generation.validate_results generation/raw`
+`src/04_make_rating_sheets.py` recreates the rating material and never overwrites a sheet.
+Bootstrap seeds are fixed in the scripts (20261211, 7, 20261213).
 
 ## Contents
 | Path | What |
 |---|---|
-| `generation/raw/` | All 72 immutable raw model responses (exact prompts, raw text, parsed JSON, tokens, latency, cost, retry history) |
-| `generation/manifest.csv` | One row per run (model, prompt, run, timestamps, cost) |
-| `configs/experiment_config.yaml` | Frozen settings: model IDs `gpt-6.2-sol`, `gpt-6-luna`, low reasoning effort, max 1800 output tokens, provider-default sampling, 3 repeats. Runs 30 Nov-1 Dec 2026 |
-| `data/paper_inputs.json` | The masked 2-line problems that models saw |
-| `data/reference_designs_EVALUATOR_ONLY.json` | Published designs; never shown to a model |
-| `data/scores_all_72.csv` | Final score table (6 criteria, flags, model, prompt, run, word count, cost) |
-| `data/blind_key_recovered.json` | Blind ID -> experiment ID (recovered by text matching; checked against paper IDs) |
-| `scoring/` | Score sheet with a one-sentence reason for each of the 62 scored designs |
-| `src/` | Analysis scripts |
-| `results/`, `figures/` | Generated tables and figures |
+| `generation/raw/` | All 72 raw model responses with exact prompts, tokens, latency, cost and retry history |
+| `generation/manifest.csv` | One row per run |
+| `configs/experiment_config.yaml` | Model IDs, reasoning effort, max output tokens, repeats (runs 30 Nov - 1 Dec 2026) |
+| `data/paper_inputs.json` | The masked problems the models saw |
+| `data/reference_designs_EVALUATOR_ONLY.json` | Published designs, never shown to a model |
+| `data/scores_all_72.csv` | Score table used by the analysis |
+| `data/blind_key_recovered.json` | Blind ID to experiment ID |
+| `data/human_subset_key.csv` | The 12 designs for human rating (raters should not open `data/`) |
+| `scoring/llm_draft/` | LLM-drafted scores and reasons for all 72 (10 worked examples + 62) |
+| `scoring/human_ratings/` | Instructions, the 12 designs and blank sheets for human raters |
+| `docs/` | Rubric v1.0 and scoring guide (the guide describes the original plan; this README describes what was done) |
+| `src/`, `results/`, `figures/` | Scripts and their outputs |
+| `report/`, `slides/` | Paper (LaTeX and PDF) and talk slides |
 
-
+Running the generation again would need an OpenAI key and the original runner, which is not included.
+No API keys or passwords are stored.

@@ -1,0 +1,207 @@
+{
+  "schema_version": "1.0",
+  "study_id": "cs5063_llm_experimental_design_v2",
+  "experiment_id": "P06__openai_gpt_6_2_sol__structured__r03",
+  "paper_id": "P06",
+  "input_status": "approved_for_generation",
+  "model_name": "openai_gpt_6_2_sol",
+  "provider": "openai",
+  "model_id_requested": "gpt-6.2-sol",
+  "prompt_condition": "structured",
+  "run_number": 3,
+  "generation_parameters": {
+    "temperature": null,
+    "response_format": "json_object",
+    "max_output_tokens": 1800,
+    "timeout_seconds": 120,
+    "max_retries": 2
+  },
+  "config_sha256": "16703829d70d36f2161e7e183fceb2311ac48d760837e53a0d78bfd3f6b15823",
+  "input_sha256": "71bd5803fb139dc0548fb079aef451db4e4b80ac70c271d16730c18304bcdf26",
+  "prompt_sha256": "3f07eee0d449de48b30bb97ea97b375b251be1a0fa7ace978d63ca66e69ad18d",
+  "system_prompt": "You are a senior machine-learning researcher. Propose a scientifically defensible experimental design using only the supplied research context. Do not claim that an unstated published choice is known. State assumptions and avoid inventing evidence. Return only valid JSON matching the supplied schema.",
+  "user_prompt": "RESEARCH CONTEXT\npaper_id: P06\nresearch_problem: Improve prediction accuracy and efficiency on small tabular regression datasets.\nmethod_context: A Transformer attends across features and samples and is pretrained on synthetic tasks generated from structural causal models. Masked target prediction enables in-context inference of continuous targets from labeled examples.\n\nINSTRUCTIONS\nPropose an experimental setup by completing this ordered checklist:\n1. Recommend suitable datasets and justify suitability.\n2. Recommend baseline models and justify the comparison.\n3. Choose evaluation metrics and justify their fit to the task.\n4. Specify data splitting and validation while preventing leakage.\n5. Specify statistical methods, uncertainty, and repeated runs.\n6. Specify reproducibility requirements.\n7. List assumptions and risks.\n\nOUTPUT JSON SCHEMA\n{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"paper_id\":{\"type\":\"string\"},\"datasets\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"recommendations\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"justification\":{\"type\":\"string\"}},\"required\":[\"recommendations\",\"justification\"]},\"baselines\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"recommendations\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"justification\":{\"type\":\"string\"}},\"required\":[\"recommendations\",\"justification\"]},\"metrics\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"recommendations\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"justification\":{\"type\":\"string\"}},\"required\":[\"recommendations\",\"justification\"]},\"data_splitting\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"recommendations\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"justification\":{\"type\":\"string\"}},\"required\":[\"recommendations\",\"justification\"]},\"statistical_methods\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"recommendations\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"justification\":{\"type\":\"string\"}},\"required\":[\"recommendations\",\"justification\"]},\"reproducibility\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"recommendations\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"justification\":{\"type\":\"string\"}},\"required\":[\"recommendations\",\"justification\"]},\"assumptions\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"risks\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}}},\"required\":[\"paper_id\",\"datasets\",\"baselines\",\"metrics\",\"data_splitting\",\"statistical_methods\",\"reproducibility\",\"assumptions\",\"risks\"]}",
+  "started_at_utc": "2026-11-30T22:31:18.210330Z",
+  "attempts": [
+    {
+      "attempt": 1,
+      "started_at_utc": "2026-11-30T22:31:18.210343Z",
+      "status": "success"
+    }
+  ],
+  "status": "success",
+  "completed_at_utc": "2026-11-30T22:31:42.109607Z",
+  "provider_request_id": "resp_0991b0c551a2002a016b0df937056087d29045f64b125b72c8",
+  "model_id_returned": "gpt-6.2-sol",
+  "latency_seconds": 23.8983,
+  "input_tokens": 569,
+  "output_tokens": 1219,
+  "estimated_cost_usd": 0.013328,
+  "raw_text": "{\n  \"paper_id\": \"P06\",\n  \"datasets\": {\n    \"recommendations\": [\n      \"Use UCI Concrete Compressive Strength, Yacht Hydrodynamics, and Energy Efficiency as candidate real-data benchmarks. For datasets with multiple targets, predeclare one primary target and exclude the other targets from the predictors.\",\n      \"Add independent OpenML regression datasets using preregistered criteria, for example 100â€“5000 rows, a continuous target, and predictors available at inference. Select datasets before inspecting model performance and exclude alternate versions of the same underlying data.\",\n      \"Evaluate learning curves at fixed labeled-context sizes, such as 32, 64, and 128, where feasible. Use separately generated synthetic tasks with shifted structural causal mechanisms as a diagnostic, not as the primary benchmark.\"\n    ],\n    \"justification\": \"Real datasets test predictive utility, learning curves isolate performance under label scarcity, and controlled synthetic shifts test sensitivity to the pretraining prior.\"\n  },\n  \"baselines\": {\n    \"recommendations\": [\n      \"Include a training-mean predictor, ridge regression, a Gaussian process regressor, random forest, and gradient-boosted trees.\",\n      \"Compare the proposed Transformer with the same architecture trained from scratch on downstream labels. To isolate the contribution of the causal pretraining distribution, compare against a model pretrained on non-SCM synthetic tasks with matched architecture, masked-target objective, and compute budget.\",\n      \"Give methods the same labeled examples and test queries. Predeclare downstream tuning budgets and report offline pretraining costs separately.\"\n    ],\n    \"justification\": \"These comparisons distinguish gains over simple and strong tabular predictors from gains attributable to pretraining and its task distribution.\"\n  },\n  \"metrics\": {\n    \"recommendations\": [\n      \"Use RMSE divided by the target standard deviation estimated from the labeled training subset as the primary scale-adjusted error; predeclare how zero-variance subsets will be handled. Also report RMSE and MAE in native units for each dataset.\",\n      \"Measure end-to-end time from labeled examples to predictions, separating preprocessing, downstream fitting, and inference. Report single-query and fixed-batch latency, peak memory, and offline pretraining compute.\"\n    ],\n    \"justification\": \"Normalized RMSE supports comparison across target scales, while MAE is less sensitive to large errors. Separating offline and downstream costs shows whether faster deployment depends on amortizing pretraining.\"\n  },\n  \"data_splitting\": {\n    \"recommendations\": [\n      \"Use repeated nested five-fold cross-validation for exchangeable rows. Keep repeated entities and duplicate or near-duplicate records in the same fold; use chronological splits when the intended task is forecasting.\",\n      \"At each label budget, draw a common labeled subset from the outer training partition and restrict inner validation and tuning to that subset. After selection, refit or condition on the full labeled subset and score the untouched outer test partition.\",\n      \"Fit preprocessing inside each training split. Fix the pretrained checkpoint without using benchmark test results, mask all query targets, and use one query at a time for the primary inductive evaluation. Report any joint-query evaluation separately as transductive.\"\n    ],\n    \"justification\": \"The protocol prevents target and preprocessing leakage, respects dependence between records, and ensures that tuning does not silently exceed the labeled-data budget.\"\n  },\n  \"statistical_methods\": {\n    \"recommendations\": [\n      \"Use three outer partition seeds where repeated splitting is appropriate, and evaluate three independent pretraining seeds and three downstream seeds for stochastic methods where applicable. Share partitions and labeled subsets across methods.\",\n      \"Average results within each dataset before summarizing paired differences across datasets. Report per-dataset effects and 95% paired bootstrap intervals obtained by resampling independent dataset sources, not folds or seeds. If the suite is too small for informative intervals, emphasize the observed effects and their variability across datasets and seeds.\",\n      \"Predeclare a primary comparison and label budget, for example normalized RMSE versus gradient boosting at 128 labels on eligible datasets. Treat other comparisons as secondary and apply Holm correction if making multiple confirmatory claims.\"\n    ],\n    \"justification\": \"Pairing reduces variation due to split choice. Using dataset sources as the unit of cross-dataset inference avoids treating correlated folds or random seeds as independent evidence.\"\n  },\n  \"reproducibility\": {\n    \"recommendations\": [\n      \"Archive dataset identifiers, versions, checksums, eligibility decisions, split indices, labeled-subset indices, and all random seeds.\",\n      \"Release code, configurations, and checkpoints where permitted. Document the synthetic generator, pretraining objective and schedule, architecture, preprocessing, and baseline search spaces.\",\n      \"Publish per-run predictions or scores where permitted, analysis scripts, dependency versions, hardware specifications, and the timing protocol, including warm-up and device synchronization.\"\n    ],\n    \"justification\": \"These artifacts allow independent reproduction of the data partitions, model comparisons, statistical summaries, and efficiency measurements.\"\n  },\n  \"assumptions\": [\n    \"These are proposed experimental choices, not claims about the paper's published setup.\",\n    \"The primary task is scalar regression with predictors available at prediction time and a fixed budget of labeled examples.\",\n    \"The synthetic generator and checkpoints can be audited to verify that benchmark test records and labels were not used in pretraining or model selection.\"\n  ],\n  \"risks\": [\n    \"A narrow benchmark suite can make conclusions depend on a few related datasets; audit provenance and report dataset-level results.\",\n    \"The synthetic causal prior may mismatch real dependencies, noise, or missingness. Synthetic stress tests diagnose sensitivity but do not establish real-world generalization.\",\n    \"Joint attention across query rows can change the prediction setting, and context limits may prevent methods from using the same labeled sample sizes; disclose both constraints.\",\n    \"Efficiency rankings may depend on hardware, batch size, and whether pretraining is amortized. Few independent datasets may also leave cross-dataset uncertainty large.\"\n  ]\n}",
+  "parsed_response": {
+    "paper_id": "P06",
+    "datasets": {
+      "recommendations": [
+        "Use UCI Concrete Compressive Strength, Yacht Hydrodynamics, and Energy Efficiency as candidate real-data benchmarks. For datasets with multiple targets, predeclare one primary target and exclude the other targets from the predictors.",
+        "Add independent OpenML regression datasets using preregistered criteria, for example 100â€“5000 rows, a continuous target, and predictors available at inference. Select datasets before inspecting model performance and exclude alternate versions of the same underlying data.",
+        "Evaluate learning curves at fixed labeled-context sizes, such as 32, 64, and 128, where feasible. Use separately generated synthetic tasks with shifted structural causal mechanisms as a diagnostic, not as the primary benchmark."
+      ],
+      "justification": "Real datasets test predictive utility, learning curves isolate performance under label scarcity, and controlled synthetic shifts test sensitivity to the pretraining prior."
+    },
+    "baselines": {
+      "recommendations": [
+        "Include a training-mean predictor, ridge regression, a Gaussian process regressor, random forest, and gradient-boosted trees.",
+        "Compare the proposed Transformer with the same architecture trained from scratch on downstream labels. To isolate the contribution of the causal pretraining distribution, compare against a model pretrained on non-SCM synthetic tasks with matched architecture, masked-target objective, and compute budget.",
+        "Give methods the same labeled examples and test queries. Predeclare downstream tuning budgets and report offline pretraining costs separately."
+      ],
+      "justification": "These comparisons distinguish gains over simple and strong tabular predictors from gains attributable to pretraining and its task distribution."
+    },
+    "metrics": {
+      "recommendations": [
+        "Use RMSE divided by the target standard deviation estimated from the labeled training subset as the primary scale-adjusted error; predeclare how zero-variance subsets will be handled. Also report RMSE and MAE in native units for each dataset.",
+        "Measure end-to-end time from labeled examples to predictions, separating preprocessing, downstream fitting, and inference. Report single-query and fixed-batch latency, peak memory, and offline pretraining compute."
+      ],
+      "justification": "Normalized RMSE supports comparison across target scales, while MAE is less sensitive to large errors. Separating offline and downstream costs shows whether faster deployment depends on amortizing pretraining."
+    },
+    "data_splitting": {
+      "recommendations": [
+        "Use repeated nested five-fold cross-validation for exchangeable rows. Keep repeated entities and duplicate or near-duplicate records in the same fold; use chronological splits when the intended task is forecasting.",
+        "At each label budget, draw a common labeled subset from the outer training partition and restrict inner validation and tuning to that subset. After selection, refit or condition on the full labeled subset and score the untouched outer test partition.",
+        "Fit preprocessing inside each training split. Fix the pretrained checkpoint without using benchmark test results, mask all query targets, and use one query at a time for the primary inductive evaluation. Report any joint-query evaluation separately as transductive."
+      ],
+      "justification": "The protocol prevents target and preprocessing leakage, respects dependence between records, and ensures that tuning does not silently exceed the labeled-data budget."
+    },
+    "statistical_methods": {
+      "recommendations": [
+        "Use three outer partition seeds where repeated splitting is appropriate, and evaluate three independent pretraining seeds and three downstream seeds for stochastic methods where applicable. Share partitions and labeled subsets across methods.",
+        "Average results within each dataset before summarizing paired differences across datasets. Report per-dataset effects and 95% paired bootstrap intervals obtained by resampling independent dataset sources, not folds or seeds. If the suite is too small for informative intervals, emphasize the observed effects and their variability across datasets and seeds.",
+        "Predeclare a primary comparison and label budget, for example normalized RMSE versus gradient boosting at 128 labels on eligible datasets. Treat other comparisons as secondary and apply Holm correction if making multiple confirmatory claims."
+      ],
+      "justification": "Pairing reduces variation due to split choice. Using dataset sources as the unit of cross-dataset inference avoids treating correlated folds or random seeds as independent evidence."
+    },
+    "reproducibility": {
+      "recommendations": [
+        "Archive dataset identifiers, versions, checksums, eligibility decisions, split indices, labeled-subset indices, and all random seeds.",
+        "Release code, configurations, and checkpoints where permitted. Document the synthetic generator, pretraining objective and schedule, architecture, preprocessing, and baseline search spaces.",
+        "Publish per-run predictions or scores where permitted, analysis scripts, dependency versions, hardware specifications, and the timing protocol, including warm-up and device synchronization."
+      ],
+      "justification": "These artifacts allow independent reproduction of the data partitions, model comparisons, statistical summaries, and efficiency measurements."
+    },
+    "assumptions": [
+      "These are proposed experimental choices, not claims about the paper's published setup.",
+      "The primary task is scalar regression with predictors available at prediction time and a fixed budget of labeled examples.",
+      "The synthetic generator and checkpoints can be audited to verify that benchmark test records and labels were not used in pretraining or model selection."
+    ],
+    "risks": [
+      "A narrow benchmark suite can make conclusions depend on a few related datasets; audit provenance and report dataset-level results.",
+      "The synthetic causal prior may mismatch real dependencies, noise, or missingness. Synthetic stress tests diagnose sensitivity but do not establish real-world generalization.",
+      "Joint attention across query rows can change the prediction setting, and context limits may prevent methods from using the same labeled sample sizes; disclose both constraints.",
+      "Efficiency rankings may depend on hardware, batch size, and whether pretraining is amortized. Few independent datasets may also leave cross-dataset uncertainty large."
+    ]
+  },
+  "raw_provider_response": {
+    "access_programs": {
+      "cyber": "standard"
+    },
+    "background": false,
+    "billing": {
+      "payer": "developer"
+    },
+    "completed_at": 1796077901,
+    "created_at": 1796077879,
+    "error": null,
+    "frequency_penalty": 0.0,
+    "id": "resp_0991b0c551a2002a016b0df937056087d29045f64b125b72c8",
+    "image": {
+      "context_compression": "disabled"
+    },
+    "incomplete_details": null,
+    "input_transformations": [],
+    "instructions": null,
+    "max_output_tokens": 1800,
+    "max_tool_calls": null,
+    "model": "gpt-6.2-sol",
+    "moderation": null,
+    "object": "response",
+    "output": [
+      {
+        "content": [
+          {
+            "annotations": [],
+            "logprobs": [],
+            "text": "{\n  \"paper_id\": \"P06\",\n  \"datasets\": {\n    \"recommendations\": [\n      \"Use UCI Concrete Compressive Strength, Yacht Hydrodynamics, and Energy Efficiency as candidate real-data benchmarks. For datasets with multiple targets, predeclare one primary target and exclude the other targets from the predictors.\",\n      \"Add independent OpenML regression datasets using preregistered criteria, for example 100â€“5000 rows, a continuous target, and predictors available at inference. Select datasets before inspecting model performance and exclude alternate versions of the same underlying data.\",\n      \"Evaluate learning curves at fixed labeled-context sizes, such as 32, 64, and 128, where feasible. Use separately generated synthetic tasks with shifted structural causal mechanisms as a diagnostic, not as the primary benchmark.\"\n    ],\n    \"justification\": \"Real datasets test predictive utility, learning curves isolate performance under label scarcity, and controlled synthetic shifts test sensitivity to the pretraining prior.\"\n  },\n  \"baselines\": {\n    \"recommendations\": [\n      \"Include a training-mean predictor, ridge regression, a Gaussian process regressor, random forest, and gradient-boosted trees.\",\n      \"Compare the proposed Transformer with the same architecture trained from scratch on downstream labels. To isolate the contribution of the causal pretraining distribution, compare against a model pretrained on non-SCM synthetic tasks with matched architecture, masked-target objective, and compute budget.\",\n      \"Give methods the same labeled examples and test queries. Predeclare downstream tuning budgets and report offline pretraining costs separately.\"\n    ],\n    \"justification\": \"These comparisons distinguish gains over simple and strong tabular predictors from gains attributable to pretraining and its task distribution.\"\n  },\n  \"metrics\": {\n    \"recommendations\": [\n      \"Use RMSE divided by the target standard deviation estimated from the labeled training subset as the primary scale-adjusted error; predeclare how zero-variance subsets will be handled. Also report RMSE and MAE in native units for each dataset.\",\n      \"Measure end-to-end time from labeled examples to predictions, separating preprocessing, downstream fitting, and inference. Report single-query and fixed-batch latency, peak memory, and offline pretraining compute.\"\n    ],\n    \"justification\": \"Normalized RMSE supports comparison across target scales, while MAE is less sensitive to large errors. Separating offline and downstream costs shows whether faster deployment depends on amortizing pretraining.\"\n  },\n  \"data_splitting\": {\n    \"recommendations\": [\n      \"Use repeated nested five-fold cross-validation for exchangeable rows. Keep repeated entities and duplicate or near-duplicate records in the same fold; use chronological splits when the intended task is forecasting.\",\n      \"At each label budget, draw a common labeled subset from the outer training partition and restrict inner validation and tuning to that subset. After selection, refit or condition on the full labeled subset and score the untouched outer test partition.\",\n      \"Fit preprocessing inside each training split. Fix the pretrained checkpoint without using benchmark test results, mask all query targets, and use one query at a time for the primary inductive evaluation. Report any joint-query evaluation separately as transductive.\"\n    ],\n    \"justification\": \"The protocol prevents target and preprocessing leakage, respects dependence between records, and ensures that tuning does not silently exceed the labeled-data budget.\"\n  },\n  \"statistical_methods\": {\n    \"recommendations\": [\n      \"Use three outer partition seeds where repeated splitting is appropriate, and evaluate three independent pretraining seeds and three downstream seeds for stochastic methods where applicable. Share partitions and labeled subsets across methods.\",\n      \"Average results within each dataset before summarizing paired differences across datasets. Report per-dataset effects and 95% paired bootstrap intervals obtained by resampling independent dataset sources, not folds or seeds. If the suite is too small for informative intervals, emphasize the observed effects and their variability across datasets and seeds.\",\n      \"Predeclare a primary comparison and label budget, for example normalized RMSE versus gradient boosting at 128 labels on eligible datasets. Treat other comparisons as secondary and apply Holm correction if making multiple confirmatory claims.\"\n    ],\n    \"justification\": \"Pairing reduces variation due to split choice. Using dataset sources as the unit of cross-dataset inference avoids treating correlated folds or random seeds as independent evidence.\"\n  },\n  \"reproducibility\": {\n    \"recommendations\": [\n      \"Archive dataset identifiers, versions, checksums, eligibility decisions, split indices, labeled-subset indices, and all random seeds.\",\n      \"Release code, configurations, and checkpoints where permitted. Document the synthetic generator, pretraining objective and schedule, architecture, preprocessing, and baseline search spaces.\",\n      \"Publish per-run predictions or scores where permitted, analysis scripts, dependency versions, hardware specifications, and the timing protocol, including warm-up and device synchronization.\"\n    ],\n    \"justification\": \"These artifacts allow independent reproduction of the data partitions, model comparisons, statistical summaries, and efficiency measurements.\"\n  },\n  \"assumptions\": [\n    \"These are proposed experimental choices, not claims about the paper's published setup.\",\n    \"The primary task is scalar regression with predictors available at prediction time and a fixed budget of labeled examples.\",\n    \"The synthetic generator and checkpoints can be audited to verify that benchmark test records and labels were not used in pretraining or model selection.\"\n  ],\n  \"risks\": [\n    \"A narrow benchmark suite can make conclusions depend on a few related datasets; audit provenance and report dataset-level results.\",\n    \"The synthetic causal prior may mismatch real dependencies, noise, or missingness. Synthetic stress tests diagnose sensitivity but do not establish real-world generalization.\",\n    \"Joint attention across query rows can change the prediction setting, and context limits may prevent methods from using the same labeled sample sizes; disclose both constraints.\",\n    \"Efficiency rankings may depend on hardware, batch size, and whether pretraining is amortized. Few independent datasets may also leave cross-dataset uncertainty large.\"\n  ]\n}",
+            "type": "output_text"
+          }
+        ],
+        "id": "msg_0991b0c551a2002a016b0df937d8d487d2a75d79e4d1d0e950",
+        "phase": "final_answer",
+        "role": "assistant",
+        "status": "completed",
+        "type": "message"
+      }
+    ],
+    "parallel_tool_calls": true,
+    "presence_penalty": 0.0,
+    "previous_response_id": null,
+    "prompt_cache_key": null,
+    "prompt_cache_retention": "24h",
+    "reasoning": {
+      "context": "all_turns",
+      "effort": "low",
+      "mode": "standard",
+      "summary": null
+    },
+    "safety_identifier": null,
+    "service_tier": "default",
+    "status": "completed",
+    "store": false,
+    "temperature": 1.0,
+    "text": {
+      "format": {
+        "type": "json_object"
+      },
+      "verbosity": "medium"
+    },
+    "tool_choice": "auto",
+    "tool_usage": {
+      "image_gen": {
+        "input_tokens": 0,
+        "input_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 0
+        },
+        "output_tokens": 0,
+        "output_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 0
+        },
+        "total_tokens": 0
+      },
+      "web_search": {
+        "num_requests": 0
+      }
+    },
+    "tools": [],
+    "top_logprobs": 0,
+    "top_p": 1.0,
+    "truncation": "disabled",
+    "usage": {
+      "input_tokens": 569,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 1219,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1788
+    },
+    "user": null,
+    "metadata": {}
+  }
+}

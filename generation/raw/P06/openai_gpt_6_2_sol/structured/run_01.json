@@ -1,0 +1,210 @@
+{
+  "schema_version": "1.0",
+  "study_id": "cs5063_llm_experimental_design_v2",
+  "experiment_id": "P06__openai_gpt_6_2_sol__structured__r01",
+  "paper_id": "P06",
+  "input_status": "approved_for_generation",
+  "model_name": "openai_gpt_6_2_sol",
+  "provider": "openai",
+  "model_id_requested": "gpt-6.2-sol",
+  "prompt_condition": "structured",
+  "run_number": 1,
+  "generation_parameters": {
+    "temperature": null,
+    "response_format": "json_object",
+    "max_output_tokens": 1800,
+    "timeout_seconds": 120,
+    "max_retries": 2
+  },
+  "config_sha256": "16703829d70d36f2161e7e183fceb2311ac48d760837e53a0d78bfd3f6b15823",
+  "input_sha256": "71bd5803fb139dc0548fb079aef451db4e4b80ac70c271d16730c18304bcdf26",
+  "prompt_sha256": "3f07eee0d449de48b30bb97ea97b375b251be1a0fa7ace978d63ca66e69ad18d",
+  "system_prompt": "You are a senior machine-learning researcher. Propose a scientifically defensible experimental design using only the supplied research context. Do not claim that an unstated published choice is known. State assumptions and avoid inventing evidence. Return only valid JSON matching the supplied schema.",
+  "user_prompt": "RESEARCH CONTEXT\npaper_id: P06\nresearch_problem: Improve prediction accuracy and efficiency on small tabular regression datasets.\nmethod_context: A Transformer attends across features and samples and is pretrained on synthetic tasks generated from structural causal models. Masked target prediction enables in-context inference of continuous targets from labeled examples.\n\nINSTRUCTIONS\nPropose an experimental setup by completing this ordered checklist:\n1. Recommend suitable datasets and justify suitability.\n2. Recommend baseline models and justify the comparison.\n3. Choose evaluation metrics and justify their fit to the task.\n4. Specify data splitting and validation while preventing leakage.\n5. Specify statistical methods, uncertainty, and repeated runs.\n6. Specify reproducibility requirements.\n7. List assumptions and risks.\n\nOUTPUT JSON SCHEMA\n{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"paper_id\":{\"type\":\"string\"},\"datasets\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"recommendations\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"justification\":{\"type\":\"string\"}},\"required\":[\"recommendations\",\"justification\"]},\"baselines\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"recommendations\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"justification\":{\"type\":\"string\"}},\"required\":[\"recommendations\",\"justification\"]},\"metrics\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"recommendations\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"justification\":{\"type\":\"string\"}},\"required\":[\"recommendations\",\"justification\"]},\"data_splitting\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"recommendations\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"justification\":{\"type\":\"string\"}},\"required\":[\"recommendations\",\"justification\"]},\"statistical_methods\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"recommendations\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"justification\":{\"type\":\"string\"}},\"required\":[\"recommendations\",\"justification\"]},\"reproducibility\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"recommendations\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"justification\":{\"type\":\"string\"}},\"required\":[\"recommendations\",\"justification\"]},\"assumptions\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"risks\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}}},\"required\":[\"paper_id\",\"datasets\",\"baselines\",\"metrics\",\"data_splitting\",\"statistical_methods\",\"reproducibility\",\"assumptions\",\"risks\"]}",
+  "started_at_utc": "2026-11-30T22:30:27.370829Z",
+  "attempts": [
+    {
+      "attempt": 1,
+      "started_at_utc": "2026-11-30T22:30:27.370858Z",
+      "status": "success"
+    }
+  ],
+  "status": "success",
+  "completed_at_utc": "2026-11-30T22:30:52.609445Z",
+  "provider_request_id": "resp_05b7e5a72c753964016b0df903a49c87d2990ceb69930423e9",
+  "model_id_returned": "gpt-6.2-sol",
+  "latency_seconds": 25.2374,
+  "input_tokens": 569,
+  "output_tokens": 1326,
+  "estimated_cost_usd": 0.014398,
+  "raw_text": "{\n  \"paper_id\": \"P06\",\n  \"datasets\": {\n    \"recommendations\": [\n      \"Build a versioned public benchmark of tabular datasets with continuous targets. As a proposed eligibility rule, require at least 200 usable rows and at most 10,000, and apply the rule before inspecting model results.\",\n      \"Include datasets spanning feature counts, numeric and categorical inputs, and missingness. Remove duplicate benchmark entries and identify related datasets that share a source.\",\n      \"Evaluate learning curves using nested subsets of 32, 128, 512, and 2048 labeled training rows where feasible, keeping the outer test set fixed. Report which datasets contribute at each budget.\"\n    ],\n    \"justification\": \"Real datasets test whether synthetic pretraining transfers, while fixed label budgets directly test performance in the small-data regime. Comparing learning-curve points on a common eligible dataset subset avoids confounding label budget with dataset composition.\"\n  },\n  \"baselines\": {\n    \"recommendations\": [\n      \"Include a training-target mean predictor, ridge regression, a random forest, and a gradient-boosted tree model with a documented strategy for categorical features.\",\n      \"Include a regularized multilayer perceptron to compare with a neural model trained only on downstream labels.\",\n      \"Compare the proposed model with the same Transformer trained from scratch on masked-target tasks drawn only from the downstream training split. If feasible, compare SCM pretraining with a non-SCM synthetic task generator under matched architecture, task count, and pretraining compute.\"\n    ],\n    \"justification\": \"The baselines cover trivial, linear, tree-based, and neural alternatives. Training from scratch tests the contribution of pretraining, while a matched synthetic-prior comparison tests whether the SCM generator adds value beyond synthetic pretraining itself.\"\n  },\n  \"metrics\": {\n    \"recommendations\": [\n      \"Use test RMSE as the primary accuracy metric and MAE as a secondary metric, both in the original target units.\",\n      \"For cross-dataset summaries, report paired differences in RMSE divided by the outer training-fold target standard deviation, averaging datasets equally. Prespecify handling for zero or near-zero training target variance and report raw errors for affected folds.\",\n      \"Measure downstream wall-clock time, prediction latency at prespecified query batch sizes, and peak memory on documented hardware. Report pretraining cost separately and show amortized runtime under stated reuse assumptions.\"\n    ],\n    \"justification\": \"RMSE emphasizes large errors, MAE is less sensitive to them, and training-only normalization makes errors comparable across target scales without using test labels. Separating pretraining from downstream costs distinguishes low inference cost from low total cost.\"\n  },\n  \"data_splitting\": {\n    \"recommendations\": [\n      \"Use five repeats of five-fold outer cross-validation for independent rows, with three-fold inner validation for model selection. Use group-disjoint or forward-in-time splits when required by the data, and document any departures from the default design.\",\n      \"Share outer splits and label-budget subsets across methods. For a budget of b labels, restrict inner validation and final fitting to the same b labeled rows. Fit preprocessing and target scaling only on the fitting partition at each stage.\",\n      \"Freeze the pretrained checkpoint and synthetic generator before benchmark evaluation. Select downstream hyperparameters and context policies using inner validation only, under a prespecified tuning budget; refit trainable baselines on the available outer-training labels after selection.\",\n      \"Use only labeled training rows as inference context and mask all query targets. Evaluate each query independently in the primary comparison; report joint-query inference separately if it lets predictions depend on other test rows' covariates.\"\n    ],\n    \"justification\": \"Nested evaluation separates model selection from test scoring. Budget-specific validation prevents extra labels from benefiting low-budget runs, and independent queries make the primary comparison reflect prediction for a new row without access to the rest of the test set.\"\n  },\n  \"statistical_methods\": {\n    \"recommendations\": [\n      \"Use three prespecified seeds for stochastic downstream methods and context sampling, where applicable. If only one pretrained checkpoint is evaluated, state that uncertainty is conditional on that checkpoint; otherwise report variation across independent pretraining seeds.\",\n      \"Average paired model differences over matched splits and seeds within each dataset before aggregating. Report per-dataset effects and 95% paired bootstrap intervals obtained by resampling datasets, or source groups for related datasets. Do not treat folds or seeds as independent datasets.\",\n      \"Prespecify the primary label budget, metric, and baseline contrasts. Apply Holm correction if testing multiple primary contrasts, and label other analyses exploratory.\"\n    ],\n    \"justification\": \"Pairing reduces variation due to split difficulty. Resampling at the dataset or source-group level avoids counting correlated runs as independent evidence, though intervals may be unstable with few independent sources.\"\n  },\n  \"reproducibility\": {\n    \"recommendations\": [\n      \"Release dataset identifiers and versions, eligibility and exclusion rules, split indices, label-budget subsets, seed lists, and all evaluation code.\",\n      \"Document the SCM task generator and parameter distributions, masking procedure, architecture, context and feature limits, pretraining budget, checkpoint selection, and checkpoint hash.\",\n      \"Publish baseline search spaces, tuning budgets, software versions, hardware, timing protocol, and per-run predictions or metrics where licensing permits.\"\n    ],\n    \"justification\": \"These artifacts make it possible to reconstruct the synthetic prior, audit data access, reproduce the comparisons, and interpret efficiency measurements.\"\n  },\n  \"assumptions\": [\n    \"The proposed protocol is not a claim about choices made in P06.\",\n    \"The primary task is single-target regression with labeled training examples and unlabeled queries at prediction time.\",\n    \"Dataset metadata are sufficient to identify grouping, chronology, and known overlap across tasks.\",\n    \"The proposed Transformer can score individual queries without relying on other test rows.\"\n  ],\n  \"risks\": [\n    \"Synthetic SCM tasks may not represent real noise, missingness, or feature dependencies; report heterogeneous results rather than relying on an aggregate alone.\",\n    \"Context or feature limits may disproportionately affect some datasets. Prespecify any truncation or context selection and report the effective input sizes.\",\n    \"Benchmark reuse during model development or overlap among data sources can inflate apparent generalization. Disclose known reuse and restrict conclusions if independence cannot be established.\",\n    \"Runtime rankings may change with hardware, batching, or checkpoint reuse; report these conditions alongside results.\"\n  ]\n}",
+  "parsed_response": {
+    "paper_id": "P06",
+    "datasets": {
+      "recommendations": [
+        "Build a versioned public benchmark of tabular datasets with continuous targets. As a proposed eligibility rule, require at least 200 usable rows and at most 10,000, and apply the rule before inspecting model results.",
+        "Include datasets spanning feature counts, numeric and categorical inputs, and missingness. Remove duplicate benchmark entries and identify related datasets that share a source.",
+        "Evaluate learning curves using nested subsets of 32, 128, 512, and 2048 labeled training rows where feasible, keeping the outer test set fixed. Report which datasets contribute at each budget."
+      ],
+      "justification": "Real datasets test whether synthetic pretraining transfers, while fixed label budgets directly test performance in the small-data regime. Comparing learning-curve points on a common eligible dataset subset avoids confounding label budget with dataset composition."
+    },
+    "baselines": {
+      "recommendations": [
+        "Include a training-target mean predictor, ridge regression, a random forest, and a gradient-boosted tree model with a documented strategy for categorical features.",
+        "Include a regularized multilayer perceptron to compare with a neural model trained only on downstream labels.",
+        "Compare the proposed model with the same Transformer trained from scratch on masked-target tasks drawn only from the downstream training split. If feasible, compare SCM pretraining with a non-SCM synthetic task generator under matched architecture, task count, and pretraining compute."
+      ],
+      "justification": "The baselines cover trivial, linear, tree-based, and neural alternatives. Training from scratch tests the contribution of pretraining, while a matched synthetic-prior comparison tests whether the SCM generator adds value beyond synthetic pretraining itself."
+    },
+    "metrics": {
+      "recommendations": [
+        "Use test RMSE as the primary accuracy metric and MAE as a secondary metric, both in the original target units.",
+        "For cross-dataset summaries, report paired differences in RMSE divided by the outer training-fold target standard deviation, averaging datasets equally. Prespecify handling for zero or near-zero training target variance and report raw errors for affected folds.",
+        "Measure downstream wall-clock time, prediction latency at prespecified query batch sizes, and peak memory on documented hardware. Report pretraining cost separately and show amortized runtime under stated reuse assumptions."
+      ],
+      "justification": "RMSE emphasizes large errors, MAE is less sensitive to them, and training-only normalization makes errors comparable across target scales without using test labels. Separating pretraining from downstream costs distinguishes low inference cost from low total cost."
+    },
+    "data_splitting": {
+      "recommendations": [
+        "Use five repeats of five-fold outer cross-validation for independent rows, with three-fold inner validation for model selection. Use group-disjoint or forward-in-time splits when required by the data, and document any departures from the default design.",
+        "Share outer splits and label-budget subsets across methods. For a budget of b labels, restrict inner validation and final fitting to the same b labeled rows. Fit preprocessing and target scaling only on the fitting partition at each stage.",
+        "Freeze the pretrained checkpoint and synthetic generator before benchmark evaluation. Select downstream hyperparameters and context policies using inner validation only, under a prespecified tuning budget; refit trainable baselines on the available outer-training labels after selection.",
+        "Use only labeled training rows as inference context and mask all query targets. Evaluate each query independently in the primary comparison; report joint-query inference separately if it lets predictions depend on other test rows' covariates."
+      ],
+      "justification": "Nested evaluation separates model selection from test scoring. Budget-specific validation prevents extra labels from benefiting low-budget runs, and independent queries make the primary comparison reflect prediction for a new row without access to the rest of the test set."
+    },
+    "statistical_methods": {
+      "recommendations": [
+        "Use three prespecified seeds for stochastic downstream methods and context sampling, where applicable. If only one pretrained checkpoint is evaluated, state that uncertainty is conditional on that checkpoint; otherwise report variation across independent pretraining seeds.",
+        "Average paired model differences over matched splits and seeds within each dataset before aggregating. Report per-dataset effects and 95% paired bootstrap intervals obtained by resampling datasets, or source groups for related datasets. Do not treat folds or seeds as independent datasets.",
+        "Prespecify the primary label budget, metric, and baseline contrasts. Apply Holm correction if testing multiple primary contrasts, and label other analyses exploratory."
+      ],
+      "justification": "Pairing reduces variation due to split difficulty. Resampling at the dataset or source-group level avoids counting correlated runs as independent evidence, though intervals may be unstable with few independent sources."
+    },
+    "reproducibility": {
+      "recommendations": [
+        "Release dataset identifiers and versions, eligibility and exclusion rules, split indices, label-budget subsets, seed lists, and all evaluation code.",
+        "Document the SCM task generator and parameter distributions, masking procedure, architecture, context and feature limits, pretraining budget, checkpoint selection, and checkpoint hash.",
+        "Publish baseline search spaces, tuning budgets, software versions, hardware, timing protocol, and per-run predictions or metrics where licensing permits."
+      ],
+      "justification": "These artifacts make it possible to reconstruct the synthetic prior, audit data access, reproduce the comparisons, and interpret efficiency measurements."
+    },
+    "assumptions": [
+      "The proposed protocol is not a claim about choices made in P06.",
+      "The primary task is single-target regression with labeled training examples and unlabeled queries at prediction time.",
+      "Dataset metadata are sufficient to identify grouping, chronology, and known overlap across tasks.",
+      "The proposed Transformer can score individual queries without relying on other test rows."
+    ],
+    "risks": [
+      "Synthetic SCM tasks may not represent real noise, missingness, or feature dependencies; report heterogeneous results rather than relying on an aggregate alone.",
+      "Context or feature limits may disproportionately affect some datasets. Prespecify any truncation or context selection and report the effective input sizes.",
+      "Benchmark reuse during model development or overlap among data sources can inflate apparent generalization. Disclose known reuse and restrict conclusions if independence cannot be established.",
+      "Runtime rankings may change with hardware, batching, or checkpoint reuse; report these conditions alongside results."
+    ]
+  },
+  "raw_provider_response": {
+    "access_programs": {
+      "cyber": "standard"
+    },
+    "background": false,
+    "billing": {
+      "payer": "developer"
+    },
+    "completed_at": 1796077852,
+    "created_at": 1796077827,
+    "error": null,
+    "frequency_penalty": 0.0,
+    "id": "resp_05b7e5a72c753964016b0df903a49c87d2990ceb69930423e9",
+    "image": {
+      "context_compression": "disabled"
+    },
+    "incomplete_details": null,
+    "input_transformations": [],
+    "instructions": null,
+    "max_output_tokens": 1800,
+    "max_tool_calls": null,
+    "model": "gpt-6.2-sol",
+    "moderation": null,
+    "object": "response",
+    "output": [
+      {
+        "content": [
+          {
+            "annotations": [],
+            "logprobs": [],
+            "text": "{\n  \"paper_id\": \"P06\",\n  \"datasets\": {\n    \"recommendations\": [\n      \"Build a versioned public benchmark of tabular datasets with continuous targets. As a proposed eligibility rule, require at least 200 usable rows and at most 10,000, and apply the rule before inspecting model results.\",\n      \"Include datasets spanning feature counts, numeric and categorical inputs, and missingness. Remove duplicate benchmark entries and identify related datasets that share a source.\",\n      \"Evaluate learning curves using nested subsets of 32, 128, 512, and 2048 labeled training rows where feasible, keeping the outer test set fixed. Report which datasets contribute at each budget.\"\n    ],\n    \"justification\": \"Real datasets test whether synthetic pretraining transfers, while fixed label budgets directly test performance in the small-data regime. Comparing learning-curve points on a common eligible dataset subset avoids confounding label budget with dataset composition.\"\n  },\n  \"baselines\": {\n    \"recommendations\": [\n      \"Include a training-target mean predictor, ridge regression, a random forest, and a gradient-boosted tree model with a documented strategy for categorical features.\",\n      \"Include a regularized multilayer perceptron to compare with a neural model trained only on downstream labels.\",\n      \"Compare the proposed model with the same Transformer trained from scratch on masked-target tasks drawn only from the downstream training split. If feasible, compare SCM pretraining with a non-SCM synthetic task generator under matched architecture, task count, and pretraining compute.\"\n    ],\n    \"justification\": \"The baselines cover trivial, linear, tree-based, and neural alternatives. Training from scratch tests the contribution of pretraining, while a matched synthetic-prior comparison tests whether the SCM generator adds value beyond synthetic pretraining itself.\"\n  },\n  \"metrics\": {\n    \"recommendations\": [\n      \"Use test RMSE as the primary accuracy metric and MAE as a secondary metric, both in the original target units.\",\n      \"For cross-dataset summaries, report paired differences in RMSE divided by the outer training-fold target standard deviation, averaging datasets equally. Prespecify handling for zero or near-zero training target variance and report raw errors for affected folds.\",\n      \"Measure downstream wall-clock time, prediction latency at prespecified query batch sizes, and peak memory on documented hardware. Report pretraining cost separately and show amortized runtime under stated reuse assumptions.\"\n    ],\n    \"justification\": \"RMSE emphasizes large errors, MAE is less sensitive to them, and training-only normalization makes errors comparable across target scales without using test labels. Separating pretraining from downstream costs distinguishes low inference cost from low total cost.\"\n  },\n  \"data_splitting\": {\n    \"recommendations\": [\n      \"Use five repeats of five-fold outer cross-validation for independent rows, with three-fold inner validation for model selection. Use group-disjoint or forward-in-time splits when required by the data, and document any departures from the default design.\",\n      \"Share outer splits and label-budget subsets across methods. For a budget of b labels, restrict inner validation and final fitting to the same b labeled rows. Fit preprocessing and target scaling only on the fitting partition at each stage.\",\n      \"Freeze the pretrained checkpoint and synthetic generator before benchmark evaluation. Select downstream hyperparameters and context policies using inner validation only, under a prespecified tuning budget; refit trainable baselines on the available outer-training labels after selection.\",\n      \"Use only labeled training rows as inference context and mask all query targets. Evaluate each query independently in the primary comparison; report joint-query inference separately if it lets predictions depend on other test rows' covariates.\"\n    ],\n    \"justification\": \"Nested evaluation separates model selection from test scoring. Budget-specific validation prevents extra labels from benefiting low-budget runs, and independent queries make the primary comparison reflect prediction for a new row without access to the rest of the test set.\"\n  },\n  \"statistical_methods\": {\n    \"recommendations\": [\n      \"Use three prespecified seeds for stochastic downstream methods and context sampling, where applicable. If only one pretrained checkpoint is evaluated, state that uncertainty is conditional on that checkpoint; otherwise report variation across independent pretraining seeds.\",\n      \"Average paired model differences over matched splits and seeds within each dataset before aggregating. Report per-dataset effects and 95% paired bootstrap intervals obtained by resampling datasets, or source groups for related datasets. Do not treat folds or seeds as independent datasets.\",\n      \"Prespecify the primary label budget, metric, and baseline contrasts. Apply Holm correction if testing multiple primary contrasts, and label other analyses exploratory.\"\n    ],\n    \"justification\": \"Pairing reduces variation due to split difficulty. Resampling at the dataset or source-group level avoids counting correlated runs as independent evidence, though intervals may be unstable with few independent sources.\"\n  },\n  \"reproducibility\": {\n    \"recommendations\": [\n      \"Release dataset identifiers and versions, eligibility and exclusion rules, split indices, label-budget subsets, seed lists, and all evaluation code.\",\n      \"Document the SCM task generator and parameter distributions, masking procedure, architecture, context and feature limits, pretraining budget, checkpoint selection, and checkpoint hash.\",\n      \"Publish baseline search spaces, tuning budgets, software versions, hardware, timing protocol, and per-run predictions or metrics where licensing permits.\"\n    ],\n    \"justification\": \"These artifacts make it possible to reconstruct the synthetic prior, audit data access, reproduce the comparisons, and interpret efficiency measurements.\"\n  },\n  \"assumptions\": [\n    \"The proposed protocol is not a claim about choices made in P06.\",\n    \"The primary task is single-target regression with labeled training examples and unlabeled queries at prediction time.\",\n    \"Dataset metadata are sufficient to identify grouping, chronology, and known overlap across tasks.\",\n    \"The proposed Transformer can score individual queries without relying on other test rows.\"\n  ],\n  \"risks\": [\n    \"Synthetic SCM tasks may not represent real noise, missingness, or feature dependencies; report heterogeneous results rather than relying on an aggregate alone.\",\n    \"Context or feature limits may disproportionately affect some datasets. Prespecify any truncation or context selection and report the effective input sizes.\",\n    \"Benchmark reuse during model development or overlap among data sources can inflate apparent generalization. Disclose known reuse and restrict conclusions if independence cannot be established.\",\n    \"Runtime rankings may change with hardware, batching, or checkpoint reuse; report these conditions alongside results.\"\n  ]\n}",
+            "type": "output_text"
+          }
+        ],
+        "id": "msg_05b7e5a72c753964016b0df904ab8887d289260989b2154548",
+        "phase": "final_answer",
+        "role": "assistant",
+        "status": "completed",
+        "type": "message"
+      }
+    ],
+    "parallel_tool_calls": true,
+    "presence_penalty": 0.0,
+    "previous_response_id": null,
+    "prompt_cache_key": null,
+    "prompt_cache_retention": "24h",
+    "reasoning": {
+      "context": "all_turns",
+      "effort": "low",
+      "mode": "standard",
+      "summary": null
+    },
+    "safety_identifier": null,
+    "service_tier": "default",
+    "status": "completed",
+    "store": false,
+    "temperature": 1.0,
+    "text": {
+      "format": {
+        "type": "json_object"
+      },
+      "verbosity": "medium"
+    },
+    "tool_choice": "auto",
+    "tool_usage": {
+      "image_gen": {
+        "input_tokens": 0,
+        "input_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 0
+        },
+        "output_tokens": 0,
+        "output_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 0
+        },
+        "total_tokens": 0
+      },
+      "web_search": {
+        "num_requests": 0
+      }
+    },
+    "tools": [],
+    "top_logprobs": 0,
+    "top_p": 1.0,
+    "truncation": "disabled",
+    "usage": {
+      "input_tokens": 569,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 1326,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1895
+    },
+    "user": null,
+    "metadata": {}
+  }
+}
