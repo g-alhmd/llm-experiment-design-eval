@@ -10,7 +10,7 @@ scored 0-12 on a six-criterion rubric (v1.0).
 `scoring/human_ratings/`. They match the judge on 71/72 criterion scores and each other on 72/72
 (`results/human_llm_agreement.*`), but their independence is unverified, so they are a consistency check, not validation.
 
-## Rerun (no model calls, no API key, CPU only)
+## Rerun
 ```bash
 pip install -r requirements.txt                  # tested with Python 3.12
 python -I src/00_build_score_table.py            # checks the score table against sheet, key and raw outputs
@@ -38,9 +38,4 @@ Bootstrap seeds are fixed in the scripts (20261211, 7, 20261213).
 | `data/human_subset_key.csv` | The 12 designs for human rating (raters should not open `data/`) |
 | `scoring/llm_judge/` | LLM-judge scores and reasons for all 72 (10 worked examples + 62) |
 | `scoring/human_ratings/` | Instructions, the 12 designs and blank sheets for human raters |
-| `docs/` | Rubric v1.0 and scoring guide (the guide describes the original plan; this README describes what was done) |
 | `src/`, `results/`, `figures/` | Scripts and their outputs |
-| `report/`, `slides/` | Paper (LaTeX and PDF) and talk slides |
-
-Running the generation again would need an OpenAI key and the original runner, which is not included.
-No API keys or passwords are stored.
