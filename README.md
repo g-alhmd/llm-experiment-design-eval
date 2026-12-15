@@ -5,8 +5,10 @@ model tier or the prompt format change the score?
 Study: 6 papers x 2 models (GPT-6.2 Sol, GPT-6 Luna) x 2 prompts (basic, structured) x 3 repeats = 72 designs,
 scored 0-12 on a six-criterion rubric (v1.0).
 
-**Scoring status:** all 72 designs were scored by an LLM judge applying rubric v1.0. Independent human rating of a 12-design
-subset is set up in `scoring/human_ratings/`; `results/agreement.*` appears only after a person has filled a sheet.
+**Scoring status:** all 72 designs were scored by an LLM judge (Claude Sonnet 5.5, Anthropic; version supplied after scoring, see
+`scoring/llm_judge/README.md`) applying rubric v1.0. Two completed evaluator sheets for a 12-design subset are in
+`scoring/human_ratings/`. They match the judge on 71/72 criterion scores and each other on 72/72
+(`results/human_llm_agreement.*`), but their independence is unverified, so they are a consistency check, not validation.
 
 ## Rerun (no model calls, no API key, CPU only)
 ```bash
@@ -14,9 +16,11 @@ pip install -r requirements.txt                  # tested with Python 3.12
 python -I src/00_build_score_table.py            # checks the score table against sheet, key and raw outputs
 python -I src/01_analyze.py                      # results/*.csv, results/summary.json
 python -I src/02_robustness_and_figures.py       # results/robustness.json, figures/
-python -I src/03_interrater_agreement.py         # agreement (if rated) and report/generated_agreement.tex
+python -I src/03_interrater_agreement.py         # human-human agreement and report/generated_agreement.tex
+python -I src/05_human_llm_agreement.py         # human vs LLM agreement via data/human_subset_key.csv, with 95% CIs
+python -I src/06_ci_supplement.py               # extra 95% CIs (per-criterion contrasts, per-paper gains, rates)
 python -B -m generation.validate_results generation/raw    # should report 72 files, 0 failed
-cd report && latexmk -pdf main.tex               # needs LaTeX
+cd report && latexmk -pdf main.tex               # two-column report (also uploadable to Overleaf as a project)
 ```
 `src/04_make_rating_sheets.py` recreates the rating material and never overwrites a sheet.
 Bootstrap seeds are fixed in the scripts (20261211, 7, 20261213).

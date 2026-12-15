@@ -1,0 +1,161 @@
+{
+ "note": "resampling unit = design; B=10000; seed 20261215",
+ "raters_in_files": [
+  "Parveen",
+  "Naga Naddan"
+ ],
+ "comparisons": [
+  {
+   "comparison": "Parveen (sheet A) vs LLM judge",
+   "n_designs": 12,
+   "n_pairs": 72,
+   "exact": 0.9861111111111112,
+   "exact_lo": 0.9583333333333334,
+   "exact_hi": 1.0,
+   "kappa_lw": 0.9676840215439856,
+   "kappa_lw_lo": 0.8911290322580645,
+   "kappa_lw_hi": 1.0,
+   "kappa_unw": 0.9676840215439856,
+   "kappa_unw_lo": 0.8911290322580645,
+   "kappa_unw_hi": 1.0,
+   "mean_diff_total": 0.08333333333333333,
+   "mean_diff_total_lo": 0.0,
+   "mean_diff_total_hi": 0.25,
+   "mad_total": 0.08333333333333333,
+   "mad_total_lo": 0.0,
+   "mad_total_hi": 0.25,
+   "exact_n": 71,
+   "exact_wilson_lo": 0.9254321971571302,
+   "exact_wilson_hi": 0.9975441113595678,
+   "mean_total_x": 10.166666666666666,
+   "mean_total_y": 10.083333333333334,
+   "spearman_totals": 0.9723905313933005
+  },
+  {
+   "comparison": "Naga Naddan (sheet B) vs LLM judge",
+   "n_designs": 12,
+   "n_pairs": 72,
+   "exact": 0.9861111111111112,
+   "exact_lo": 0.9583333333333334,
+   "exact_hi": 1.0,
+   "kappa_lw": 0.9676840215439856,
+   "kappa_lw_lo": 0.8911290322580645,
+   "kappa_lw_hi": 1.0,
+   "kappa_unw": 0.9676840215439856,
+   "kappa_unw_lo": 0.8911290322580645,
+   "kappa_unw_hi": 1.0,
+   "mean_diff_total": 0.08333333333333333,
+   "mean_diff_total_lo": 0.0,
+   "mean_diff_total_hi": 0.25,
+   "mad_total": 0.08333333333333333,
+   "mad_total_lo": 0.0,
+   "mad_total_hi": 0.25,
+   "exact_n": 71,
+   "exact_wilson_lo": 0.9254321971571302,
+   "exact_wilson_hi": 0.9975441113595678,
+   "mean_total_x": 10.166666666666666,
+   "mean_total_y": 10.083333333333334,
+   "spearman_totals": 0.9723905313933005
+  },
+  {
+   "comparison": "sheet A vs sheet B",
+   "n_designs": 12,
+   "n_pairs": 72,
+   "exact": 1.0,
+   "exact_lo": 1.0,
+   "exact_hi": 1.0,
+   "kappa_lw": 1.0,
+   "kappa_lw_lo": 1.0,
+   "kappa_lw_hi": 1.0,
+   "kappa_unw": 1.0,
+   "kappa_unw_lo": 1.0,
+   "kappa_unw_hi": 1.0,
+   "mean_diff_total": 0.0,
+   "mean_diff_total_lo": 0.0,
+   "mean_diff_total_hi": 0.0,
+   "mad_total": 0.0,
+   "mad_total_lo": 0.0,
+   "mad_total_hi": 0.0,
+   "exact_n": 72,
+   "exact_wilson_lo": 0.9493470601886036,
+   "exact_wilson_hi": 1,
+   "mean_total_x": 10.166666666666666,
+   "mean_total_y": 10.166666666666666,
+   "spearman_totals": 1.0
+  }
+ ],
+ "per_criterion": [
+  {
+   "criterion": "datasets",
+   "human_mean": 1.25,
+   "llm_mean": 1.25,
+   "exact": "24/24",
+   "wilson_lo": 0.8620194241710247,
+   "wilson_hi": 1,
+   "kappa_lw_A": 1.0,
+   "kappa_lw_B": 1.0
+  },
+  {
+   "criterion": "baselines",
+   "human_mean": 1.8333333333333333,
+   "llm_mean": 1.75,
+   "exact": "22/24",
+   "wilson_lo": 0.741507847985494,
+   "wilson_hi": 0.9768416721570266,
+   "kappa_lw_A": 0.75,
+   "kappa_lw_B": 0.75
+  },
+  {
+   "criterion": "metrics",
+   "human_mean": 2.0,
+   "llm_mean": 2.0,
+   "exact": "24/24",
+   "wilson_lo": 0.8620194241710247,
+   "wilson_hi": 1,
+   "kappa_lw_A": NaN,
+   "kappa_lw_B": NaN
+  },
+  {
+   "criterion": "data_split",
+   "human_mean": 1.8333333333333333,
+   "llm_mean": 1.8333333333333333,
+   "exact": "24/24",
+   "wilson_lo": 0.8620194241710247,
+   "wilson_hi": 1,
+   "kappa_lw_A": 1.0,
+   "kappa_lw_B": 1.0
+  },
+  {
+   "criterion": "statistics",
+   "human_mean": 1.5833333333333333,
+   "llm_mean": 1.5833333333333333,
+   "exact": "24/24",
+   "wilson_lo": 0.8620194241710247,
+   "wilson_hi": 1,
+   "kappa_lw_A": 1.0,
+   "kappa_lw_B": 1.0
+  },
+  {
+   "criterion": "reproducibility",
+   "human_mean": 1.6666666666666667,
+   "llm_mean": 1.6666666666666667,
+   "exact": "24/24",
+   "wilson_lo": 0.8620194241710247,
+   "wilson_hi": 1,
+   "kappa_lw_A": 1.0,
+   "kappa_lw_B": 1.0
+  }
+ ],
+ "discordant_cells": [
+  [
+   "H05",
+   "baselines",
+   2,
+   2,
+   1
+  ]
+ ],
+ "chance_expected_exact_from_marginals": 0.6805555555555555,
+ "llm_subset_mean_total": 10.083333333333334,
+ "llm_all72_mean_total": 10.375
+}
